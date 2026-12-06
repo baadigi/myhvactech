@@ -9,6 +9,7 @@ import ContractorCard from '@/components/ContractorCard'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { TRADE_KEY } from '@/lib/trade-scope'
 import { citySlug } from '@/lib/slug'
+import { getCityContractors } from '@/lib/city-contractors'
 import { buildOpenGraph } from '@/lib/og'
 import { clampTitle, clampDescription } from '@/lib/seo'
 
@@ -43,23 +44,7 @@ function getServiceObj(serviceSlug: string) {
 // ─── Data Fetching ───────────────────────────────────────────────────────────
 
 async function getContractorsForCityService(slug: string, stateAbbr: string): Promise<Contractor[]> {
-  const db = createAdminClient()
-
-  // Match city by URL slug (stored names carry punctuation like "St. Louis" that
-  // reverse-formatting misses). State is stored as uppercase 2-letter codes, so
-  // eq() uses the (trade,state,city) btree index instead of a seq scan.
-  const { data } = await db
-    .from('contractors')
-    .select('*')
-    .eq('trade', TRADE_KEY)
-    .eq('state', stateAbbr)
-    .neq('subscription_status', 'cancelled')
-    .order('is_verified', { ascending: false })
-    .order('avg_rating', { ascending: false })
-
-  return ((data ?? []) as unknown as Contractor[])
-    .filter((c) => citySlug(c.city) === slug)
-    .slice(0, 20)
+  return getCityContractors(slug, stateAbbr, [['is_verified', { ascending: false }], ['avg_rating', { ascending: false }]])
 }
 
 // Nearby cities in the same state with enough contractors to be worth linking (>=3,

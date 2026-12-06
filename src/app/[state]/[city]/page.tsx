@@ -9,6 +9,7 @@ import ContractorCard from '@/components/ContractorCard'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { TRADE_KEY } from '@/lib/trade-scope'
 import { citySlug } from '@/lib/slug'
+import { getCityContractors } from '@/lib/city-contractors'
 import { buildOpenGraph } from '@/lib/og'
 
 // ISR: cache rendered pages at the edge, refresh hourly. These pages read only
@@ -39,25 +40,7 @@ function getStateObj(stateSlug: string) {
 // ─── Data Fetching ───────────────────────────────────────────────────────────
 
 async function getContractorsForCity(slug: string, stateAbbr: string): Promise<Contractor[]> {
-  const db = createAdminClient()
-
-  // State is stored as uppercase 2-letter codes (verified: all 21k rows), so
-  // eq() hits the (trade,state,city) btree index instead of forcing a seq scan.
-  // Match the city by its URL slug, not `ilike('city', formattedName)`: stored
-  // names carry punctuation ("St. Louis") the reverse-formatted name never
-  // matched, returning 0 → wrong noindex + orphaned contractors.
-  const { data } = await db
-    .from('contractors')
-    .select('*')
-    .eq('trade', TRADE_KEY)
-    .eq('state', stateAbbr)
-    .neq('subscription_status', 'cancelled')
-    .order('google_review_count', { ascending: false, nullsFirst: false })
-    .order('google_rating', { ascending: false, nullsFirst: false })
-
-  return ((data ?? []) as unknown as Contractor[])
-    .filter((c) => citySlug(c.city) === slug)
-    .slice(0, 20)
+  return getCityContractors(slug, stateAbbr, [['google_review_count', { ascending: false, nullsFirst: false }], ['google_rating', { ascending: false, nullsFirst: false }]])
 }
 
 async function getNearbyCities(city: string, stateAbbr: string): Promise<string[]> {
