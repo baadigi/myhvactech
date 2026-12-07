@@ -14,7 +14,7 @@ import { buildOpenGraph } from '@/lib/og'
 
 // ISR: cache rendered pages at the edge, refresh hourly. These pages read only
 // public service-role data (no per-request state), so they're safe to cache.
-export const revalidate = 3600
+export const revalidate = 86400 // ponytail: 24h; Stripe webhook purges on paid-status changes
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
