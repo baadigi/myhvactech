@@ -25,7 +25,7 @@ import { clampTitle, clampDescription } from '@/lib/seo'
 // ISR: cache at the edge, refresh hourly (public service-role data only).
 // generateStaticParams (even empty) is required to opt a dynamic route into
 // ISR — without it `revalidate` is ignored and the page renders dynamically.
-export const revalidate = 3600
+export const revalidate = 86400 // ponytail: 24h; Stripe webhook purges on paid-status changes
 export function generateStaticParams() {
   return []
 }
