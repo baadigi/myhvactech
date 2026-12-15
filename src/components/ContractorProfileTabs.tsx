@@ -299,6 +299,7 @@ export default function ContractorProfileTabs({ contractor }: Props) {
 
   return (
     <div>
+      {/* ponytail: every tab panel stays in the HTML (inactive = `hidden`) so crawlers read services, reviews, projects and photos. */}
       {/* Tab nav */}
       <div className="flex border-b border-neutral-200 mb-6 overflow-x-auto">
         {tabs.map((tab) => (
@@ -320,8 +321,8 @@ export default function ContractorProfileTabs({ contractor }: Props) {
       </div>
 
       {/* ── Overview Tab ──────────────────────────────────────────────────── */}
-      {activeTab === 'overview' && (
-        <div className="space-y-8">
+      {(
+        <div hidden={activeTab !== 'overview'} className="space-y-8">
 
           {/* Commercial Capabilities */}
           {(Boolean(contractor.emergency_response_minutes) || contractor.offers_24_7 || Boolean(contractor.sla_summary) || contractor.multi_site_coverage || Boolean(contractor.dispatch_crm)) && (
@@ -730,8 +731,8 @@ export default function ContractorProfileTabs({ contractor }: Props) {
       )}
 
       {/* ── Services Tab ────────────────────────────────────────────────────── */}
-      {activeTab === 'services' && (
-        <div>
+      {(
+        <div hidden={activeTab !== 'services'}>
           <h2 className="text-base font-semibold text-neutral-900 mb-4">Services Offered</h2>
           {contractor.services && contractor.services.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -807,8 +808,8 @@ export default function ContractorProfileTabs({ contractor }: Props) {
       )}
 
       {/* ── Reviews Tab ─────────────────────────────────────────────────────── */}
-      {activeTab === 'reviews' && (
-        <div>
+      {(
+        <div hidden={activeTab !== 'reviews'}>
           {/* Rating Summary */}
           <div className="bg-white border border-neutral-200 rounded-xl p-5 mb-6">
             <div className="flex flex-col sm:flex-row gap-6">
@@ -851,8 +852,8 @@ export default function ContractorProfileTabs({ contractor }: Props) {
       )}
 
       {/* ── Projects Tab ────────────────────────────────────────────────────── */}
-      {activeTab === 'projects' && hasProjects && (
-        <div>
+      {hasProjects && (
+        <div hidden={activeTab !== 'projects'}>
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-base font-semibold text-neutral-900">
               Project Portfolio
@@ -873,8 +874,8 @@ export default function ContractorProfileTabs({ contractor }: Props) {
       )}
 
       {/* ── Photos Tab ──────────────────────────────────────────────────────── */}
-      {activeTab === 'photos' && (
-        <div>
+      {(
+        <div hidden={activeTab !== 'photos'}>
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-base font-semibold text-neutral-900">Photos</h2>
           </div>
@@ -887,6 +888,7 @@ export default function ContractorProfileTabs({ contractor }: Props) {
                   <img
                     src={photo.url}
                     alt={photo.caption || 'Project photo'}
+                    loading="lazy"
                     className="w-full h-full object-cover"
                   />
                 </div>
