@@ -1,10 +1,80 @@
 import { MetadataRoute } from 'next'
-import { createClient } from '@supabase/supabase-js'
+import { createClient, SupabaseClient } from '@supabase/supabase-js'
 import { SITE_URL, HVAC_SERVICES, US_STATES } from '@/lib/constants'
 import { TRADE_KEY } from '@/lib/trade-scope'
 import { citySlug, stateSlug } from '@/lib/slug'
 
 export const dynamic = 'force-dynamic'
+
+// PostgREST returns at most 1,000 rows per request by default. Without
+// explicit pagination the sitemap silently truncates (~5k contractors → 1k).
+const PAGE_SIZE = 1000
+
+type ContractorSitemapRow = {
+  slug: string
+  updated_at: string
+  city: string | null
+  state: string | null
+}
+
+type BlogSitemapRow = {
+  slug: string
+  published_at: string
+  updated_at: string | null
+}
+
+/** Fetch every matching row across PostgREST pages with a stable order. */
+async function fetchAllRows<T>(
+  fetchPage: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>,
+  label: string,
+): Promise<T[]> {
+  const all: T[] = []
+  let from = 0
+
+  for (;;) {
+    const { data, error } = await fetchPage(from, from + PAGE_SIZE - 1)
+    if (error) {
+      console.error(`Sitemap ${label} fetch error:`, error.message)
+      break
+    }
+    if (!data?.length) break
+    all.push(...data)
+    if (data.length < PAGE_SIZE) break
+    from += PAGE_SIZE
+  }
+
+  return all
+}
+
+async function fetchAllContractors(supabase: SupabaseClient): Promise<ContractorSitemapRow[]> {
+  return fetchAllRows(
+    (from, to) =>
+      supabase
+        .from('contractors')
+        .select('slug, updated_at, city, state')
+        .eq('trade', TRADE_KEY)
+        .neq('subscription_status', 'cancelled')
+        // Deterministic order so pages never skip or duplicate rows.
+        .order('slug', { ascending: true })
+        .range(from, to),
+    'contractors',
+  )
+}
+
+async function fetchAllBlogPosts(supabase: SupabaseClient): Promise<BlogSitemapRow[]> {
+  return fetchAllRows(
+    (from, to) =>
+      supabase
+        .from('blog_posts')
+        .select('slug, published_at, updated_at')
+        .eq('trade', TRADE_KEY)
+        .eq('status', 'published')
+        .not('published_at', 'is', null)
+        .order('slug', { ascending: true })
+        .range(from, to),
+    'blog_posts',
+  )
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes: MetadataRoute.Sitemap = []
@@ -58,13 +128,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // shared across every trade directory, so an unscoped query emits other
     // trades' contractor/city URLs that this site 404s on (crawl 2026-07-14:
     // 200+ 404s, 193 4XX-in-sitemap).
-    const { data: contractors } = await supabase
-      .from('contractors')
-      .select('slug, updated_at, city, state')
-      .eq('trade', TRADE_KEY)
-      .neq('subscription_status', 'cancelled')
+    // Page past PostgREST's 1,000-row default so every visible listing is included.
+    const contractors = await fetchAllContractors(supabase)
 
-    if (contractors) {
+    if (contractors.length) {
       // Individual contractor pages
       contractors.forEach(c => {
         routes.push({
@@ -86,13 +153,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
       for (const c of contractors) {
         if (!c.city || !c.state) continue
+        const city = c.city
+        const stateRaw = c.state
         const stateObj = US_STATES.find(
-          s => s.abbr.toLowerCase() === c.state.toLowerCase() || s.name.toLowerCase() === c.state.toLowerCase()
+          s => s.abbr.toLowerCase() === stateRaw.toLowerCase() || s.name.toLowerCase() === stateRaw.toLowerCase()
         )
         if (!stateObj) continue
-        const key = `${stateSlug(stateObj.name)}|${citySlug(c.city)}`
+        const key = `${stateSlug(stateObj.name)}|${citySlug(city)}`
         cityCount.set(key, (cityCount.get(key) || 0) + 1)
-        if (!cityMeta.has(key)) cityMeta.set(key, { city: citySlug(c.city), state: stateSlug(stateObj.name) })
+        if (!cityMeta.has(key)) cityMeta.set(key, { city: citySlug(city), state: stateSlug(stateObj.name) })
       }
 
       for (const [key, { city, state }] of cityMeta) {
@@ -112,15 +181,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     }
 
-    // Blog posts
-    const { data: blogPosts } = await supabase
-      .from('blog_posts')
-      .select('slug, published_at, updated_at')
-      .eq('trade', TRADE_KEY)
-      .eq('status', 'published')
-      .not('published_at', 'is', null)
+    // Blog posts — same PostgREST page cap; paginate so growth cannot truncate.
+    const blogPosts = await fetchAllBlogPosts(supabase)
 
-    if (blogPosts) {
+    if (blogPosts.length) {
       // Blog index page
       routes.push({
         url: `${SITE_URL}/blog`,
