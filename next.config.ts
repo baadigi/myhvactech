@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next'
+import { archivedBlogRedirects } from './src/lib/archived-blog-redirects'
 
 const securityHeaders = [
   { key: 'X-DNS-Prefetch-Control', value: 'on' },
@@ -51,6 +52,8 @@ const nextConfig: NextConfig = {
       { source: '/contractors', destination: '/search', permanent: true },
       // Paid pricing page retired — listings are free for now.
       { source: '/for-contractors/pricing', destination: '/for-contractors', permanent: true },
+      // Dead AI blog posts → relevant commercial pages (archive SQL applied after deploy).
+      ...archivedBlogRedirects,
     ]
   },
   poweredByHeader: false,

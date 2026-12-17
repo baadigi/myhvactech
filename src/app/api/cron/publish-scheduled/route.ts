@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { TRADE_KEY } from '@/lib/trade-scope'
+import { isAiBlogWriterEnabled } from '@/lib/ai-blog-writer'
 
 // Vercel Cron or manual trigger with secret.
 // Vercel Cron sends `Authorization: Bearer $CRON_SECRET` when CRON_SECRET is set.
@@ -15,6 +16,17 @@ function validateCron(request: NextRequest): boolean {
 export async function GET(request: NextRequest) {
   if (!validateCron(request)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+
+  // Default paused: unset/false AI_BLOG_WRITER_ENABLED skips auto-publish.
+  // Re-enable with AI_BLOG_WRITER_ENABLED=true (see src/lib/ai-blog-writer.ts).
+  if (!isAiBlogWriterEnabled()) {
+    return NextResponse.json({
+      success: true,
+      paused: true,
+      published: 0,
+      message: 'AI blog writer is paused (set AI_BLOG_WRITER_ENABLED=true to resume)',
+    })
   }
 
   try {
