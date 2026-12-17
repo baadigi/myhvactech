@@ -4,6 +4,7 @@ import { Search, Building2, ArrowRight, Shield } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import { TRADE_KEY } from '@/lib/trade-scope'
 import { SITE_URL } from '@/lib/constants'
+import ContractorNewsletterForm from '@/components/ContractorNewsletterForm'
 
 export const metadata: Metadata = {
   title: 'Claim Your Listing',
@@ -165,6 +166,17 @@ export default async function ClaimIndexPage({ searchParams }: Props) {
               </Link>
             </div>
           )}
+
+          {/* Newsletter opt-in */}
+          <div className="mt-10 bg-white border border-neutral-200 rounded-xl p-5 md:p-6">
+            <h2 className="text-base font-semibold text-neutral-900 mb-1">
+              Stay ahead of commercial HVAC demand
+            </h2>
+            <p className="text-xs text-neutral-500 mb-4">
+              Opt in for contractor updates on market slots, verification tips, and property-manager lead routing. Commercial HVAC only — never residential.
+            </p>
+            <ContractorNewsletterForm source="myhvac.tech claim page newsletter" />
+          </div>
         </div>
       </section>
     </main>
