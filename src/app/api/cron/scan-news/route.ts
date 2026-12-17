@@ -92,7 +92,7 @@ async function insertInlineImages(
   title: string,
   maxImages: number
 ): Promise<string> {
-  if (!process.env.OPENAI_API_KEY || !bodyHtml) return bodyHtml
+  if (!process.env.GOOGLE_AI_API_KEY || !bodyHtml) return bodyHtml
 
   const sections = bodyHtml.split(/(?=<h2)/i).filter((s) => s.trim())
   if (sections.length < 3) return bodyHtml

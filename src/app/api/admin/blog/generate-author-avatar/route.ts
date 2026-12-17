@@ -25,15 +25,15 @@ export async function POST() {
   if (!(await isAdmin())) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
-  if (!process.env.OPENAI_API_KEY) {
-    return NextResponse.json({ error: 'OPENAI_API_KEY not configured' }, { status: 500 })
+  if (!process.env.GOOGLE_AI_API_KEY) {
+    return NextResponse.json({ error: 'GOOGLE_AI_API_KEY not configured' }, { status: 500 })
   }
 
   const db = createAdminClient()
-  const url = await generateAndStoreImage(db, AVATAR_PROMPT, 'author/avatar.png', '1024x1024')
+  const url = await generateAndStoreImage(db, AVATAR_PROMPT, 'author/avatar.webp', '1024x1024')
 
   if (!url) {
-    return NextResponse.json({ error: 'Avatar generation failed (check OPENAI_API_KEY / logs)' }, { status: 500 })
+    return NextResponse.json({ error: 'Avatar generation failed (check GOOGLE_AI_API_KEY / logs)' }, { status: 500 })
   }
   return NextResponse.json({ success: true, url })
 }

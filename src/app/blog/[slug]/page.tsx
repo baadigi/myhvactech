@@ -77,6 +77,15 @@ export async function generateMetadata({
     return { title: 'Post Not Found' }
   }
 
+  const ogImage = post.cover_image_url
+    ? {
+        url: post.cover_image_url,
+        width: 1536,
+        height: 1024,
+        alt: post.title,
+      }
+    : undefined
+
   return {
     title: post.meta_title || post.title,
     description: post.meta_description || post.excerpt || undefined,
@@ -85,12 +94,13 @@ export async function generateMetadata({
       title: post.meta_title || post.title,
       description: post.meta_description || post.excerpt || undefined,
       type: 'article',
-      ...(post.cover_image_url ? { images: [{ url: post.cover_image_url }] } : {}),
+      ...(ogImage ? { images: [ogImage] } : {}),
     },
     twitter: {
       card: 'summary_large_image',
       title: post.meta_title || post.title,
       description: post.meta_description || post.excerpt || undefined,
+      ...(post.cover_image_url ? { images: [post.cover_image_url] } : {}),
     },
   }
 }
@@ -119,7 +129,7 @@ export default async function BlogPostPage({
 
   const readTime = estimateReadTime(typedPost.body)
 
-  // Fetch related posts (same category, excluding current post)
+  // Related Articles: same category, published only (excludes draft + archived).
   const { data: relatedPosts } = await supabase
     .from('blog_posts')
     .select('id, title, slug, excerpt, cover_image_url, category, author_name, published_at, body')

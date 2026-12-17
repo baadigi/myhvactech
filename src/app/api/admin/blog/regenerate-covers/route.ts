@@ -21,11 +21,11 @@ export async function POST(request: Request) {
   if (!(await isAdmin())) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
-  if (!process.env.OPENAI_API_KEY) {
-    return NextResponse.json({ error: 'OPENAI_API_KEY not configured' }, { status: 500 })
+  if (!process.env.GOOGLE_AI_API_KEY) {
+    return NextResponse.json({ error: 'GOOGLE_AI_API_KEY not configured' }, { status: 500 })
   }
 
-  // gpt-image-1 takes ~15-30s per image, so process a SMALL batch per call and
+  // Gemini image gen is slow enough that we process a SMALL batch per call and
   // let the client loop until `remaining` is 0 (avoids the function timeout).
   let limit = 4
   let onlyAuto = false
