@@ -5,6 +5,7 @@ import { offTradeReason } from '@/lib/trade-guard'
 import { pickSubject, imagePrompt, generateAndStoreImage } from '@/lib/blog-images'
 import { submitToIndexNow } from '@/lib/indexnow'
 import { SITE_URL } from '@/lib/constants'
+import { isAiBlogWriterEnabled } from '@/lib/ai-blog-writer'
 
 // One run does up to 2 Perplexity calls + 4 image generations sequentially,
 // so give the function plenty of headroom (Vercel Pro allows up to 300s).
@@ -410,6 +411,17 @@ async function tryGenerateFromQueue(
 export async function GET(request: NextRequest) {
   if (!validateCron(request)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+
+  // Default paused: unset/false AI_BLOG_WRITER_ENABLED skips generation + publish.
+  // Re-enable with AI_BLOG_WRITER_ENABLED=true (see src/lib/ai-blog-writer.ts).
+  if (!isAiBlogWriterEnabled()) {
+    return NextResponse.json({
+      success: true,
+      paused: true,
+      published: 0,
+      message: 'AI blog writer is paused (set AI_BLOG_WRITER_ENABLED=true to resume)',
+    })
   }
 
   try {
