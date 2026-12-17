@@ -181,7 +181,7 @@ export default function AdminBlogPage() {
     setRegenCovers(true)
     setScanResult(null)
     try {
-      // gpt-image-1 is slow, so the route does a few at a time — loop until done.
+      // Gemini image gen is slow, so the route does a few at a time — loop until done.
       let done = 0
       let remaining = 1
       let guard = 0
