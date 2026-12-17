@@ -68,7 +68,7 @@ export default function ClaimListingClient({ contractor }: { contractor: Contrac
     <a
       href={`https://audit.baadigi.com/?url=${encodeURIComponent(contractor.website)}&src=${TRADE_KEY}-claim`}
       target="_blank"
-      rel="noopener noreferrer"
+      rel="nofollow noopener noreferrer"
       onClick={() => trackEvent('audit_cta_click')}
       className="block rounded-lg border border-primary-200 bg-primary-50 p-4 mb-6 hover:border-primary-300 transition-colors"
     >

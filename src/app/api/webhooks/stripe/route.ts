@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { headers } from 'next/headers'
+import { revalidatePath } from 'next/cache'
 import Stripe from 'stripe'
 import { createClient } from '@supabase/supabase-js'
 
@@ -120,6 +121,8 @@ export async function POST(request: Request) {
       console.log(`Unhandled Stripe event: ${event.type}`)
   }
 
+  // Paid status changes ordering/badges on city pages; pages cache 24h, so purge now (rare event).
+  revalidatePath('/', 'layout')
   return NextResponse.json({ received: true })
 }
 

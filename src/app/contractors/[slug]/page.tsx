@@ -25,7 +25,7 @@ import { clampTitle, clampDescription } from '@/lib/seo'
 // ISR: cache at the edge, refresh hourly (public service-role data only).
 // generateStaticParams (even empty) is required to opt a dynamic route into
 // ISR — without it `revalidate` is ignored and the page renders dynamically.
-export const revalidate = 3600
+export const revalidate = 86400 // ponytail: 24h; Stripe webhook purges on paid-status changes
 export function generateStaticParams() {
   return []
 }
@@ -530,7 +530,7 @@ export default async function ContractorProfilePage({ params }: Props) {
               <a
                 href={`https://audit.baadigi.com/?url=${encodeURIComponent(externalUrl(contractor.website) || contractor.website)}&src=${TRADE_KEY}-listing`}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="nofollow noopener noreferrer"
                 className="text-primary-600 hover:text-primary-700 font-medium underline underline-offset-2"
               >
                 See your free visibility report

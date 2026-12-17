@@ -11,7 +11,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { TRADE_KEY } from '@/lib/trade-scope'
 
 // ISR: cache at the edge, refresh hourly (public service-role data only).
-export const revalidate = 3600
+export const revalidate = 86400 // ponytail: 24h; Stripe webhook purges on paid-status changes
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
