@@ -49,6 +49,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/contractors', destination: '/search', permanent: true },
+      // Paid pricing page retired — listings are free for now.
+      { source: '/for-contractors/pricing', destination: '/for-contractors', permanent: true },
     ]
   },
   poweredByHeader: false,

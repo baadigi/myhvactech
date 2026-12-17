@@ -3,10 +3,10 @@ import Link from 'next/link'
 import {
   CheckCircle, Star, Shield,
   Bell, HelpCircle, ArrowRight, Building2,
-  MapPin, Award, Filter, Clock, DollarSign,
-  Users, Zap, Target
+  Award, Filter, DollarSign, Target
 } from 'lucide-react'
 import { SITE_URL } from '@/lib/constants'
+import ContractorNewsletterForm from '@/components/ContractorNewsletterForm'
 
 export const metadata: Metadata = {
   title: 'Get Commercial HVAC Leads from Property Managers',
@@ -39,7 +39,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      "Our Gold slot in the Phoenix metro pays for itself in one lead per quarter. We've won three multi-site service agreements this year that came directly through this platform.",
+      "Claiming our free listing in the Phoenix metro paid for itself many times over. We've won three multi-site service agreements this year that came directly through this platform.",
     name: 'Derek Thompson',
     company: 'ArcticAir Commercial HVAC',
     city: 'Phoenix, AZ',
@@ -339,6 +339,21 @@ export default function ForContractorsPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ── Contractor newsletter ─────────────────────────────────────────── */}
+      <section className="py-16 px-4 bg-white border-t border-neutral-100">
+        <div className="max-w-xl mx-auto">
+          <div className="text-center mb-6">
+            <h2 className="text-2xl md:text-3xl font-bold text-neutral-900 font-display mb-2">
+              Commercial HVAC contractor updates
+            </h2>
+            <p className="text-neutral-500 text-sm max-w-md mx-auto">
+              Market tips, listing best practices, and lead-routing news for commercial HVAC contractors — never residential or homeowner content.
+            </p>
+          </div>
+          <ContractorNewsletterForm source="myhvac.tech for-contractors newsletter" />
         </div>
       </section>
 
