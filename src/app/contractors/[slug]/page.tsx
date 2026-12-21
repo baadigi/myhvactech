@@ -170,9 +170,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!contractor) return { title: 'Contractor Not Found' }
 
-  const rawTitle = contractor.meta_title
-    ? contractor.meta_title.replace(/\s*\|\s*My HVAC Tech\s*$/i, '')
-    : `${contractor.company_name} — Commercial HVAC in ${contractor.city}, ${contractor.state}`
+  // Longest version that fits in 60 chars, so long company names lose the
+  // filler words instead of getting chopped mid-phrase ("… — Commercial HVAC in").
+  const where = `${contractor.city}, ${contractor.state}`
+  const rawTitle = [
+    contractor.meta_title?.replace(/\s*\|\s*My HVAC Tech\s*$/i, ''),
+    `${contractor.company_name} — Commercial HVAC in ${where}`,
+    `${contractor.company_name} — HVAC in ${where}`,
+    `${contractor.company_name} — ${where}`,
+  ].find((t) => t && t.length <= 60) ?? contractor.company_name
 
   return {
     // `absolute` opts out of the global "%s | My HVAC Tech" template so the
