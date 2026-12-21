@@ -207,6 +207,9 @@ interface ItemListProps {
 }
 
 export function ItemListSchema({ items }: ItemListProps) {
+  // Google's carousel rich result needs at least 2 items; a 1-item list is a
+  // validation error (22 one-city state pages in the Dec 2026 crawl).
+  if (items.length < 2) return null
   const data = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
