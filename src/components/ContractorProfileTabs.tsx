@@ -16,6 +16,11 @@ import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/utils'
 import MapEmbed from '@/components/MapEmbed'
 
+// ponytail: off since 2026-12-21. Every Google photo 502'd: saved photo_references
+// expired (400) and Google denies the Photo call even on fresh ones (403).
+// Flip to true after the Photo API works again AND the references are re-synced.
+const SHOW_GOOGLE_PHOTOS = false
+
 type Tab = 'overview' | 'services' | 'reviews' | 'projects' | 'photos'
 
 interface Props {
@@ -896,7 +901,7 @@ export default function ContractorProfileTabs({ contractor }: Props) {
             </div>
           ) : (
             /* Show Google photos if no uploaded photos */
-            contractor.google_photos && contractor.google_photos.length > 0 ? (
+            SHOW_GOOGLE_PHOTOS && contractor.google_photos && contractor.google_photos.length > 0 ? (
               <>
                 <p className="text-xs text-neutral-400 mb-3">Photos from Google Business Profile</p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
