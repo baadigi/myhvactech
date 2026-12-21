@@ -29,3 +29,19 @@ export async function getCityContractors(slug: string, stateAbbr: string, order:
   const byId = new Map((data ?? []).map((c) => [c.id, c]))
   return ids.map((id) => byId.get(id)).filter(Boolean) as unknown as Contractor[]
 }
+
+// Name + slug for EVERY contractor in a city, so the city page can link the
+// ones past the top-20 cards. Without this, 2,417 listings in 79 big cities
+// had no internal link at all (Dec 2026 crawl).
+// ponytail: one state-wide query; Supabase caps a response at 1,000 rows and the
+// biggest state is at 922. Page with .range() when a state passes 1,000.
+export async function getCityContractorLinks(slug: string, stateAbbr: string): Promise<{ slug: string; company_name: string }[]> {
+  const { data } = await createAdminClient()
+    .from('contractors')
+    .select('slug, company_name, city')
+    .eq('trade', TRADE_KEY)
+    .eq('state', stateAbbr)
+    .neq('subscription_status', 'cancelled')
+    .order('company_name')
+  return (data ?? []).filter((c) => citySlug(c.city) === slug)
+}

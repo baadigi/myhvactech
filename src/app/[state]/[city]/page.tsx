@@ -9,7 +9,7 @@ import ContractorCard from '@/components/ContractorCard'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { TRADE_KEY } from '@/lib/trade-scope'
 import { citySlug } from '@/lib/slug'
-import { getCityContractors } from '@/lib/city-contractors'
+import { getCityContractors, getCityContractorLinks } from '@/lib/city-contractors'
 import { buildOpenGraph } from '@/lib/og'
 
 // ISR: cache rendered pages at the edge, refresh hourly. These pages read only
@@ -162,10 +162,14 @@ export default async function CityPage({ params }: Props) {
   const stateObj = getStateObj(state)
   if (!stateObj) notFound()
 
-  const [contractors, nearbyCities] = await Promise.all([
+  const [contractors, nearbyCities, allLinks] = await Promise.all([
     getContractorsForCity(city, stateObj.abbr),
     getNearbyCities(cityName, stateObj.abbr),
+    getCityContractorLinks(city, stateObj.abbr),
   ])
+  // Listings past the top-20 cards still need a link from this page.
+  const shown = new Set(contractors.map((c) => c.slug))
+  const moreContractors = allLinks.filter((c) => !shown.has(c.slug))
 
   const stats = getCityStats(contractors)
   const contractorCount = stats.count
@@ -301,6 +305,27 @@ export default async function CityPage({ params }: Props) {
             </div>
           )}
         </section>
+
+        {/* ── More Contractors (past the top 20) ───────────────────────── */}
+        {moreContractors.length > 0 && (
+          <section className="mb-12">
+            <h2 className="text-xl font-semibold text-neutral-900 mb-4">
+              More Commercial HVAC Contractors in {cityName}
+            </h2>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+              {moreContractors.map((c) => (
+                <li key={c.slug}>
+                  <Link
+                    href={`/contractors/${c.slug}`}
+                    className="inline-block py-3 text-sm text-primary-600 hover:text-primary-700 hover:underline"
+                  >
+                    {c.company_name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* ── Services in City ─────────────────────────────────────────── */}
         <section className="mb-12">
