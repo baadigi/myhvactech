@@ -177,9 +177,9 @@ function buildBody(
     ? `<h2>Find a Qualified Commercial HVAC Contractor in ${escapeHtml(locationLink.city)}</h2>
 <p>Looking for help in ${escapeHtml(locationLink.city)}? See <a href="${locationLink.path}">commercial HVAC contractors in ${escapeHtml(
         locationLink.city
-      )}</a>. You can also browse <a href="/contractors">all commercial HVAC contractors</a>, explore <a href="/services">commercial HVAC services</a> like preventive maintenance, retrofits, and emergency repair, or — if you're a contractor — <a href="/for-contractors">list your business on My HVAC Tech</a>.</p>`
+      )}</a>. You can also browse <a href="/search">all commercial HVAC contractors</a>, explore <a href="/services">commercial HVAC services</a> like preventive maintenance, retrofits, and emergency repair, or — if you're a contractor — <a href="/for-contractors">list your business on My HVAC Tech</a>.</p>`
     : `<h2>Find a Qualified Commercial HVAC Contractor</h2>
-<p>Need help acting on this? Browse vetted <a href="/contractors">commercial HVAC contractors</a> in your area, or explore <a href="/services">commercial HVAC services</a> like preventive maintenance, retrofits, and emergency repair. Are you a contractor? <a href="/for-contractors">List your business on My HVAC Tech</a> to reach property and facility managers actively searching for help.</p>`
+<p>Need help acting on this? Browse vetted <a href="/search">commercial HVAC contractors</a> in your area, or explore <a href="/services">commercial HVAC services</a> like preventive maintenance, retrofits, and emergency repair. Are you a contractor? <a href="/for-contractors">List your business on My HVAC Tech</a> to reach property and facility managers actively searching for help.</p>`
 
   // Real outbound source links from Perplexity's citations (deduped, nofollow).
   const uniqueSources = Array.from(new Set(sources.filter(Boolean))).slice(0, 6)
