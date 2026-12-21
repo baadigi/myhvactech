@@ -306,7 +306,7 @@ async function handleScopeAgentExtras(
 
   // 2) Notify shortlisted contractors — only those with an email on file.
   //    Emails looked up server-side, trade-scoped — never trusted from client.
-  const { data: contractors } = await supabase
+  const { data: contractors } = await createAdminClient()
     .from('contractors')
     .select('id, company_name, email')
     .in('id', shortlistIds)

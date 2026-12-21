@@ -10,7 +10,7 @@
 // "Why chosen" reasons are generated only from fields that actually have data.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { TRADE_KEY } from '@/lib/trade-scope'
 import { SERVICE_TYPES, SYSTEM_TYPES, BUILDING_TYPES, SITE_NAME, TIMING_OPTIONS } from '@/lib/constants'
 
@@ -45,7 +45,8 @@ export async function findContractors(params: {
   state?: string | null
   service?: string | null
 }): Promise<ScopeContractor[]> {
-  const supabase = await createClient()
+  // service role: anon can no longer read contractors.email or call search_contractors
+  const supabase = createAdminClient()
   const { city, state } = params
 
   let query = supabase.from('contractors').select(COLS).eq('trade', TRADE_KEY).neq('subscription_status', 'cancelled').limit(25)
