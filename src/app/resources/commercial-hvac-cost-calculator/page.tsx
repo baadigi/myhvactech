@@ -43,12 +43,11 @@ const FAQ = [
 export default function CostCalculatorPage() {
   const webApp = {
     '@context': 'https://schema.org',
-    '@type': 'WebApplication',
+    // WebPage, not WebApplication: Google's Software App rich result requires an
+    // aggregateRating or review, and this tool has no real ratings to publish.
+    '@type': 'WebPage',
     name: 'Commercial HVAC Cost Calculator',
     url: `${SITE_URL}/resources/commercial-hvac-cost-calculator`,
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     description: DESC,
   }
 
