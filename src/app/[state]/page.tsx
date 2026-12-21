@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { MapPin, ChevronRight, Search, Star, Shield } from 'lucide-react'
 import { US_STATES, HVAC_SERVICES, SITE_URL } from '@/lib/constants'
 import { buildOpenGraph } from '@/lib/og'
+import { firstFit } from '@/lib/seo'
 import { FAQSchema, BreadcrumbSchema, ItemListSchema } from '@/components/SchemaOrg'
 import type { Contractor } from '@/lib/types'
 import ContractorCard from '@/components/ContractorCard'
@@ -88,7 +89,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `Commercial HVAC Contractors in ${stateObj.name}`,
-    description: `Find top-rated commercial HVAC contractors in ${stateObj.name}. Compare verified reviews, request free quotes, and hire certified professionals for your building.`,
+    description: firstFit(
+      155,
+      `Find top-rated commercial HVAC contractors in ${stateObj.name}. Compare verified reviews, request free quotes, and hire certified professionals for your building.`,
+      `Find top-rated commercial HVAC contractors in ${stateObj.name}. Compare verified reviews, request free quotes, and hire certified professionals.`,
+    ),
     alternates: { canonical: `${SITE_URL}/${state}` },
     openGraph: buildOpenGraph({
       title: `Commercial HVAC Contractors in ${stateObj.name}`,

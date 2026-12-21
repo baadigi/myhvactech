@@ -11,6 +11,7 @@ import { TRADE_KEY } from '@/lib/trade-scope'
 import { citySlug } from '@/lib/slug'
 import { getCityContractors, getCityContractorLinks } from '@/lib/city-contractors'
 import { buildOpenGraph } from '@/lib/og'
+import { firstFit } from '@/lib/seo'
 
 // ISR: cache rendered pages at the edge, refresh hourly. These pages read only
 // public service-role data (no per-request state), so they're safe to cache.
@@ -116,7 +117,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `Best Commercial HVAC Contractors in ${cityName}, ${stateDisplay}`,
-    description: `Find and compare the best commercial HVAC contractors in ${cityName}, ${stateDisplay}. Verified reviews, licensed professionals, free quotes for your commercial property.`,
+    description: firstFit(
+      155,
+      `Find and compare the best commercial HVAC contractors in ${cityName}, ${stateDisplay}. Verified reviews, licensed professionals, free quotes for your commercial property.`,
+      `Find and compare the best commercial HVAC contractors in ${cityName}, ${stateDisplay}. Verified reviews, licensed professionals, and free quotes.`,
+    ),
     alternates: { canonical: `${SITE_URL}/${state}/${city}` },
     ...(!shouldIndex && { robots: { index: false, follow: true } }),
     openGraph: buildOpenGraph({

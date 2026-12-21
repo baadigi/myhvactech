@@ -1,5 +1,5 @@
 // Word-boundary-safe clamps so page <title>/meta description stay within the
-// lengths Google renders (~60 chars / ~160 chars). Applied in the money-page
+// lengths Google renders (~60 chars / ~155 chars). Applied in the money-page
 // generateMetadata()s; a no-op on already-short strings.
 
 export function clampTitle(title: string, max = 60): string {
@@ -10,12 +10,22 @@ export function clampTitle(title: string, max = 60): string {
   return (lastSpace > 20 ? cut.slice(0, lastSpace) : cut).trim()
 }
 
-export function clampDescription(desc: string, max = 160): string {
+export function clampDescription(desc: string, max = 155): string {
   const d = desc.trim()
   if (d.length <= max) return d
+  // Prefer ending on a whole sentence when that still leaves a useful length:
+  // "…since 1980. Call today." → "…since 1980." instead of "…since 1980. Call…".
+  const head = d.slice(0, max + 1)
+  const end = Math.max(head.lastIndexOf('. '), head.lastIndexOf('! '), head.lastIndexOf('? '))
+  if (end >= 120) return head.slice(0, end + 1)
   const cut = d.slice(0, max - 1)
   const lastSpace = cut.lastIndexOf(' ')
   return (lastSpace > 60 ? cut.slice(0, lastSpace) : cut).trimEnd() + '…'
+}
+
+// First wording that fits the budget (longest first); falls back to the last.
+export function firstFit(max: number, ...options: string[]): string {
+  return options.find((o) => o.length <= max) ?? options[options.length - 1]
 }
 
 // Cleans a blog body's inline <img> tags before they're rendered raw:
