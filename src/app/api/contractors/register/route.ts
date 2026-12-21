@@ -234,7 +234,7 @@ export async function POST(request: NextRequest) {
     const { data: contractor, error: insertError } = await supabase
       .from('contractors')
       .insert(withTrade(contractorPayload))
-      .select()
+      .select('id, slug, company_name, city, state, website')
       .single()
 
     if (insertError || !contractor) {

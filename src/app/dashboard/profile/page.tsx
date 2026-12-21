@@ -3,7 +3,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
-import { TRADE_KEY } from '@/lib/trade-scope'
 import { Button } from '@/components/ui/Button'
 import {
   BUILDING_TYPES,
@@ -221,14 +220,11 @@ export default function ProfilePage() {
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) { setLoading(false); return }
 
-    const { data, error } = await supabase
-      .from('contractors')
-      .select('*')
-      .eq('trade', TRADE_KEY)
-      .eq('owner_id', user.id)
-      .single()
+    // Own row via the server: `email` is not readable with the browser client.
+    const res = await fetch('/api/dashboard/profile', { cache: 'no-store' }).catch(() => null)
+    const data = res?.ok ? (await res.json()).contractor : null
 
-    if (error || !data) { setLoading(false); return }
+    if (!data) { setLoading(false); return }
 
     setContractor(data as Contractor)
 
@@ -324,7 +320,8 @@ export default function ProfilePage() {
     } else {
       setToast({ message: 'Profile saved successfully', type: 'success' })
       // Refresh contractor
-      const { data } = await supabase.from('contractors').select('*').eq('trade', TRADE_KEY).eq('id', contractor.id).single()
+      const res = await fetch('/api/dashboard/profile', { cache: 'no-store' }).catch(() => null)
+      const data = res?.ok ? (await res.json()).contractor : null
       if (data) setContractor(data as Contractor)
     }
   }

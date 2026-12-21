@@ -106,7 +106,7 @@ export default async function DashboardPage() {
 
   const { data: contractor } = await supabase
     .from('contractors')
-    .select('*')
+    .select('id, company_name, slug, listing_status, profile_views, review_count, avg_rating')
     .eq('trade', TRADE_KEY)
     .eq('owner_id', user.id)
     .single()
