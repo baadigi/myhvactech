@@ -20,7 +20,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { TRADE_KEY } from '@/lib/trade-scope'
 import { citySlug as toCitySlug, stateSlug as toStateSlug } from '@/lib/slug'
 import { buildOpenGraph } from '@/lib/og'
-import { clampTitle, clampDescription } from '@/lib/seo'
+import { clampDescription } from '@/lib/seo'
 
 // ISR: cache at the edge, refresh hourly (public service-role data only).
 // generateStaticParams (even empty) is required to opt a dynamic route into
@@ -178,12 +178,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     `${contractor.company_name} — Commercial HVAC in ${where}`,
     `${contractor.company_name} — HVAC in ${where}`,
     `${contractor.company_name} — ${where}`,
-  ].find((t) => t && t.length <= 60) ?? contractor.company_name
+  // Nothing fits: keep the city anyway. A few chars over beats a duplicate title.
+  ].find((t) => t && t.length <= 60) ?? `${contractor.company_name} — ${where}`
 
   return {
     // `absolute` opts out of the global "%s | My HVAC Tech" template so the
-    // clamp is a true 60-char budget (no hidden +15 suffix pushing it over).
-    title: { absolute: clampTitle(rawTitle) },
+    // 60-char budget above is real (no hidden +15 suffix pushing it over).
+    title: { absolute: rawTitle },
     description: clampDescription(contractor.meta_description || `Looking for a commercial HVAC contractor in ${contractor.city}, ${contractor.state}? ${contractor.company_name} is listed on My HVAC Tech with verified reviews and ratings — compare services and request a free quote.`),
     alternates: { canonical: `${SITE_URL}/contractors/${slug}` },
     openGraph: buildOpenGraph({
