@@ -116,7 +116,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const shouldIndex = contractors.length >= 3
 
   return {
-    title: `Best Commercial HVAC Contractors in ${cityName}, ${stateDisplay}`,
+    // `absolute` skips the "| My HVAC Tech" template so the 60-char budget is real.
+    title: {
+      absolute: firstFit(
+        60,
+        `Best Commercial HVAC Contractors in ${cityName}, ${stateDisplay} | My HVAC Tech`,
+        `Best Commercial HVAC Contractors in ${cityName}, ${stateDisplay}`,
+        `Commercial HVAC Contractors in ${cityName}, ${stateDisplay}`,
+      ),
+    },
     description: firstFit(
       155,
       `Find and compare the best commercial HVAC contractors in ${cityName}, ${stateDisplay}. Verified reviews, licensed professionals, free quotes for your commercial property.`,
