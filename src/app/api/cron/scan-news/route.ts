@@ -268,6 +268,15 @@ async function tryGenerateFromQueue(
   db: ReturnType<typeof createAdminClient>,
   category: string | null = null
 ): Promise<Record<string, unknown> | null> {
+  // A run killed by the function timeout never reaches revert(), leaving its topic
+  // on 'generating' forever. Put anything stuck for over an hour back in the queue.
+  await db
+    .from('blog_topics')
+    .update({ status: 'queued' })
+    .eq('trade', TRADE_KEY)
+    .eq('status', 'generating')
+    .lt('updated_at', new Date(Date.now() - 3600_000).toISOString())
+
   let q = db
     .from('blog_topics')
     .select('id, primary_keyword, category, target_city, location_page_path')
