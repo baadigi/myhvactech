@@ -88,7 +88,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!stateObj) return { title: 'Not Found' }
 
   return {
-    title: `Commercial HVAC Contractors in ${stateObj.name}`,
+    // `absolute` skips the "| My HVAC Tech" template so the 60-char budget is real.
+    title: {
+      absolute: firstFit(
+        60,
+        `Commercial HVAC Contractors in ${stateObj.name} | My HVAC Tech`,
+        `Commercial HVAC Contractors in ${stateObj.name}`,
+      ),
+    },
     description: firstFit(
       155,
       `Find top-rated commercial HVAC contractors in ${stateObj.name}. Compare verified reviews, request free quotes, and hire certified professionals for your building.`,
