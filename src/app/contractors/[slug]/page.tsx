@@ -163,6 +163,8 @@ function shortName(name: string, max: number): string {
   let t = name.slice(0, max + 1)
   const sp = t.lastIndexOf(' ')
   t = sp > 0 ? t.slice(0, sp) : name.slice(0, max)
+  // Drop a bracket the cut left open: "LLC (Authorized" → "LLC".
+  if (t.lastIndexOf('(') > t.lastIndexOf(')')) t = t.slice(0, t.lastIndexOf('('))
   return t.replace(/(\s+(and|&|of|the|for|-|–|—|\|))+$/i, '').replace(/[\s,;:&|\-–—]+$/, '') || name.slice(0, max)
 }
 
