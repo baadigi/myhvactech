@@ -57,6 +57,10 @@ const nextConfig: NextConfig = {
       // Allfaze listing moved Albany, NY → Williamstown, MA (their real location), Dec 2026.
       { source: '/contractors/allfaze-mechanical-inc-albany', destination: '/contractors/allfaze-mechanical-inc-williamstown', permanent: true },
       { source: '/for-contractors/claim/allfaze-mechanical-inc-albany', destination: '/for-contractors/claim/allfaze-mechanical-inc-williamstown', permanent: true },
+      // Pape is a Chevy truck dealer, not HVAC — listing removed Dec 2026.
+      { source: '/contractors/pape-commercial-truck-center-portland', destination: '/maine/portland', permanent: true },
+      { source: '/contractors/pape-commercial-truck-center-portland/:path*', destination: '/maine/portland', permanent: true },
+      { source: '/for-contractors/claim/pape-commercial-truck-center-portland', destination: '/maine/portland', permanent: true },
     ]
   },
   poweredByHeader: false,
