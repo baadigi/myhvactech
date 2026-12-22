@@ -6,7 +6,7 @@ import { FAQSchema, BreadcrumbSchema } from '@/components/SchemaOrg'
 import JsonLd from '@/components/JsonLd'
 import CostEstimator from '@/components/CostEstimator'
 
-const TITLE = 'Commercial HVAC Cost Calculator (2026 Estimates)'
+const TITLE = 'Commercial HVAC Cost Calculator (2026)'
 const DESC =
   'What will a commercial HVAC project cost? Estimate replacement, install, repair or upkeep by building, size and system, then get quotes from vetted pros.'
 

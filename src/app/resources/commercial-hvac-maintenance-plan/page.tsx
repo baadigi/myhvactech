@@ -5,7 +5,7 @@ import { SITE_URL } from '@/lib/constants'
 import { FAQSchema, BreadcrumbSchema } from '@/components/SchemaOrg'
 import MaintenancePlanBuilder from '@/components/MaintenancePlanBuilder'
 
-const TITLE = 'Commercial HVAC Preventive Maintenance Plan (Free Builder)'
+const TITLE = 'Commercial HVAC Maintenance Plan Builder'
 const DESC =
   'What should commercial HVAC maintenance include? Build a plan of tasks and visit timing by building type and system, then get it quoted by vetted pros.'
 

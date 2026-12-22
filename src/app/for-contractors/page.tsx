@@ -9,7 +9,7 @@ import { SITE_URL } from '@/lib/constants'
 import ContractorNewsletterForm from '@/components/ContractorNewsletterForm'
 
 export const metadata: Metadata = {
-  title: 'Get Commercial HVAC Leads from Property Managers',
+  title: 'Commercial HVAC Leads from Property Managers',
   description:
     'Want commercial HVAC leads? We route quote requests from facility and property managers to vetted contractors. No residential leads. Claim your slot.',
   alternates: { canonical: `${SITE_URL}/for-contractors` },

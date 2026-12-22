@@ -86,19 +86,22 @@ export async function generateMetadata({
       }
     : undefined
 
+  // ponytail: old posts stored "… | My HVAC Tech Blog"; strip it, then add the brand only if it still fits 60.
+  const seoTitle = (post.meta_title || post.title).replace(/\s*\|\s*My HVAC Tech( Blog)?\s*$/i, '')
+
   return {
-    title: post.meta_title || post.title,
+    title: seoTitle.length + ' | My HVAC Tech'.length <= 60 ? seoTitle : { absolute: seoTitle },
     description: post.meta_description || post.excerpt || undefined,
     alternates: { canonical: `${SITE_URL}/blog/${slug}` },
     openGraph: {
-      title: post.meta_title || post.title,
+      title: seoTitle,
       description: post.meta_description || post.excerpt || undefined,
       type: 'article',
       ...(ogImage ? { images: [ogImage] } : {}),
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.meta_title || post.title,
+      title: seoTitle,
       description: post.meta_description || post.excerpt || undefined,
       ...(post.cover_image_url ? { images: [post.cover_image_url] } : {}),
     },

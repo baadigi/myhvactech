@@ -5,7 +5,7 @@ import { SITE_URL } from '@/lib/constants'
 import { FAQSchema, BreadcrumbSchema } from '@/components/SchemaOrg'
 import ContractorChecklist from '@/components/ContractorChecklist'
 
-const TITLE = 'How to Hire a Commercial HVAC Contractor (Checklist + Free RFP Template)'
+const TITLE = 'Commercial HVAC Contractor Checklist + RFP'
 const DESC =
   'How do you vet a commercial HVAC contractor? Check licensing, insurance, references and warranties. Free checklist and RFP template for facility managers.'
 

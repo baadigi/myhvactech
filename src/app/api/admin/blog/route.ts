@@ -165,7 +165,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Auto-generate SEO fields if not provided
-    const finalMetaTitle = meta_title || `${title} | My HVAC Tech Blog`
+    const finalMetaTitle = meta_title || title
     const excerptText = excerpt || (typeof postBody === 'string' ? postBody.replace(/<[^>]*>/g, '').slice(0, 300) : '')
     const finalMetaDescription = meta_description || excerptText.slice(0, 160)
 

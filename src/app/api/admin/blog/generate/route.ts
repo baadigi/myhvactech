@@ -484,7 +484,7 @@ export async function POST(request: NextRequest) {
       is_auto_generated: true,
       author_name: 'My HVAC Tech',
       author_email: admin.email,
-      meta_title: `${articleTitle} | My HVAC Tech Blog`,
+      meta_title: articleTitle,
       meta_description: articleExcerpt.slice(0, 160),
       published_at: null,
       updated_at: now,
