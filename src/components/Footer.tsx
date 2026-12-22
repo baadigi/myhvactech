@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Logo from '@/components/Logo'
-import { HVAC_SERVICES } from '@/lib/constants'
+import { HVAC_SERVICES, US_STATES } from '@/lib/constants'
+import { stateSlug } from '@/lib/slug'
 import { Instagram, Facebook } from 'lucide-react'
 
 const popularCities = [
@@ -128,6 +129,29 @@ export default function Footer() {
           </div>
         </div>
       </div>
+
+      {/* Browse by State: the only sitewide link to most state pages. Without it,
+          42 of 55 states (and their city pages and listings) were reachable only
+          through the sitemap (Dec 2026 crawl). */}
+      <nav aria-labelledby="footer-states" className="border-t border-neutral-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <h3 id="footer-states" className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
+            Browse by State
+          </h3>
+          <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-6">
+            {US_STATES.map((st) => (
+              <li key={st.abbr}>
+                <Link
+                  href={`/${stateSlug(st.name)}`}
+                  className="block py-3 lg:py-1.5 text-sm text-neutral-400 hover:text-white transition-colors"
+                >
+                  {st.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
 
       {/* Bottom bar */}
       <div className="border-t border-neutral-800">
