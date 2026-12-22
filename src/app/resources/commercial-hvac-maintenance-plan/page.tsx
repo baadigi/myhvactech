@@ -7,7 +7,7 @@ import MaintenancePlanBuilder from '@/components/MaintenancePlanBuilder'
 
 const TITLE = 'Commercial HVAC Preventive Maintenance Plan (Free Builder)'
 const DESC =
-  'Build a commercial HVAC preventive-maintenance plan in seconds — recommended tasks and visit cadence by building type and system — then get it quoted by vetted contractors.'
+  'What should commercial HVAC maintenance include? Build a plan of tasks and visit timing by building type and system, then get it quoted by vetted pros.'
 
 export const metadata: Metadata = {
   title: TITLE,

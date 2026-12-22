@@ -8,7 +8,7 @@ import CostEstimator from '@/components/CostEstimator'
 
 const TITLE = 'Commercial HVAC Cost Calculator (2026 Estimates)'
 const DESC =
-  'Free commercial HVAC cost calculator. Estimate replacement, new installation, repair, and maintenance costs by building type, square footage, and system — then get exact quotes from vetted contractors.'
+  'What will a commercial HVAC project cost? Estimate replacement, install, repair or upkeep by building, size and system, then get quotes from vetted pros.'
 
 export const metadata: Metadata = {
   title: TITLE,

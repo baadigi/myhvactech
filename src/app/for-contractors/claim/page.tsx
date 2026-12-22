@@ -9,7 +9,7 @@ import ContractorNewsletterForm from '@/components/ContractorNewsletterForm'
 export const metadata: Metadata = {
   title: 'Claim Your Listing',
   description:
-    'Find and claim your commercial HVAC business listing on My HVAC Tech. Verify ownership to manage your profile, respond to reviews, and receive leads from property managers.',
+    'Is your commercial HVAC business listed? Claim your My HVAC Tech listing to manage your profile, answer reviews and get leads from property managers.',
   alternates: { canonical: `${SITE_URL}/for-contractors/claim` },
 }
 

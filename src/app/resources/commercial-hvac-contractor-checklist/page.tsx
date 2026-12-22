@@ -7,7 +7,7 @@ import ContractorChecklist from '@/components/ContractorChecklist'
 
 const TITLE = 'How to Hire a Commercial HVAC Contractor (Checklist + Free RFP Template)'
 const DESC =
-  'A facility manager’s checklist for vetting commercial HVAC contractors — licensing, insurance, references, warranties — plus a free editable RFP template so every bid is apples-to-apples.'
+  'How do you vet a commercial HVAC contractor? Check licensing, insurance, references and warranties. Free checklist and RFP template for facility managers.'
 
 export const metadata: Metadata = {
   title: TITLE,
