@@ -64,6 +64,17 @@ const nextConfig: NextConfig = {
       { source: '/contractors/pape-commercial-truck-center-portland', destination: '/maine/portland', permanent: true },
       { source: '/contractors/pape-commercial-truck-center-portland/:path*', destination: '/maine/portland', permanent: true },
       { source: '/for-contractors/claim/pape-commercial-truck-center-portland', destination: '/maine/portland', permanent: true },
+      // Not HVAC contractors (parts distributors, a trade group, a truck-refrigeration dealer) — listings removed Dec 2026.
+      ...([
+        ['applied-industrial-technologies-cheyenne', '/wyoming/cheyenne'],
+        ['motion-casper', '/wyoming/casper'],
+        ['industrial-heating-equipment-association-cincinnati', '/ohio/cincinnati'],
+        ['mhc-carrier-transicold-little-rock-little-rock', '/arkansas/little-rock'],
+      ] as const).flatMap(([slug, destination]) => [
+        { source: `/contractors/${slug}`, destination, permanent: true },
+        { source: `/contractors/${slug}/:path*`, destination, permanent: true },
+        { source: `/for-contractors/claim/${slug}`, destination, permanent: true },
+      ]),
     ]
   },
   poweredByHeader: false,
