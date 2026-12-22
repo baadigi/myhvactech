@@ -54,6 +54,9 @@ const nextConfig: NextConfig = {
       { source: '/for-contractors/pricing', destination: '/for-contractors', permanent: true },
       // Dead AI blog posts → relevant commercial pages (archive SQL applied after deploy).
       ...archivedBlogRedirects,
+      // Allfaze listing moved Albany, NY → Williamstown, MA (their real location), Dec 2026.
+      { source: '/contractors/allfaze-mechanical-inc-albany', destination: '/contractors/allfaze-mechanical-inc-williamstown', permanent: true },
+      { source: '/for-contractors/claim/allfaze-mechanical-inc-albany', destination: '/for-contractors/claim/allfaze-mechanical-inc-williamstown', permanent: true },
     ]
   },
   poweredByHeader: false,
