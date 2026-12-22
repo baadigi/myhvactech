@@ -156,6 +156,16 @@ async function getSimilarContractors(contractor: { id: string; city: string; sta
   return data ?? []
 }
 
+// Trim a company name to `max` chars at a word break, dropping a dangling
+// connector or punctuation ("Heating, Air &" → "Heating").
+function shortName(name: string, max: number): string {
+  if (name.length <= max) return name
+  let t = name.slice(0, max + 1)
+  const sp = t.lastIndexOf(' ')
+  t = sp > 0 ? t.slice(0, sp) : name.slice(0, max)
+  return t.replace(/(\s+(and|&|of|the|for|-|–|—|\|))+$/i, '').replace(/[\s,;:&|\-–—]+$/, '') || name.slice(0, max)
+}
+
 // ─── Types ───────────────────────────────────────────────────────────────────
 
 interface Props {
@@ -178,8 +188,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     `${contractor.company_name} — Commercial HVAC in ${where}`,
     `${contractor.company_name} — HVAC in ${where}`,
     `${contractor.company_name} — ${where}`,
-  // Nothing fits: keep the city anyway. A few chars over beats a duplicate title.
-  ].find((t) => t && t.length <= 60) ?? `${contractor.company_name} — ${where}`
+  // Nothing fits: shorten the name at a word break and keep the city, so the
+  // title stays unique and readable ("Ambient Edge Heating — Las Vegas, NV").
+  ].find((t) => t && t.length <= 60) ?? `${shortName(contractor.company_name, 57 - where.length)} — ${where}`
 
   return {
     // `absolute` opts out of the global "%s | My HVAC Tech" template so the
