@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { MapPin, ChevronRight, Shield, Star, Clock, CheckCircle, Search, Building2 } from 'lucide-react'
+import { MapPin, ChevronRight, Shield, Star, Clock, CheckCircle, Search, Building2, Calculator, Wrench } from 'lucide-react'
 import { US_STATES, HVAC_SERVICES, SYSTEM_TYPES, SITE_URL } from '@/lib/constants'
 import { FAQSchema, BreadcrumbSchema, ItemListSchema } from '@/components/SchemaOrg'
 import type { Contractor } from '@/lib/types'
@@ -377,6 +377,75 @@ export default async function CityPage({ params }: Props) {
                 </div>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* ── Conversion CTAs (managers + contractors) ──────────────────── */}
+        <section
+          className="mb-12"
+          aria-label={`Next steps for commercial HVAC in ${cityName}`}
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Facility & property managers */}
+            <div className="bg-white border border-neutral-200 rounded-xl p-6 flex flex-col">
+              <div className="flex items-center gap-2.5 mb-3">
+                <div className="w-9 h-9 rounded-lg bg-primary-50 flex items-center justify-center shrink-0">
+                  <Building2 size={18} className="text-primary-600" aria-hidden="true" />
+                </div>
+                <h2 className="text-base font-semibold text-neutral-900 leading-snug">
+                  For Facility &amp; Property Managers
+                </h2>
+              </div>
+              <p className="text-sm text-neutral-600 leading-relaxed mb-5 flex-1">
+                Planning a commercial HVAC project in {cityName}? Get matched with local
+                contractors or estimate installed costs for RTUs, chillers, and VRF systems.
+              </p>
+              <div className="flex flex-col gap-2.5">
+                <Link
+                  href="/get-quotes"
+                  className="inline-flex items-center justify-center gap-1.5 bg-primary-600 text-white text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-primary-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+                >
+                  Request Commercial Quotes
+                </Link>
+                <Link
+                  href="/resources/commercial-hvac-cost-calculator"
+                  className="inline-flex items-center justify-center gap-1.5 text-sm font-medium text-primary-700 hover:text-primary-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 rounded-lg px-4 py-2"
+                >
+                  <Calculator size={14} aria-hidden="true" />
+                  Commercial HVAC Cost Calculator
+                </Link>
+              </div>
+            </div>
+
+            {/* Commercial HVAC contractors */}
+            <div className="bg-white border border-neutral-200 rounded-xl p-6 flex flex-col">
+              <div className="flex items-center gap-2.5 mb-3">
+                <div className="w-9 h-9 rounded-lg bg-primary-50 flex items-center justify-center shrink-0">
+                  <Wrench size={18} className="text-primary-600" aria-hidden="true" />
+                </div>
+                <h2 className="text-base font-semibold text-neutral-900 leading-snug">
+                  For {cityName} Commercial HVAC Contractors
+                </h2>
+              </div>
+              <p className="text-sm text-neutral-600 leading-relaxed mb-5 flex-1">
+                Are you a commercial HVAC contractor in {cityName}? Claim your free directory
+                listing and run a free website visibility scan to reach facility managers searching locally.
+              </p>
+              <div className="flex flex-col gap-2.5">
+                <Link
+                  href="/for-contractors/claim"
+                  className="inline-flex items-center justify-center gap-1.5 bg-primary-600 text-white text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-primary-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+                >
+                  Claim Free Listing
+                </Link>
+                <Link
+                  href="/for-contractors"
+                  className="inline-flex items-center justify-center gap-1.5 text-sm font-medium text-primary-700 hover:text-primary-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 rounded-lg px-4 py-2"
+                >
+                  Free Visibility Scan &amp; Contractor Info
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
 
