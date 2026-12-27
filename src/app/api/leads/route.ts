@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { withTrade } from '@/lib/trade-scope'
 import { sendNotification } from '@/lib/email'
 import { pushLeadToGHL } from '@/lib/ghl'
@@ -38,7 +38,8 @@ export async function POST(request: Request) {
       )
     }
 
-    const supabase = await createClient()
+    // Server-only client: the inserted row is read back below.
+    const supabase = createAdminClient()
 
     const forwarded = request.headers.get('x-forwarded-for')
     const ip_address = forwarded ? forwarded.split(',')[0].trim() : null

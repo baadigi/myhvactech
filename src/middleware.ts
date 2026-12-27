@@ -33,7 +33,6 @@ export async function middleware(request: NextRequest) {
   // Skip Supabase session refresh if env vars aren't configured
   if (
     !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
     process.env.NEXT_PUBLIC_SUPABASE_URL === 'https://placeholder.supabase.co'
   ) {
     return NextResponse.next({ request: { headers: requestHeaders } })

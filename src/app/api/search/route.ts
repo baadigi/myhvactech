@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
@@ -11,7 +11,8 @@ export async function GET(request: Request) {
   const page = parseInt(searchParams.get('page') || '1')
   const pageSize = 20
 
-  const supabase = await createClient()
+  // Server-only client
+  const supabase = createAdminClient()
 
   // Geo search
   if (lat && lng) {
