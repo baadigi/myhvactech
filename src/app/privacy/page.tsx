@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const EFFECTIVE_DATE = 'March 6, 2026'
 const LAST_UPDATED = 'March 6, 2026'
-const CONTACT_EMAIL = 'privacy@myhvac.tech'
+const CONTACT_EMAIL = 'listings@myhvac.tech'
 const COMPANY_NAME = 'BaaDigi LLC'
 const COMPANY_ADDRESS = 'United States'
 

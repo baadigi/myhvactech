@@ -18,6 +18,13 @@ function stripHtml(html: string): string {
   return html.replace(/<[^>]*>/g, '').trim()
 }
 
+const CONTACT_EMAIL = 'listings@myhvac.tech'
+
+// Older posts store the site address they were published with, so use the current one.
+function authorEmail(email: string | null): string {
+  return !email || email.toLowerCase().endsWith('@myhvac.tech') ? CONTACT_EMAIL : escapeXml(email)
+}
+
 export async function GET() {
   const db = createAdminClient()
 
@@ -60,7 +67,7 @@ export async function GET() {
       <pubDate>${pubDate}</pubDate>
       <description><![CDATA[${description}]]></description>
 ${post.body ? `      <content:encoded><![CDATA[${post.body}]]></content:encoded>` : ''}
-      <author>${post.author_email ? escapeXml(post.author_email) : 'info@myhvac.tech'} (${escapeXml(post.author_name)})</author>
+      <author>${authorEmail(post.author_email)} (${escapeXml(post.author_name)})</author>
 ${categoryTags}
 ${enclosure}
 ${mediaContent}
@@ -90,8 +97,8 @@ ${mediaContent}
       <title>${escapeXml(SITE_NAME)}</title>
       <link>${SITE_URL}</link>
     </image>
-    <managingEditor>info@myhvac.tech (${escapeXml(SITE_NAME)})</managingEditor>
-    <webMaster>info@myhvac.tech (${escapeXml(SITE_NAME)})</webMaster>
+    <managingEditor>${CONTACT_EMAIL} (${escapeXml(SITE_NAME)})</managingEditor>
+    <webMaster>${CONTACT_EMAIL} (${escapeXml(SITE_NAME)})</webMaster>
     <copyright>© ${new Date().getFullYear()} ${escapeXml(SITE_NAME)}. All rights reserved.</copyright>
     <ttl>60</ttl>
     <category>Commercial HVAC</category>

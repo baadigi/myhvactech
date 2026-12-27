@@ -259,7 +259,7 @@ export async function POST(request: NextRequest) {
           source_url: article.source_url,
           source_name: article.source_name,
           author_name: 'My HVAC Tech',
-          author_email: 'info@myhvac.tech',
+          author_email: 'listings@myhvac.tech',
           meta_description: article.excerpt?.slice(0, 160) || null,
         }))
         .select('id, title, slug, status')

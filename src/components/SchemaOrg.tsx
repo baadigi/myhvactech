@@ -29,7 +29,7 @@ export function OrganizationSchema() {
     logo: `${SITE_URL}/logo.png`,
     contactPoint: {
       '@type': 'ContactPoint',
-      email: 'info@myhvac.tech',
+      email: 'listings@myhvac.tech',
       contactType: 'customer service',
     },
     sameAs: [
