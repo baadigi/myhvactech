@@ -116,7 +116,7 @@ function getFAQ(stateName: string, stateAbbr: string) {
   return [
     {
       q: `How do I find a licensed commercial HVAC contractor in ${stateName}?`,
-      a: `${stateName} requires commercial HVAC contractors to hold a state contractor's license. Use My HVAC Tech to filter for verified contractors — we confirm license numbers directly with the ${stateAbbr} licensing board. Always verify that the contractor carries general liability insurance and workers' compensation before signing a contract.`,
+      a: `${stateName} requires commercial HVAC contractors to hold a state contractor's license. Use My HVAC Tech to compare contractors, then check the license number with the ${stateAbbr} licensing board. Always verify that the contractor carries general liability insurance and workers' compensation before signing a contract.`,
     },
     {
       q: `What should I expect to pay for commercial HVAC service in ${stateName}?`,

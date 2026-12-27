@@ -90,6 +90,6 @@ Lowest price is not automatically selected.
 
 
 -------------------------------------------------
-Find and compare vetted commercial HVAC contractors at myhvac.tech.
+Find and compare commercial HVAC contractors at myhvac.tech.
 `
 }

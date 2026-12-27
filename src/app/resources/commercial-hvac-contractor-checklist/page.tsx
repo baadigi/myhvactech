@@ -96,7 +96,7 @@ export default function ChecklistPage() {
 
         <section className="bg-primary-600 rounded-2xl p-8 text-white">
           <h2 className="text-xl font-bold mb-2">Skip the cold-calling</h2>
-          <p className="text-primary-100 mb-5 max-w-2xl">Compare vetted commercial HVAC contractors and get quotes — we’ve already checked the basics.</p>
+          <p className="text-primary-100 mb-5 max-w-2xl">Compare commercial HVAC contractors and request quotes, then use this checklist to check them.</p>
           <div className="flex flex-wrap gap-3 text-sm">
             <Link href="/search" className="bg-white text-primary-700 font-medium px-4 py-2.5 rounded-lg hover:bg-primary-50">Find contractors near you</Link>
             <Link href="/resources/commercial-hvac-cost-calculator" className="border border-primary-300 text-white font-medium px-4 py-2.5 rounded-lg hover:bg-primary-500">Estimate project cost</Link>

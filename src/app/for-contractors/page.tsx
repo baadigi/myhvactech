@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import {
-  CheckCircle, Star, Shield,
+  CheckCircle, Shield,
   Bell, HelpCircle, ArrowRight, Building2,
   Award, Filter, DollarSign, Target
 } from 'lucide-react'
@@ -11,41 +11,14 @@ import ContractorNewsletterForm from '@/components/ContractorNewsletterForm'
 export const metadata: Metadata = {
   title: 'Commercial HVAC Leads from Property Managers',
   description:
-    'Want commercial HVAC leads? We route quote requests from facility and property managers to vetted contractors. No residential leads. Claim your slot.',
+    'Want commercial HVAC leads? List your company free and get found by facility and property managers. Commercial only, no residential leads.',
   alternates: { canonical: `${SITE_URL}/for-contractors` },
   openGraph: {
-    title: 'Get Matched with Commercial Property Managers',
+    title: 'Get Found by Commercial Property Managers',
     description:
-      'High-value leads from facility managers and property directors routed directly to verified commercial HVAC contractors.',
+      'List your company where facility managers and property directors look for commercial HVAC contractors.',
   },
 }
-
-const TESTIMONIALS = [
-  {
-    quote:
-      "We closed a $120K chiller replacement from our second lead on this platform. The facility manager already knew her building specs and budget — we just had to show up and win the job.",
-    name: 'Marcus Webb',
-    company: 'Summit Mechanical Services',
-    city: 'Dallas, TX',
-    initials: 'MW',
-  },
-  {
-    quote:
-      "The leads are real facility managers, not homeowners calling about their AC. Every request includes building type, square footage, and a budget band. Our close rate is 40% higher than anything else we've tried.",
-    name: 'Sandra Ortega',
-    company: 'ProAir Mechanical',
-    city: 'Atlanta, GA',
-    initials: 'SO',
-  },
-  {
-    quote:
-      "Claiming our free listing in the Phoenix metro paid for itself many times over. We've won three multi-site service agreements this year that came directly through this platform.",
-    name: 'Derek Thompson',
-    company: 'ArcticAir Commercial HVAC',
-    city: 'Phoenix, AZ',
-    initials: 'DT',
-  },
-]
 
 const HOW_IT_WORKS = [
   {
@@ -57,13 +30,13 @@ const HOW_IT_WORKS = [
   {
     step: '02',
     title: 'Get Commercially Verified',
-    desc: 'We confirm your license, insurance, and commercial track record. Verified profiles receive 3x more leads and display a Commercially Verified badge on every listing.',
+    desc: 'We confirm your license, insurance, and commercial track record. Verified profiles display a Commercially Verified badge on every listing.',
     icon: <Shield size={20} aria-hidden="true" />,
   },
   {
     step: '03',
-    title: 'Receive Qualified Leads',
-    desc: 'We route quote requests from property managers in your metro directly to you based on building type, system, and budget match. Each lead goes to a maximum of 3 contractors.',
+    title: 'Get Found by Property Managers',
+    desc: 'Property managers browse by city, service, and building type. Our team also reviews quote requests and looks for contractors who fit.',
     icon: <Bell size={20} aria-hidden="true" />,
   },
 ]
@@ -77,12 +50,12 @@ const LEAD_DIFFERENTIATORS = [
   {
     icon: <Filter size={18} aria-hidden="true" />,
     title: 'Pre-Qualified',
-    desc: 'We capture building type, sq ft, number of units, budget range, and timing before routing the lead to you.',
+    desc: 'We capture building type, sq ft, number of units, budget range, and timing up front.',
   },
   {
     icon: <Target size={18} aria-hidden="true" />,
-    title: 'Routed, Not Blasted',
-    desc: 'Each lead goes to a maximum of 3 contractors. You are not competing against 20 bids.',
+    title: 'Reviewed, Not Blasted',
+    desc: 'We do not send quote requests to a long list of contractors.',
   },
   {
     icon: <DollarSign size={18} aria-hidden="true" />,
@@ -93,12 +66,12 @@ const LEAD_DIFFERENTIATORS = [
 
 const FAQ = [
   {
-    q: 'How do market slots work?',
-    a: 'Each metro area has a finite number of slots. Once you claim your business and get verified, you enter the rotation for leads in your metro. Each lead is routed to a maximum of 3 contractors, so you are never bidding against a crowd.',
+    q: 'How do quote requests work?',
+    a: 'Property managers describe their building and project on our quote form. Our team reviews each request and looks for contractors who fit. A complete profile makes it easier for us to find you.',
   },
   {
     q: 'What information do I get with each lead?',
-    a: 'Each lead includes: building type (office, healthcare, retail, etc.), square footage, number of units or RTUs, budget band, project timing, and the property manager\'s contact information. This is collected from the requestor before the lead is routed to you — so you arrive at every quote conversation with full context.',
+    a: 'The quote form asks for: building type (office, healthcare, retail, etc.), square footage, number of units or RTUs, budget band, project timing, and the property manager\'s contact information. The property manager enters it up front, so you start the conversation with context.',
   },
   {
     q: 'What types of leads will I receive?',
@@ -106,11 +79,11 @@ const FAQ = [
   },
   {
     q: 'How do I get the Commercially Verified badge?',
-    a: 'We confirm your state contractor license, insurance certificate, and review your commercial project history. Once verified, the badge displays on all your profile pages and search results, and you are eligible for 3x lead volume compared to unverified listings.',
+    a: 'We confirm your state contractor license, insurance certificate, and review your commercial project history. Once verified, the badge displays on all your profile pages and search results.',
   },
   {
     q: 'Is it really free to list my business?',
-    a: 'Yes — completely free right now. There are no plans, no credit card, and no charge to list your business, get verified, and start receiving commercial leads. Add your contact info, services, and service areas and you are live.',
+    a: 'Yes — completely free right now. There are no plans, no credit card, and no charge to list your business. Add your contact info, services, and service areas. We review new listings before they go live.',
   },
 ]
 
@@ -126,10 +99,10 @@ export default function ForContractorsPage() {
             For Commercial HVAC Contractors
           </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-display mb-5 leading-tight">
-            Get Matched with Commercial<br />Property Managers in Your Market
+            Get Found by Commercial<br />Property Managers in Your Market
           </h1>
           <p className="text-lg md:text-xl text-primary-200 max-w-2xl mx-auto leading-relaxed mb-8">
-            We route high-value quote requests from facility managers and property directors to vetted contractors. No residential leads. No tire-kickers.
+            Get found by facility managers and property directors looking for commercial HVAC contractors. No residential leads. No tire-kickers.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
@@ -155,7 +128,7 @@ export default function ForContractorsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
             {[
               { stat: '$28,000', label: 'Avg Deal Size' },
-              { stat: '4 hrs', label: 'Avg Quote Turnaround' },
+              { stat: 'Free', label: 'To List Your Business' },
               { stat: '100%', label: 'Commercial Leads' },
             ].map(({ stat, label }) => (
               <div key={label}>
@@ -172,7 +145,7 @@ export default function ForContractorsPage() {
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-10">
             <h2 className="text-2xl md:text-3xl font-bold text-neutral-900 font-display">How It Works</h2>
-            <p className="text-neutral-500 mt-2">Three steps to start receiving commercial property manager leads</p>
+            <p className="text-neutral-500 mt-2">Three steps to get in front of commercial property managers</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {HOW_IT_WORKS.map(({ step, title, desc, icon }) => (
@@ -199,7 +172,7 @@ export default function ForContractorsPage() {
               What Makes Our Leads Different
             </h2>
             <p className="text-neutral-500 mt-2 max-w-xl mx-auto">
-              Every lead that comes through our platform is pre-screened, pre-qualified, and routed to a maximum of three contractors.
+              Our quote form asks for the building and project details you need, and our team reviews every request.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -218,7 +191,7 @@ export default function ForContractorsPage() {
           <div className="mt-10 bg-primary-50 border border-primary-200 rounded-2xl p-6 md:p-8">
             <div className="flex flex-col md:flex-row md:items-center gap-4">
               <div className="flex-1">
-                <h3 className="text-sm font-bold text-primary-900 mb-1">Every lead includes:</h3>
+                <h3 className="text-sm font-bold text-primary-900 mb-1">Our quote form asks for:</h3>
                 <div className="flex flex-wrap gap-2 mt-3">
                   {[
                     'Building type',
@@ -279,7 +252,7 @@ export default function ForContractorsPage() {
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-2xl md:text-3xl font-bold text-neutral-900 font-display mb-3">List Your Business Free</h2>
           <p className="text-neutral-500 mb-8 max-w-xl mx-auto">
-            Listing is completely free right now — no plans, no credit card. Add your business, get verified, and start receiving commercial leads in your metro.
+            Listing is completely free right now — no plans, no credit card. Add your business and get found by property managers in your metro.
           </p>
           <Link
             href="/for-contractors/claim"
@@ -288,37 +261,6 @@ export default function ForContractorsPage() {
             Get Listed Free
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
-        </div>
-      </section>
-
-      {/* ── Testimonials ─────────────────────────────────────────────────── */}
-      <section className="py-16 px-4 bg-white">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-10">
-            <h2 className="text-2xl md:text-3xl font-bold text-neutral-900 font-display">What Contractors Say</h2>
-            <p className="text-neutral-500 mt-2">Results from commercial HVAC contractors using the platform</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {TESTIMONIALS.map(({ quote, name, company, city, initials }) => (
-              <div key={name} className="bg-neutral-50 border border-neutral-200 rounded-2xl p-5">
-                <div className="flex mb-3">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} size={13} className="text-warning fill-warning" aria-hidden="true" />
-                  ))}
-                </div>
-                <p className="text-sm text-neutral-700 leading-relaxed mb-4">&ldquo;{quote}&rdquo;</p>
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-primary-600 flex items-center justify-center text-xs font-bold text-white shrink-0">
-                    {initials}
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-neutral-900">{name}</p>
-                    <p className="text-xs text-neutral-400">{company} · {city}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -364,7 +306,7 @@ export default function ForContractorsPage() {
             Claim Your Market Slot Today
           </h2>
           <p className="text-primary-200 mb-6 text-base">
-            Join vetted commercial HVAC contractors already receiving leads from property managers in your metro.
+            List your company where property managers in your metro look for commercial HVAC contractors.
           </p>
           <Link
             href="/for-contractors/claim"

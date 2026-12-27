@@ -283,7 +283,7 @@ export default async function SearchPage({ searchParams }: Props) {
               <div>
                 <p className="text-sm font-semibold text-white">Need quotes fast?</p>
                 <p className="text-xs text-primary-100 mt-0.5">
-                  Describe your property and we&apos;ll match you with vetted contractors.
+                  Describe your property and we&apos;ll follow up by email.
                 </p>
               </div>
               <Link

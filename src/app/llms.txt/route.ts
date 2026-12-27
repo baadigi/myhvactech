@@ -15,10 +15,10 @@ export async function GET() {
   const lines: string[] = [
     '# My HVAC Tech',
     '',
-    '> The national directory of commercial HVAC contractors. Compare vetted commercial HVAC companies by city and service — repair, installation, maintenance, RTUs, chillers, boilers, and emergency service. Every listing includes a plain-English overview, quick answers, and FAQs.',
+    '> The national directory of commercial HVAC contractors. Compare commercial HVAC companies by city and service — repair, installation, maintenance, RTUs, chillers, boilers, and emergency service. Every listing includes a plain-English overview, quick answers, and FAQs.',
     '',
     '## Key Pages',
-    `- [Find a commercial HVAC contractor](${SITE_URL}/): Search vetted commercial HVAC companies by location and service.`,
+    `- [Find a commercial HVAC contractor](${SITE_URL}/): Search commercial HVAC companies by location and service.`,
     `- [All services](${SITE_URL}/services): The 20 commercial HVAC services covered across the directory.`,
     `- [Get quotes](${SITE_URL}/get-quotes): Request quotes from commercial HVAC contractors.`,
     `- [For contractors](${SITE_URL}/for-contractors): How commercial HVAC companies get listed.`,

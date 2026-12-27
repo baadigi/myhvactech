@@ -6,7 +6,7 @@ import { BreadcrumbSchema, ItemListSchema } from '@/components/SchemaOrg'
 
 const TITLE = 'Commercial HVAC Resources & Tools'
 const DESC =
-  'Free tools for property and facility managers: estimate commercial HVAC costs, vet contractors, and plan maintenance — then get quotes from vetted pros.'
+  'Free tools for property and facility managers: estimate commercial HVAC costs, vet contractors, and plan maintenance — then get quotes from contractors.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -34,7 +34,7 @@ const TOOLS = [
   {
     href: '/resources/commercial-hvac-maintenance-plan',
     title: 'Preventive Maintenance Plan Builder',
-    blurb: 'Build a recommended PM schedule for your equipment, then have a vetted contractor quote and run it.',
+    blurb: 'Build a recommended PM schedule for your equipment, then have a contractor quote and run it.',
     icon: CalendarCheck,
     cta: 'Build my plan',
   },
@@ -90,7 +90,7 @@ export default function ResourcesPage() {
 
         <section className="mt-12 bg-primary-600 rounded-2xl p-8 text-white">
           <h2 className="text-xl font-bold mb-2">Need a contractor now?</h2>
-          <p className="text-primary-100 mb-5 max-w-2xl">Skip the research — compare vetted commercial HVAC contractors and get free quotes for your building.</p>
+          <p className="text-primary-100 mb-5 max-w-2xl">Skip the research — compare commercial HVAC contractors and get free quotes for your building.</p>
           <Link href="/search" className="inline-flex items-center gap-2 bg-white text-primary-700 font-medium px-5 py-2.5 rounded-lg hover:bg-primary-50">
             Find contractors near you <ArrowRight size={16} aria-hidden="true" />
           </Link>

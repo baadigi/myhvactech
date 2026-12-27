@@ -110,7 +110,7 @@ export default function MaintenancePlanBuilder() {
 
         <div className="bg-white rounded-2xl border border-neutral-200 p-6">
           <h3 className="text-lg font-semibold text-neutral-900 mb-1">Get this plan set up</h3>
-          <p className="text-sm text-neutral-600 mb-5">Have a vetted commercial HVAC contractor put this preventive-maintenance plan on a schedule and quote it.</p>
+          <p className="text-sm text-neutral-600 mb-5">Have a commercial HVAC contractor put this preventive-maintenance plan on a schedule and quote it.</p>
           <ResourceLeadForm source="maintenance-plan" ctaLabel="Get my maintenance plan quoted" note={`Built a PM plan: ${buildingType}, ${units} units, systems: ${Array.from(systems).join(', ')}`} />
         </div>
       </div>

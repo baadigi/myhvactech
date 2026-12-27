@@ -260,7 +260,7 @@ function LeadForm(props: {
         <div>
           <h3 className="font-semibold text-neutral-900">Request received</h3>
           <p className="text-sm text-neutral-600 mt-1">
-            We&apos;re matching you with vetted commercial HVAC contractors{city ? ` near ${city}` : ''}. Expect quotes shortly.
+            Our team will review it, look for commercial HVAC contractors{city ? ` near ${city}` : ''}, and follow up by email.
           </p>
         </div>
       </div>
@@ -274,7 +274,7 @@ function LeadForm(props: {
         <h3 className="text-lg font-semibold text-neutral-900">Get exact quotes from commercial HVAC contractors</h3>
       </div>
       <p className="text-sm text-neutral-600 mb-5">
-        An estimate is a starting point. Tell us where the building is and get real numbers from vetted contractors — free, no obligation.
+        An estimate is a starting point. Tell us where the building is and request real numbers from contractors — free, no obligation.
       </p>
 
       <div className="grid sm:grid-cols-2 gap-4">

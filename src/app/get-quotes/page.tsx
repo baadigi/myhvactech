@@ -164,7 +164,7 @@ function Step1({
       <div>
         <h2 className="text-lg font-semibold text-neutral-900 mb-1">Tell us about your property</h2>
         <p className="text-sm text-neutral-500">
-          We use this to match you with contractors who specialize in your building type and systems.
+          We use this to look for contractors who specialize in your building type and systems.
         </p>
       </div>
 
@@ -466,7 +466,7 @@ function Step3({
       <div>
         <h2 className="text-lg font-semibold text-neutral-900 mb-1">Your contact information</h2>
         <p className="text-sm text-neutral-500">
-          Contractors will use this to send you quotes. We never share your info with non-vetted parties.
+          We use this to follow up on your request and share it with contractors who fit.
         </p>
       </div>
 
@@ -928,11 +928,11 @@ export default function GetQuotesPage() {
             {step === 1 && (
               <div className="text-center mb-6">
                 <h1 className="text-2xl font-semibold text-neutral-900 mb-2">
-                  Get Free Quotes from Vetted Commercial HVAC Contractors
+                  Get Free Quotes from Commercial HVAC Contractors
                 </h1>
                 <p className="text-sm text-neutral-500 max-w-lg mx-auto">
-                  Describe your property and HVAC needs. We&apos;ll match you with 2–3 vetted commercial
-                  contractors in your area. Free for property and facility managers.
+                  Describe your property and HVAC needs. Our team reviews your request and follows up
+                  by email. Free for property and facility managers.
                 </p>
               </div>
             )}

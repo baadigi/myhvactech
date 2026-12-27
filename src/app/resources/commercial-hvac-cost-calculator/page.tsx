@@ -8,7 +8,7 @@ import CostEstimator from '@/components/CostEstimator'
 
 const TITLE = 'Commercial HVAC Cost Calculator (2026)'
 const DESC =
-  'What will a commercial HVAC project cost? Estimate replacement, install, repair or upkeep by building, size and system, then get quotes from vetted pros.'
+  'What will a commercial HVAC project cost? Estimate replacement, install, repair or upkeep by building, size and system, then get quotes from contractors.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -36,7 +36,7 @@ const FAQ = [
   },
   {
     q: 'Is this estimate a quote?',
-    a: 'No. This calculator gives an industry-standard ballpark so you can budget and plan. Actual pricing depends on equipment selection, roof or mechanical-room access, ductwork condition, local labor rates, and permits. Use the form to get free, exact quotes from vetted commercial HVAC contractors in your area.',
+    a: 'No. This calculator gives an industry-standard ballpark so you can budget and plan. Actual pricing depends on equipment selection, roof or mechanical-room access, ductwork condition, local labor rates, and permits. Use the form to request free quotes from commercial HVAC contractors in your area.',
   },
 ]
 
@@ -75,7 +75,7 @@ export default function CostCalculatorPage() {
             Commercial HVAC Cost Calculator
           </h1>
           <p className="text-lg text-neutral-600 max-w-3xl leading-relaxed">
-            Estimate replacement, installation, repair, or maintenance costs for your commercial property in seconds — then get exact quotes from vetted contractors. Built for property and facility managers, not technicians.
+            Estimate replacement, installation, repair, or maintenance costs for your commercial property in seconds — then request quotes from contractors. Built for property and facility managers, not technicians.
           </p>
         </div>
       </section>
@@ -119,7 +119,7 @@ export default function CostCalculatorPage() {
         {/* Internal links */}
         <section className="bg-primary-600 rounded-2xl p-8 text-white">
           <h2 className="text-xl font-bold mb-2">Ready for real numbers?</h2>
-          <p className="text-primary-100 mb-5 max-w-2xl">Compare vetted commercial HVAC contractors and get free quotes for your building.</p>
+          <p className="text-primary-100 mb-5 max-w-2xl">Compare commercial HVAC contractors and get free quotes for your building.</p>
           <div className="flex flex-wrap gap-3 text-sm">
             <Link href="/search" className="bg-white text-primary-700 font-medium px-4 py-2.5 rounded-lg hover:bg-primary-50">Find contractors near you</Link>
             <Link href="/services" className="border border-primary-300 text-white font-medium px-4 py-2.5 rounded-lg hover:bg-primary-500">Browse commercial HVAC services</Link>

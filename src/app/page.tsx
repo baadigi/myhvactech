@@ -20,36 +20,6 @@ export const metadata: Metadata = {
 }
 
 // ——————————————————————————————————————————
-// Testimonials from facility/property managers
-// ——————————————————————————————————————————
-const TESTIMONIALS = [
-  {
-    quote:
-      'We manage 14 office buildings across the metro and needed contractors who understood multi-site SLAs — not someone who also fixes home AC units. My HVAC Tech connected us with a contractor that had the exact tonnage experience and response time commitments we required.',
-    name: 'Sandra K.',
-    title: 'Director of Facilities',
-    company: 'Apex Property Group',
-    buildingType: 'Office Portfolio — 14 buildings, 800,000 sq ft',
-  },
-  {
-    quote:
-      'After two bad experiences with generic listing sites that sent me residential contractors, I found My HVAC Tech. Every contractor here has verified commercial experience. The ability to filter by building type and system type saved me hours of vetting calls.',
-    name: 'Marcus T.',
-    title: 'Facility Manager',
-    company: 'Meridian Health Systems',
-    buildingType: 'Healthcare — 3 medical office buildings',
-  },
-  {
-    quote:
-      'We had a chiller go down at our distribution center on a Friday night. I submitted a request on My HVAC Tech, and had a qualified contractor on-site within the stated SLA window. The emergency response time data shown on contractor profiles is real — it matched exactly.',
-    name: 'Priya R.',
-    title: 'Regional Property Manager',
-    company: 'Westfield Industrial Partners',
-    buildingType: 'Industrial / Warehouse — 2.1M sq ft',
-  },
-]
-
-// ——————————————————————————————————————————
 // Homepage sections
 // ——————————————————————————————————————————
 
@@ -64,16 +34,16 @@ const HOW_IT_WORKS = [
   {
     icon: <ClipboardList size={28} aria-hidden="true" />,
     step: '02',
-    title: 'Get Matched',
+    title: 'We Review It',
     description:
-      'We route your request to 2–3 vetted contractors in your metro with verified experience in your building type, system, and tonnage range.',
+      'Our team reviews your request and looks for contractors near you who fit your building type, system, and size.',
   },
   {
     icon: <CheckCircle size={28} aria-hidden="true" />,
     step: '03',
     title: 'Compare & Hire',
     description:
-      'Review verified portfolios, SLAs, and emergency response times side-by-side. Choose the contractor with the right credentials for your facility.',
+      'Compare services, systems, and Google reviews. Choose the contractor with the right credentials for your facility.',
   },
 ]
 
@@ -87,14 +57,14 @@ const COST_RANGES = [
 
 const TRUST_INDICATORS = [
   { icon: <ShieldCheck size={16} aria-hidden="true" />, label: 'Commercial-Only Focus' },
-  { icon: <BadgeCheck size={16} aria-hidden="true" />, label: 'Verified SLAs & Response Times' },
+  { icon: <BadgeCheck size={16} aria-hidden="true" />, label: 'Real Google Reviews' },
   { icon: <Star size={16} aria-hidden="true" />, label: '100% Free for Property Managers' },
 ]
 
 const NOT_ANGI_POINTS = [
   {
     icon: <BadgeCheck size={20} aria-hidden="true" />,
-    text: 'We only list contractors with verified commercial experience',
+    text: 'Built for commercial HVAC, not residential service',
   },
   {
     icon: <Search size={20} aria-hidden="true" />,
@@ -102,7 +72,7 @@ const NOT_ANGI_POINTS = [
   },
   {
     icon: <Clock size={20} aria-hidden="true" />,
-    text: 'See real SLAs, emergency response windows, and completed project portfolios',
+    text: 'Compare services, systems, and Google reviews in one place',
   },
   {
     icon: <Users size={20} aria-hidden="true" />,
@@ -270,7 +240,7 @@ export default async function HomePage() {
             className="text-4xl sm:text-5xl font-bold text-white leading-tight tracking-tight mb-5"
             style={{ fontFamily: 'var(--font-plus-jakarta-sans, "Plus Jakarta Sans", sans-serif)' }}
           >
-            Find Vetted{' '}
+            Find{' '}
             <span className="text-primary-300">Commercial HVAC</span>{' '}
             Contractors for Your Facility
           </h1>
@@ -281,7 +251,7 @@ export default async function HomePage() {
           <p className="text-base sm:text-xl text-neutral-200 mb-6 sm:mb-8 max-w-2xl mx-auto leading-relaxed">
             Purpose-built for property and facility managers — not Angi, not HomeAdvisor.{' '}
             <span className="hidden sm:inline">
-              Search by building type, system type, and service agreements. Every contractor is vetted for commercial experience, verified SLAs, and emergency response.
+              Search by building type, system type, and service agreements, then compare contractors side by side.
             </span>
           </p>
 
@@ -448,7 +418,7 @@ export default async function HomePage() {
                   : 'Featured Commercial HVAC Contractors'}
               </h2>
               <p className="text-neutral-500 text-base">
-                Commercially verified — screened for experience, SLAs, and real project portfolios
+                Compare services, systems, and Google reviews
               </p>
             </div>
             <Link
@@ -472,59 +442,6 @@ export default async function HomePage() {
             >
               View All Contractors
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================
-          FACILITY MANAGER TESTIMONIALS
-      ================================================ */}
-      <section className="py-16 sm:py-20 bg-white" aria-labelledby="testimonials-heading">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <h2
-              id="testimonials-heading"
-              className="text-2xl sm:text-3xl font-bold text-neutral-900 mb-3"
-              style={{ fontFamily: 'var(--font-plus-jakarta-sans, "Plus Jakarta Sans", sans-serif)' }}
-            >
-              What Facility Managers Are Saying
-            </h2>
-            <p className="text-neutral-500 text-base max-w-lg mx-auto">
-              Trusted by property and facility managers at commercial buildings nationwide.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {TESTIMONIALS.map((t) => (
-              <div
-                key={t.name}
-                className="flex flex-col bg-neutral-50 rounded-2xl border border-neutral-200 p-6 gap-5"
-              >
-                {/* Stars */}
-                <div className="flex items-center gap-0.5">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      size={14}
-                      className="fill-amber-400 text-amber-400"
-                      aria-hidden="true"
-                    />
-                  ))}
-                </div>
-
-                {/* Quote */}
-                <blockquote className="text-sm text-neutral-700 leading-relaxed flex-1">
-                  &ldquo;{t.quote}&rdquo;
-                </blockquote>
-
-                {/* Attribution */}
-                <div className="border-t border-neutral-200 pt-4">
-                  <p className="text-sm font-semibold text-neutral-900">{t.name}</p>
-                  <p className="text-xs text-neutral-500">{t.title}, {t.company}</p>
-                  <p className="text-xs text-primary-600 font-medium mt-1">{t.buildingType}</p>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -583,7 +500,7 @@ export default async function HomePage() {
               What Does Commercial HVAC Cost?
             </h2>
             <p className="text-neutral-500 text-base max-w-xl mx-auto">
-              Ballpark installed ranges by system type — a starting point, not a quote. Use the calculator to size your building, then get exact numbers from vetted contractors.
+              Ballpark installed ranges by system type — a starting point, not a quote. Use the calculator to size your building, then request quotes.
             </p>
           </div>
 
@@ -628,7 +545,7 @@ export default async function HomePage() {
               Find Contractors By City
             </h2>
             <p className="text-neutral-500 text-base max-w-lg mx-auto">
-              Browse verified commercial HVAC contractors in cities across the US.
+              Browse commercial HVAC contractors in cities across the US.
             </p>
           </div>
 
@@ -668,7 +585,7 @@ export default async function HomePage() {
             Ready to Find the Right Contractor for Your Facility?
           </h2>
           <p className="text-primary-100 text-base sm:text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
-            Describe your property and we&apos;ll match you with 2–3 vetted commercial HVAC contractors in your metro — at no cost to you.
+            Describe your property. Our team reviews your request, looks for commercial HVAC contractors who fit, and follows up by email — at no cost to you.
           </p>
 
           {/* Primary CTA — Facility Managers */}
@@ -677,7 +594,7 @@ export default async function HomePage() {
               href="/get-quotes"
               className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg bg-white text-primary-700 font-semibold text-base hover:bg-primary-50 transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary-600"
             >
-              Get Matched with Vetted Contractors — Free
+              Request Free Quotes
             </Link>
           </div>
 
