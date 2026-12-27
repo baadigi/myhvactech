@@ -65,6 +65,7 @@ export async function POST(request: NextRequest) {
       .eq('user_id', user.id)
       .single()
 
+    let resubmitted = false
     if (existingClaim) {
       if (existingClaim.status === 'pending') {
         return NextResponse.json(
@@ -95,37 +96,39 @@ export async function POST(request: NextRequest) {
           return NextResponse.json({ error: 'Failed to resubmit claim' }, { status: 500 })
         }
 
-        return NextResponse.json({ success: true, resubmitted: true })
+        resubmitted = true
       }
     }
 
     // Insert new claim request
-    const { error: insertError } = await db
-      .from('claim_requests')
-      .insert(withTrade({
-        contractor_id: contractorId,
-        user_id: user.id,
-        contact_name: contactName,
-        contact_email: contactEmail,
-        contact_phone: contactPhone,
-        job_title: jobTitle,
-        message,
-      }))
+    if (!resubmitted) {
+      const { error: insertError } = await db
+        .from('claim_requests')
+        .insert(withTrade({
+          contractor_id: contractorId,
+          user_id: user.id,
+          contact_name: contactName,
+          contact_email: contactEmail,
+          contact_phone: contactPhone,
+          job_title: jobTitle,
+          message,
+        }))
 
-    if (insertError) {
-      console.error('Claim insert error:', insertError)
-      // Handle unique constraint violation
-      if (insertError.code === '23505') {
-        return NextResponse.json(
-          { error: 'You already have a claim for this listing.' },
-          { status: 409 }
-        )
+      if (insertError) {
+        console.error('Claim insert error:', insertError)
+        // Handle unique constraint violation
+        if (insertError.code === '23505') {
+          return NextResponse.json(
+            { error: 'You already have a claim for this listing.' },
+            { status: 409 }
+          )
+        }
+        return NextResponse.json({ error: 'Failed to submit claim' }, { status: 500 })
       }
-      return NextResponse.json({ error: 'Failed to submit claim' }, { status: 500 })
     }
 
     await sendNotification({
-      subject: `[My HVAC Tech] New Claim Request: ${contactName} for ${contractor.company_name}`,
+      subject: `[My HVAC Tech] ${resubmitted ? 'Resubmitted' : 'New'} Claim Request: ${contactName} for ${contractor.company_name}`,
       html: `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto;">
           <div style="background: #171717; color: white; padding: 24px 32px; border-radius: 12px 12px 0 0;">
@@ -165,6 +168,7 @@ export async function POST(request: NextRequest) {
       ].filter(Boolean).join('\n'),
     })
 
+    if (resubmitted) return NextResponse.json({ success: true, resubmitted: true })
     return NextResponse.json({ success: true }, { status: 201 })
   } catch (err) {
     console.error('Claim request route error:', err)

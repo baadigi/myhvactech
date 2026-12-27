@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { TRADE_KEY } from '@/lib/trade-scope'
@@ -115,6 +116,9 @@ export async function PATCH(request: NextRequest) {
         { status: 500 }
       )
     }
+
+    // Listing pages are cached, and a hidden listing caches as a 404: purge so the decision shows now.
+    revalidatePath(`/contractors/${listing.slug}`)
 
     return NextResponse.json({ success: true, listing })
   } catch (err) {
