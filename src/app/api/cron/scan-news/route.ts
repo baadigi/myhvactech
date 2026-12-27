@@ -382,7 +382,7 @@ async function tryGenerateFromQueue(
         published_at: status === 'published' ? now : null,
         is_auto_generated: true,
         author_name: 'My HVAC Tech',
-        author_email: 'info@myhvac.tech',
+        author_email: 'listings@myhvac.tech',
         meta_title: article.meta_title || title,
         meta_description: article.meta_description || (article.excerpt ? article.excerpt.slice(0, 160) : null),
       }))
@@ -642,7 +642,7 @@ Requirements:
         source_url: story.source_url,
         source_name: story.source_name,
         author_name: 'My HVAC Tech',
-        author_email: 'info@myhvac.tech',
+        author_email: 'listings@myhvac.tech',
         meta_title: article.meta_title || title,
         meta_description:
           article.meta_description || (article.excerpt ? article.excerpt.slice(0, 160) : null),

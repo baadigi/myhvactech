@@ -219,8 +219,8 @@ export default function ContactPage() {
                   <Mail className="w-5 h-5 text-neutral-400 mt-0.5" />
                   <div>
                     <p className="text-sm font-medium text-neutral-900">Email</p>
-                    <a href="mailto:info@myhvac.tech" className="text-sm text-sky-600 hover:underline">
-                      info@myhvac.tech
+                    <a href="mailto:listings@myhvac.tech" className="text-sm text-sky-600 hover:underline">
+                      listings@myhvac.tech
                     </a>
                   </div>
                 </div>
@@ -248,8 +248,8 @@ export default function ContactPage() {
               <p className="text-sm text-amber-800 mb-3">
                 For data access, correction, or deletion requests under CCPA, CPRA, or other state privacy laws:
               </p>
-              <a href="mailto:privacy@myhvac.tech" className="text-sm font-semibold text-amber-700 hover:underline">
-                privacy@myhvac.tech
+              <a href="mailto:listings@myhvac.tech" className="text-sm font-semibold text-amber-700 hover:underline">
+                listings@myhvac.tech
               </a>
             </div>
           </div>
