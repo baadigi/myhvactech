@@ -647,8 +647,7 @@ function Step4({
       <div>
         <h2 className="text-lg font-semibold text-neutral-900 mb-1">Review your request</h2>
         <p className="text-sm text-neutral-500">
-          We&apos;ll match you with 2–3 vetted commercial HVAC contractors in your area.
-          Expect responses within 4 hours.
+          We&apos;ll review your request and follow up by email.
         </p>
       </div>
 
@@ -717,12 +716,9 @@ function Step4({
           </div>
           <div>
             <p className="text-sm font-semibold text-primary-900 mb-1">What happens next?</p>
-            <ul className="space-y-1 text-sm text-primary-800">
-              <li>We&apos;ll match you with 2–3 vetted commercial HVAC contractors in your area.</li>
-              <li>Each contractor is verified for commercial experience and insurance.</li>
-              <li>Expect responses within 4 hours during business hours.</li>
-              <li>You&apos;ll be notified by email as contractors respond.</li>
-            </ul>
+            <p className="text-sm text-primary-800">
+              Our team reviews your request, looks for commercial HVAC contractors who fit, and follows up by email.
+            </p>
           </div>
         </div>
       </div>
@@ -756,34 +752,10 @@ function SuccessState({ city, email }: { city: string; email: string }) {
       </div>
       <h2 className="text-xl font-semibold text-neutral-900 mb-2">Your request has been sent!</h2>
       <p className="text-sm text-neutral-600 max-w-sm mb-6">
-        Your request has been sent to vetted contractors
-        {city ? ` in ${city}` : ' in your area'}.
-        We&apos;ll notify you at <span className="font-medium text-neutral-800">{email}</span> as contractors respond.
+        We&apos;ll review it and follow up at{' '}
+        <span className="font-medium text-neutral-800">{email}</span>
+        {city ? ` about contractors in ${city}` : ''}.
       </p>
-
-      <div className="w-full max-w-sm space-y-3">
-        <div className="flex items-center gap-3 bg-neutral-50 border border-neutral-200 rounded-lg px-4 py-3 text-left">
-          <div className="w-7 h-7 rounded-full bg-primary-100 flex items-center justify-center shrink-0 text-primary-600 text-xs font-bold">1</div>
-          <div>
-            <p className="text-sm font-medium text-neutral-800">Matching underway</p>
-            <p className="text-xs text-neutral-500">We&apos;re identifying the best-fit contractors now.</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-3 bg-neutral-50 border border-neutral-200 rounded-lg px-4 py-3 text-left">
-          <div className="w-7 h-7 rounded-full bg-primary-100 flex items-center justify-center shrink-0 text-primary-600 text-xs font-bold">2</div>
-          <div>
-            <p className="text-sm font-medium text-neutral-800">Quotes within 4 hours</p>
-            <p className="text-xs text-neutral-500">Each contractor will receive your full property brief.</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-3 bg-neutral-50 border border-neutral-200 rounded-lg px-4 py-3 text-left">
-          <div className="w-7 h-7 rounded-full bg-primary-100 flex items-center justify-center shrink-0 text-primary-600 text-xs font-bold">3</div>
-          <div>
-            <p className="text-sm font-medium text-neutral-800">You choose</p>
-            <p className="text-xs text-neutral-500">Compare quotes and pick the contractor that fits.</p>
-          </div>
-        </div>
-      </div>
 
       <div className="mt-8 flex flex-col sm:flex-row gap-3">
         <Link

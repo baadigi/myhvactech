@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { sendNotification } from '@/lib/email'
 import { pushLeadToGHL } from '@/lib/ghl'
+import { withTrade } from '@/lib/trade-scope'
 import { isBlockedSender } from "@/lib/blocked-sender"
 
 export async function POST(request: Request) {
@@ -26,14 +27,14 @@ export async function POST(request: Request) {
 
     // Server-only client
     const supabase = createAdminClient()
-    const { error: dbError } = await supabase.from('contact_messages').insert({
+    const { error: dbError } = await supabase.from('contact_messages').insert(withTrade({
       name: name.trim(),
       email: email.trim().toLowerCase(),
       company: company?.trim() || null,
       reason: reason || 'general',
       message: message.trim(),
       ip_address: request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || null,
-    })
+    }))
 
     if (dbError) {
       console.error('Contact message insert error:', dbError)
