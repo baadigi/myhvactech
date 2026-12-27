@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { sendNotification } from '@/lib/email'
 import { pushLeadToGHL } from '@/lib/ghl'
 import { isBlockedSender } from "@/lib/blocked-sender"
@@ -24,7 +24,8 @@ export async function POST(request: Request) {
       )
     }
 
-    const supabase = await createClient()
+    // Server-only client
+    const supabase = createAdminClient()
     const { error: dbError } = await supabase.from('contact_messages').insert({
       name: name.trim(),
       email: email.trim().toLowerCase(),

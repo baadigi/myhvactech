@@ -27,6 +27,12 @@ const securityHeaders = [
   },
 ]
 
+// Browser clients only take a publishable key.
+const browserKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+if (browserKey && !browserKey.startsWith('sb_publishable_')) {
+  throw new Error('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY must be a publishable key (sb_publishable_...)')
+}
+
 const nextConfig: NextConfig = {
   // Googlebot/GPTBot aren't in Next's default HTML-limited bot list, so on dynamic
   // pages <title>/canonical can stream into <body>. Block metadata for every UA.
