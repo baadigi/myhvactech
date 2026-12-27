@@ -4,12 +4,12 @@ import { SITE_URL } from '@/lib/constants'
 export const metadata: Metadata = {
   title: 'Free Quotes from Commercial HVAC Contractors',
   description:
-    'Describe your property and HVAC needs. We\'ll match you with 2-3 vetted commercial contractors in your area. Free for property and facility managers.',
+    'Need commercial HVAC quotes? Describe your property and what you need. Our team reviews it and follows up by email. Free for facility managers.',
   alternates: { canonical: `${SITE_URL}/get-quotes` },
   openGraph: {
-    title: 'Get Free Quotes from Vetted Commercial HVAC Contractors',
+    title: 'Get Free Quotes from Commercial HVAC Contractors',
     description:
-      'Describe your property and HVAC needs. We\'ll match you with 2-3 vetted commercial contractors in your area. Free for property and facility managers.',
+      'Need commercial HVAC quotes? Describe your property and what you need. Our team reviews it and follows up by email. Free for facility managers.',
   },
 }
 

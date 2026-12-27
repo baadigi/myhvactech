@@ -31,9 +31,9 @@ const DIFFERENTIATORS = [
   },
   {
     icon: Shield,
-    title: 'Verified Credentials',
+    title: 'Easy to Compare',
     description:
-      'We verify licenses, insurance, and commercial experience. Browse past project portfolios, SLAs, and multi-site capabilities before you reach out.',
+      'Compare services, systems, and Google reviews before you reach out. Always ask for a current license and proof of insurance before you hire.',
   },
   {
     icon: Target,
@@ -182,7 +182,7 @@ export default function AboutPage() {
                 {[
                   'Search contractors by building type, system, and tonnage',
                   'Compare service agreements side by side',
-                  'View verified past commercial projects',
+                  'Read Google reviews',
                   'Request quotes from multiple contractors at once',
                   'Check emergency response capabilities and SLAs',
                   'Find multi-site contractors for portfolio coverage',

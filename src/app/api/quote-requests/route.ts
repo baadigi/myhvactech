@@ -90,7 +90,7 @@ export async function POST(request: NextRequest) {
       {
         success: true,
         quote_request_id: crypto.randomUUID(),
-        message: 'Quote request received. We are matching you with vetted contractors.',
+        message: 'Quote request received. We will follow up by email.',
       },
       { status: 201 }
     )
@@ -258,7 +258,7 @@ export async function POST(request: NextRequest) {
     {
       success: true,
       quote_request_id: quoteId,
-      message: 'Quote request received. We are matching you with vetted contractors.',
+      message: 'Quote request received. We will follow up by email.',
     },
     { status: 201 }
   )

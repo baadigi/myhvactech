@@ -2,9 +2,8 @@ export const SITE_NAME = 'My HVAC Tech'
 // Canonical host = www (apex 308-redirects to www in Vercel). Strip any trailing
 // slash so `${SITE_URL}/path` can't produce double slashes.
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.myhvac.tech').replace(/\/+$/, '')
-export const SITE_DESCRIPTION = 'Need a commercial HVAC contractor? Find vetted pros by building type, system and service. Built for property and facility managers, not homeowners.'
+export const SITE_DESCRIPTION = 'Need a commercial HVAC contractor? Find and compare pros by building type, system and service. Built for property and facility managers, not homeowners.'
 
-export const SITE_TAGLINE = 'Commercial HVAC. Vetted Contractors. Real Results.'
 
 // ─── Building Types ──────────────────────────────────────────────────────────
 

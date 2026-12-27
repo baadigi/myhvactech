@@ -7,7 +7,7 @@ import MaintenancePlanBuilder from '@/components/MaintenancePlanBuilder'
 
 const TITLE = 'Commercial HVAC Maintenance Plan Builder'
 const DESC =
-  'What should commercial HVAC maintenance include? Build a plan of tasks and visit timing by building type and system, then get it quoted by vetted pros.'
+  'What should commercial HVAC maintenance include? Build a plan of tasks and visit timing by building type and system, then get it quoted by contractors.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -58,7 +58,7 @@ export default function MaintenancePlanPage() {
             Commercial HVAC Preventive Maintenance Plan Builder
           </h1>
           <p className="text-lg text-neutral-600 max-w-3xl leading-relaxed">
-            Get a recommended preventive-maintenance schedule for your building&apos;s equipment — then have a vetted contractor quote and run it.
+            Get a recommended preventive-maintenance schedule for your building&apos;s equipment — then have a contractor quote and run it.
           </p>
         </div>
       </section>
@@ -96,7 +96,7 @@ export default function MaintenancePlanPage() {
 
         <section className="bg-primary-600 rounded-2xl p-8 text-white">
           <h2 className="text-xl font-bold mb-2">Put it on a schedule</h2>
-          <p className="text-primary-100 mb-5 max-w-2xl">Compare vetted commercial HVAC contractors who offer preventive-maintenance agreements.</p>
+          <p className="text-primary-100 mb-5 max-w-2xl">Compare commercial HVAC contractors who offer preventive-maintenance agreements.</p>
           <div className="flex flex-wrap gap-3 text-sm">
             <Link href="/search" className="bg-white text-primary-700 font-medium px-4 py-2.5 rounded-lg hover:bg-primary-50">Find contractors near you</Link>
             <Link href="/resources/commercial-hvac-cost-calculator" className="border border-primary-300 text-white font-medium px-4 py-2.5 rounded-lg hover:bg-primary-500">Estimate maintenance cost</Link>
