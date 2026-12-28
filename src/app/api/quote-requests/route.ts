@@ -1,10 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { withTrade } from '@/lib/trade-scope'
+import { withTrade, TRADE_KEY } from '@/lib/trade-scope'
+import { SITE_URL } from '@/lib/constants'
 import { sendNotification } from '@/lib/email'
 import { pushLeadToGHL } from '@/lib/ghl'
 import { isBlockedSender } from "@/lib/blocked-sender"
+
+// Company names and contact details can be contractor-submitted — escape them.
+const esc = (v: unknown) =>
+  String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string))
 
 // Scope Agent leads carry the AI-intake session in `scope_agent`; they reuse
 // this pipeline and additionally persist a scope_requests row.
@@ -173,6 +178,23 @@ export async function POST(request: NextRequest) {
 
   const quoteId = inserted?.id || `qr_${Date.now()}`
 
+  // Listings the chat showed this buyer, so whoever follows up has them to hand.
+  // Looked up by id, trade-scoped: names from the browser are not trusted.
+  const shownIds = isScopeAgent && Array.isArray(body.scope_agent?.shortlist)
+    ? body.scope_agent.shortlist.map((c) => c?.id).filter(Boolean).slice(0, 10)
+    : []
+  const { data: shownRows, error: shownError } = shownIds.length
+    ? await admin.from('contractors').select('id, company_name, slug, city, state, phone, email').in('id', shownIds).eq('trade', TRADE_KEY)
+    : { data: [], error: null }
+  if (shownError) console.error('Shown listings lookup error:', shownError)
+  const shown = (shownRows ?? [])
+    .sort((a, b) => shownIds.indexOf(a.id) - shownIds.indexOf(b.id)) // same order the buyer saw
+    .map((c) => ({
+      name: c.company_name as string,
+      url: `${SITE_URL}/contractors/${c.slug}`,
+      details: [[c.city, c.state].filter(Boolean).join(', '), c.phone, c.email].filter(Boolean).join(' · '),
+    }))
+
   // ── Send notification email ─────────────────────────────────────────────
 
   const timingLabels: Record<string, string> = {
@@ -184,7 +206,7 @@ export async function POST(request: NextRequest) {
   }
 
   await sendNotification({
-    subject: `[My HVAC Tech] New Quote Request: ${record.building_type} ${record.service_type} in ${record.property_city || 'Unknown'}, ${record.property_state || ''}`,
+    subject: `[My HVAC Tech] New Quote Request: ${[record.building_type, record.service_type].filter(Boolean).join(' ')} in ${record.property_city || 'Unknown'}, ${record.property_state || ''}`,
     html: `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto;">
         <div style="background: #171717; color: white; padding: 24px 32px; border-radius: 12px 12px 0 0;">
@@ -202,7 +224,7 @@ export async function POST(request: NextRequest) {
           <hr style="border: none; border-top: 1px solid #e5e5e5; margin: 16px 0;" />
           <h3 style="font-size: 14px; font-weight: 700; color: #171717; margin: 0 0 12px;">Project Details</h3>
           <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
-            <tr><td style="padding: 8px 0; color: #737373; width: 130px;">Building Type</td><td style="padding: 8px 0; font-weight: 600;">${record.building_type}</td></tr>
+            ${record.building_type ? `<tr><td style="padding: 8px 0; color: #737373; width: 130px;">Building Type</td><td style="padding: 8px 0; font-weight: 600;">${record.building_type}</td></tr>` : ''}
             <tr><td style="padding: 8px 0; color: #737373;">Service Type</td><td style="padding: 8px 0;">${record.service_type}</td></tr>
             <tr><td style="padding: 8px 0; color: #737373;">Systems</td><td style="padding: 8px 0;">${record.system_types.join(', ') || 'Not specified'}</td></tr>
             ${record.property_sqft ? `<tr><td style="padding: 8px 0; color: #737373;">Sq Ft</td><td style="padding: 8px 0;">${Number(record.property_sqft).toLocaleString()}</td></tr>` : ''}
@@ -212,6 +234,7 @@ export async function POST(request: NextRequest) {
             <tr><td style="padding: 8px 0; color: #737373;">Timing</td><td style="padding: 8px 0;">${timingLabels[record.timing || ''] || record.timing || 'Not specified'}</td></tr>
           </table>
           ${record.current_issues ? `<hr style="border: none; border-top: 1px solid #e5e5e5; margin: 16px 0;" /><p style="font-size: 13px; color: #737373; margin-bottom: 4px;">Issues Described:</p><p style="font-size: 14px; color: #404040; line-height: 1.6; white-space: pre-wrap;">${record.current_issues}</p>` : ''}
+          ${shown.length ? `<hr style="border: none; border-top: 1px solid #e5e5e5; margin: 16px 0;" /><h3 style="font-size: 14px; font-weight: 700; color: #171717; margin: 0 0 4px;">Listings shown to this buyer</h3><p style="font-size: 13px; color: #737373; margin: 0 0 8px;">They have not been contacted.</p><ol style="font-size: 14px; color: #404040; line-height: 1.6; margin: 0; padding-left: 20px;">${shown.map((c) => `<li><a href="${esc(c.url)}" style="color: #0284c7;">${esc(c.name)}</a><br /><span style="font-size: 13px; color: #737373;">${esc(c.details)}</span></li>`).join('')}</ol>` : ''}
           <hr style="border: none; border-top: 1px solid #e5e5e5; margin: 16px 0;" />
           <a href="https://myhvac.tech/admin/leads" style="display: inline-block; background: #171717; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600;">View in Admin Panel</a>
         </div>
@@ -231,7 +254,7 @@ export async function POST(request: NextRequest) {
     note: [
       `🧾 Quote request`,
       `Service: ${record.service_type}`,
-      `Building: ${record.building_type}`,
+      record.building_type ? `Building: ${record.building_type}` : null,
       record.property_sqft ? `Sq ft: ${record.property_sqft}` : null,
       record.num_buildings ? `Buildings: ${record.num_buildings}` : null,
       record.num_units_rtus ? `Units/RTUs: ${record.num_units_rtus}` : null,
@@ -240,6 +263,7 @@ export async function POST(request: NextRequest) {
       record.budget_band ? `Budget: ${record.budget_band}` : null,
       (record.property_city || record.property_state) ? `Location: ${record.property_city || ''} ${record.property_state || ''} ${record.property_zip || ''}`.trim() : null,
       record.current_issues ? `\nIssues: ${record.current_issues}` : null,
+      shown.length ? `\nListings shown (not contacted):\n${shown.map((c) => `- ${c.name} (${c.details}) ${c.url}`).join('\n')}` : null,
     ].filter(Boolean).join('\n'),
   })
 

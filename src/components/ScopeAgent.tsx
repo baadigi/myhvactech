@@ -288,7 +288,7 @@ export default function ScopeAgent() {
                         : 'bg-neutral-100 text-neutral-800 rounded-2xl rounded-bl-sm px-3.5 py-2 text-sm max-w-[85%] whitespace-pre-wrap'
                     }
                   >
-                    {m.content}
+                    {m.content.replaceAll('**', '') /* model writes markdown bold; bubbles are plain text */}
                   </div>
                 </div>
               ) : busy && i === messages.length - 1 ? (
