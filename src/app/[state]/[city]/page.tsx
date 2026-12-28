@@ -397,8 +397,8 @@ export default async function CityPage({ params }: Props) {
                 </h2>
               </div>
               <p className="text-sm text-neutral-600 leading-relaxed mb-5 flex-1">
-                Planning a commercial HVAC project in {cityName}? Get matched with local
-                contractors or estimate installed costs for RTUs, chillers, and VRF systems.
+                Planning a commercial HVAC project in {cityName}? Compare local
+                contractors, request quotes, or estimate installed costs for RTUs, chillers, and VRF systems.
               </p>
               <div className="flex flex-col gap-2.5">
                 <Link
