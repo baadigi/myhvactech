@@ -12,7 +12,7 @@
 
 import { createAdminClient } from '@/lib/supabase/admin'
 import { TRADE_KEY } from '@/lib/trade-scope'
-import { SERVICE_TYPES, SYSTEM_TYPES, BUILDING_TYPES, SITE_NAME, TIMING_OPTIONS } from '@/lib/constants'
+import { SERVICE_TYPES, SYSTEM_TYPES, BUILDING_TYPES, SITE_NAME, SITE_URL, TIMING_OPTIONS } from '@/lib/constants'
 
 export interface ScopeContractor {
   id: string
@@ -166,10 +166,19 @@ export function buildSystemPrompt(): string {
     `Rules:`,
     `- Be brief and friendly. One question at a time. Never ask for information already given.`,
     `- Once you know at least the location and the type of work (don't drag it out), call search_contractors with everything gathered plus a 2-3 sentence scope_summary written for a contractor.`,
-    `- After the tool returns, present the shortlist in one short paragraph (the UI renders the cards) and tell them to leave their email so ${SITE_NAME} can follow up on their request (do NOT say the listed contractors will contact them). Do not list contractor details yourself.`,
-    `- NEVER invent contractor capabilities, response times, or credentials. Only the tool results are real.`,
+    `- When you call search_contractors, write NO text in that message. The site shows the results and asks for their contact info.`,
+    `- If asked who will contact them: ${SITE_NAME} follows up by email; the listed contractors are NOT contacted and we do NOT arrange introductions.`,
+    `- NEVER call anyone on the list qualified, vetted, verified or available, and never promise response times, quotes or outcomes.`,
     `- Stay on topic: commercial HVAC intake only. Politely decline anything else.`,
   ].filter(Boolean).join('\n\n')
+}
+
+/** Shown after a search. Fixed text so the chat can't promise more than we do. */
+export function closingMessage(count: number): string {
+  if (!count) {
+    return `I couldn't find any contractors listed for that area. Send your details at ${SITE_URL}/get-quotes and ${SITE_NAME} will follow up by email.`
+  }
+  return `Here ${count === 1 ? 'is 1 listing' : `are ${count} listings`} from our directory. Leave your contact info to see ${count === 1 ? 'it' : 'them'}. ${SITE_NAME} will follow up with you by email. We don't contact the listed contractors for you, so reach out to any you like.`
 }
 
 export const SEARCH_TOOL = {
