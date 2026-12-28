@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 }
 
 const EFFECTIVE_DATE = 'March 6, 2026'
-const LAST_UPDATED = 'March 6, 2026'
+const LAST_UPDATED = 'December 28, 2026'
 const CONTACT_EMAIL = 'listings@myhvac.tech'
 const COMPANY_NAME = 'BaaDigi LLC'
 const COMPANY_ADDRESS = 'United States'
@@ -168,7 +168,10 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <p>
-            You can manage cookie preferences through your browser settings. Note that disabling
+            You can turn off analytics and advertising cookies at any time with the &ldquo;Your Privacy
+            Choices&rdquo; button at the bottom of every page. We also use Ahrefs Web Analytics to count visits,
+            and Microsoft Clarity where enabled, which records clicks and scrolling as session replays. You can
+            also manage cookies through your browser settings. Note that disabling
             certain cookies may affect Site functionality.
           </p>
           <p>

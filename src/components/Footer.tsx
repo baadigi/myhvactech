@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { PrivacyChoicesLink } from './PrivacyChoices'
 import Logo from '@/components/Logo'
 import { HVAC_SERVICES, US_STATES } from '@/lib/constants'
 import { stateSlug } from '@/lib/slug'
@@ -115,6 +116,9 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <PrivacyChoicesLink className="text-sm text-neutral-400 hover:text-white transition-colors" />
+              </li>
               <li>
                 <a
                   href="https://www.baadigi.com/services/seo/hvac"

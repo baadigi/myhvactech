@@ -5,6 +5,7 @@ import './globals.css'
 import { SITE_NAME, SITE_DESCRIPTION, SITE_URL } from '@/lib/constants'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import { PrivacyGate } from '@/components/PrivacyChoices'
 import ScopeAgent from '@/components/ScopeAgent'
 import { WebsiteSchema, OrganizationSchema } from '@/components/SchemaOrg'
 
@@ -92,34 +93,6 @@ export default function RootLayout({
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://dcxiruohzhbftqwpvhxo.supabase.co" />
         <link rel="preconnect" href="https://dcxiruohzhbftqwpvhxo.supabase.co" />
-        {/* Ahrefs Web Analytics */}
-        <script
-          src="https://analytics.ahrefs.com/analytics.js"
-          data-key="nLoB3u2alpDMkqvtuEtv8A"
-          async
-        />
-        {/* Microsoft Clarity */}
-        <Script id="ms-clarity" strategy="lazyOnload">
-          {`
-            (function(c,l,a,r,i,t,y){
-                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-            })(window, document, "clarity", "script", "xib7i768kr");
-          `}
-        </Script>
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-          strategy="lazyOnload"
-        />
-        <Script id="google-analytics" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_ID}');
-          `}
-        </Script>
       </head>
       <body className="min-h-screen flex flex-col bg-neutral-50 text-neutral-900">
         <WebsiteSchema />
@@ -130,6 +103,36 @@ export default function RootLayout({
         </main>
         <Footer />
         <ScopeAgent />
+        <PrivacyGate policyHref="/privacy">
+          {/* Ahrefs Web Analytics */}
+          <Script
+            src="https://analytics.ahrefs.com/analytics.js"
+            data-key="nLoB3u2alpDMkqvtuEtv8A"
+            strategy="afterInteractive"
+          />
+          {/* Microsoft Clarity */}
+          <Script id="ms-clarity" strategy="lazyOnload">
+            {`
+              (function(c,l,a,r,i,t,y){
+                  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+              })(window, document, "clarity", "script", "xib7i768kr");
+            `}
+          </Script>
+          <Script
+            src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+            strategy="lazyOnload"
+          />
+          <Script id="google-analytics" strategy="lazyOnload">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', '${GA_ID}');
+            `}
+          </Script>
+        </PrivacyGate>
       </body>
     </html>
   )
