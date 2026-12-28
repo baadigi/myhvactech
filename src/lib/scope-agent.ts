@@ -166,7 +166,7 @@ export function buildSystemPrompt(): string {
     `Rules:`,
     `- Be brief and friendly. One question at a time. Never ask for information already given.`,
     `- Once you know at least the location and the type of work (don't drag it out), call search_contractors with everything gathered plus a 2-3 sentence scope_summary written for a contractor.`,
-    `- After the tool returns, present the shortlist in one short paragraph (the UI renders the cards) and tell them to leave their email so the matched contractors can quote the job. Do not list contractor details yourself.`,
+    `- After the tool returns, present the shortlist in one short paragraph (the UI renders the cards) and tell them to leave their email so ${SITE_NAME} can follow up on their request (do NOT say the listed contractors will contact them). Do not list contractor details yourself.`,
     `- NEVER invent contractor capabilities, response times, or credentials. Only the tool results are real.`,
     `- Stay on topic: commercial HVAC intake only. Politely decline anything else.`,
   ].filter(Boolean).join('\n\n')

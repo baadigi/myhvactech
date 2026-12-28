@@ -258,7 +258,7 @@ export default function ScopeAgent() {
       {/* Launcher */}
       <button
         onClick={toggleOpen}
-        aria-label={open ? 'Close Scope Agent chat' : 'Get matched with contractors — chat now'}
+        aria-label={open ? 'Close Scope Agent chat' : `Find ${DIRECTORY_NOUN_PLURAL} — chat now`}
         className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-neutral-900 text-white px-4 py-3 shadow-lg hover:bg-neutral-800 transition-colors"
       >
         {open ? <X className="w-5 h-5" /> : <MessageSquareText className="w-5 h-5" />}
@@ -353,7 +353,7 @@ export default function ScopeAgent() {
                         <Lock className="w-3.5 h-3.5" /> Your shortlist is ready
                       </p>
                       <p className="text-xs text-neutral-600">
-                        Leave your contact info to see your matches and get quotes for this job.
+                        Leave your contact info to see your matches. We’ll follow up by email.
                       </p>
                       <input
                         required
@@ -397,7 +397,7 @@ export default function ScopeAgent() {
             {unlocked && (
               <p className="text-xs text-emerald-700 flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                Request sent — your matched {DIRECTORY_NOUN_PLURAL} have your job details.
+                Request sent — we’ll follow up by email.
               </p>
             )}
           </div>

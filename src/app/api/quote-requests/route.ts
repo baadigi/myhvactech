@@ -1,20 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { withTrade, TRADE_KEY } from '@/lib/trade-scope'
+import { withTrade } from '@/lib/trade-scope'
 import { sendNotification } from '@/lib/email'
 import { pushLeadToGHL } from '@/lib/ghl'
 import { isBlockedSender } from "@/lib/blocked-sender"
 
-const titleCase = (t: string) => t.replace(/\b\w/g, (c) => c.toUpperCase())
-
-// Contractor-facing emails interpolate buyer-typed text — escape it.
-const esc = (v: unknown) =>
-  String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string))
-
 // Scope Agent leads carry the AI-intake session in `scope_agent`; they reuse
-// this pipeline and additionally persist a scope_requests row + notify the
-// shortlisted contractors that have an email on file.
+// this pipeline and additionally persist a scope_requests row.
 interface ScopeAgentPayload {
   scope_summary: string | null
   transcript: { role: string; content: string }[]
@@ -282,9 +275,9 @@ async function handleScopeAgentExtras(
   quoteRequestId: string | null
 ) {
   const sa = body.scope_agent
-  const shortlistIds = (sa?.shortlist ?? []).map((c) => c.id).filter(Boolean).slice(0, 10)
 
-  // 1) Persist the full intake session (fire-and-forget — never fail the lead)
+  // Persist the full intake session (fire-and-forget — never fail the lead).
+  // Listed contractors are not emailed: the site owner follows up.
   const { error } = await supabase.from('scope_requests').insert(
     withTrade({
       transcript: Array.isArray(sa?.transcript) ? sa!.transcript.slice(0, 60) : [],
@@ -301,40 +294,4 @@ async function handleScopeAgentExtras(
     })
   )
   if (error) console.error('scope_requests insert error:', error)
-
-  if (!shortlistIds.length || !sa?.scope_summary) return
-
-  // 2) Notify shortlisted contractors — only those with an email on file.
-  //    Emails looked up server-side, trade-scoped — never trusted from client.
-  const { data: contractors } = await createAdminClient()
-    .from('contractors')
-    .select('id, company_name, email')
-    .in('id', shortlistIds)
-    .eq('trade', TRADE_KEY)
-
-  const withEmail = (contractors ?? []).filter((c) => c.email)
-  for (const c of withEmail) {
-    await sendNotification({
-      to: c.email as string,
-      subject: `[My HVAC Tech] New job lead: ${titleCase(record.service_type)} in ${record.property_city || record.property_state || 'your area'}`,
-      html: `
-        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto;">
-          <div style="background: #171717; color: white; padding: 24px 32px; border-radius: 12px 12px 0 0;">
-            <h1 style="margin: 0; font-size: 20px; font-weight: 700;">You've been matched with a new job</h1>
-            <p style="margin: 8px 0 0; color: #a3a3a3; font-size: 14px;">My HVAC Tech</p>
-          </div>
-          <div style="border: 1px solid #e5e5e5; border-top: none; padding: 24px 32px; border-radius: 0 0 12px 12px;">
-            <p style="font-size: 14px; color: #404040;">Hi ${c.company_name},</p>
-            <p style="font-size: 14px; color: #404040;">A property contact just described this job on My HVAC Tech and you made their shortlist:</p>
-            <p style="font-size: 14px; color: #171717; background: #f5f5f5; padding: 12px 16px; border-radius: 8px; line-height: 1.6;">${esc(sa.scope_summary)}</p>
-            <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
-              <tr><td style="padding: 6px 0; color: #737373; width: 110px;">Service</td><td style="padding: 6px 0; font-weight: 600;">${titleCase(record.service_type)}</td></tr>
-              <tr><td style="padding: 6px 0; color: #737373;">Location</td><td style="padding: 6px 0;">${esc([record.property_city, record.property_state].filter(Boolean).join(', ')) || 'Not provided'}</td></tr>
-              <tr><td style="padding: 6px 0; color: #737373;">Contact</td><td style="padding: 6px 0;">${esc(record.requestor_name)} &middot; <a href="mailto:${esc(record.requestor_email)}" style="color: #0284c7;">${esc(record.requestor_email)}</a>${record.requestor_phone ? ` &middot; ${esc(record.requestor_phone)}` : ''}</td></tr>
-            </table>
-          </div>
-        </div>
-      `,
-    })
-  }
 }
