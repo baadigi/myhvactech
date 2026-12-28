@@ -29,8 +29,8 @@ const HOW_IT_WORKS = [
   },
   {
     step: '02',
-    title: 'Get Commercially Verified',
-    desc: 'We confirm your license, insurance, and commercial track record. Verified profiles display a Commercially Verified badge on every listing.',
+    title: 'We Review Your Listing',
+    desc: 'Our team reviews claims and new listings before they go live. Listing is free.',
     icon: <Shield size={20} aria-hidden="true" />,
   },
   {
@@ -59,8 +59,8 @@ const LEAD_DIFFERENTIATORS = [
   },
   {
     icon: <DollarSign size={18} aria-hidden="true" />,
-    title: 'Real Deal Sizes',
-    desc: 'Average lead value is $28K. These are service agreements, equipment replacements, and multi-site contracts.',
+    title: 'Commercial Scope',
+    desc: 'Requests cover service agreements, equipment replacement, and multi-site work, not residential service calls.',
   },
 ]
 
@@ -75,11 +75,7 @@ const FAQ = [
   },
   {
     q: 'What types of leads will I receive?',
-    a: 'All leads are from commercial property managers, facility directors, or building owners. Lead types include equipment replacement (average $28K+), multi-site service agreements, emergency service calls, and energy retrofit projects. We do not route residential leads — our intake form does not accept single-family or homeowner requests.',
-  },
-  {
-    q: 'How do I get the Commercially Verified badge?',
-    a: 'We confirm your state contractor license, insurance certificate, and review your commercial project history. Once verified, the badge displays on all your profile pages and search results.',
+    a: 'All leads are from commercial property managers, facility directors, or building owners. Lead types include equipment replacement, multi-site service agreements, emergency service calls, and energy retrofit projects. We do not route residential leads — our intake form does not accept single-family or homeowner requests.',
   },
   {
     q: 'Is it really free to list my business?',
@@ -125,9 +121,8 @@ export default function ForContractorsPage() {
       {/* ── Trust Stats ───────────────────────────────────────────────────── */}
       <section className="bg-neutral-900 py-10 px-4">
         <div className="max-w-4xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 text-center">
             {[
-              { stat: '$28,000', label: 'Avg Deal Size' },
               { stat: 'Free', label: 'To List Your Business' },
               { stat: '100%', label: 'Commercial Leads' },
             ].map(({ stat, label }) => (

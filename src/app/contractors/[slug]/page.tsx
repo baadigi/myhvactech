@@ -349,10 +349,12 @@ export default async function ContractorProfilePage({ params }: Props) {
                     {contractor.company_name}
                   </h1>
                   <div className="flex flex-wrap gap-1.5 mt-1">
-                    {contractor.commercial_verified && (
+                    {/* commercial_verified is set by the bulk import, not by a credential check,
+                        so it is not shown. Google reviews are a real, public signal. */}
+                    {(contractor.review_count ?? 0) > 0 && (
                       <Badge variant="verified" className="bg-green-100 text-green-800 border-green-200">
                         <ShieldCheck size={11} aria-hidden="true" />
-                        Commercial Verified
+                        Google Reviewed
                       </Badge>
                     )}
                     {contractor.is_verified && (
