@@ -6,13 +6,14 @@
 //   data: {"type":"shortlist", ...}             ranked matches + intake fields
 //   data: {"type":"done"} | {"type":"error"}
 //
-// Tool loop runs server-side: when the model calls search_contractors we query
-// + rank (trade-scoped), feed the result back, and keep streaming — all within
-// one response. Raw fetch to the Anthropic API (repo convention, no SDK dep).
+// When the model calls search_contractors we query + rank (trade-scoped), send
+// the shortlist and a fixed closing message, and stop: one model turn per
+// message. Raw fetch to the Anthropic API (repo convention, no SDK dep).
 
 import { NextRequest } from 'next/server'
 import {
   buildSystemPrompt,
+  closingMessage,
   findContractors,
   rankContractors,
   toPublicShortlist,
@@ -23,11 +24,10 @@ import {
 export const maxDuration = 60
 
 const MODEL = 'claude-haiku-4-5'
-const MAX_TOOL_ROUNDS = 3
 
 interface ChatMessage {
   role: 'user' | 'assistant'
-  content: unknown // string or Anthropic content blocks (tool_use/tool_result round-trips)
+  content: string
 }
 
 export async function POST(request: NextRequest) {
@@ -72,64 +72,41 @@ export async function POST(request: NextRequest) {
         controller.enqueue(encoder.encode(`data: ${JSON.stringify(obj)}\n\n`))
 
       try {
-        const convo: ChatMessage[] = [...messages]
+        const { content } = await streamClaudeTurn(messages, system, send)
+        const call = (content as { type: string; name?: string; input?: Record<string, unknown> }[])
+          .find((b) => b.type === 'tool_use' && b.name === 'search_contractors')
 
-        for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
-          const { content, stopReason } = await streamClaudeTurn(convo, system, send)
-          if (stopReason !== 'tool_use') break
-
-          convo.push({ role: 'assistant', content })
-          const toolResults: unknown[] = []
-
-          for (const block of content as { type: string; id?: string; name?: string; input?: Record<string, unknown> }[]) {
-            if (block.type !== 'tool_use' || block.name !== 'search_contractors') continue
-            const input = (block.input ?? {}) as {
-              city?: string; state?: string; service_type?: string
-              systems?: string[]; building_type?: string; timing?: string; scope_summary?: string
-            }
-            const rows = await findContractors({ city: input.city, state: input.state })
-            const ranked = rankContractors(rows, {
-              city: input.city,
-              state: input.state,
-              systems: input.systems,
-              buildingType: input.building_type,
-            })
-            const shortlist = toPublicShortlist(ranked)
-
-            // Widget renders cards + email gate from this event.
-            send({
-              type: 'shortlist',
-              shortlist,
-              intake: {
-                city: input.city ?? null,
-                state: input.state ?? null,
-                service_type: input.service_type ?? null,
-                systems: input.systems ?? [],
-                building_type: input.building_type ?? null,
-                timing: input.timing ?? null,
-                scope_summary: input.scope_summary ?? null,
-              },
-            })
-
-            toolResults.push({
-              type: 'tool_result',
-              tool_use_id: block.id,
-              content: JSON.stringify({
-                match_count: shortlist.length,
-                matches: shortlist.map((c) => ({
-                  company_name: c.company_name,
-                  city: c.city,
-                  state: c.state,
-                  rating: c.avg_rating,
-                  reviews: c.review_count,
-                  offers_24_7: c.offers_24_7,
-                })),
-              }),
-            })
+        if (call) {
+          const input = (call.input ?? {}) as {
+            city?: string; state?: string; service_type?: string
+            systems?: string[]; building_type?: string; timing?: string; scope_summary?: string
           }
+          const rows = await findContractors({ city: input.city, state: input.state })
+          const shortlist = toPublicShortlist(rankContractors(rows, {
+            city: input.city,
+            state: input.state,
+            systems: input.systems,
+            buildingType: input.building_type,
+          }))
 
-          if (!toolResults.length) break
-          convo.push({ role: 'user', content: toolResults })
+          // Widget renders cards + email gate from this event.
+          send({
+            type: 'shortlist',
+            shortlist,
+            intake: {
+              city: input.city ?? null,
+              state: input.state ?? null,
+              service_type: input.service_type ?? null,
+              systems: input.systems ?? [],
+              building_type: input.building_type ?? null,
+              timing: input.timing ?? null,
+              scope_summary: input.scope_summary ?? null,
+            },
+          })
+          // Fixed text, not a second model turn: the model promised availability,
+          // vetting and introductions we don't provide.
+          const spoke = (content as { type: string }[]).some((b) => b.type === 'text')
+          send({ type: 'text', text: (spoke ? '\n\n' : '') + closingMessage(shortlist.length) })
         }
 
         send({ type: 'done' })
@@ -161,7 +138,7 @@ async function streamClaudeTurn(
   messages: ChatMessage[],
   system: string,
   send: (obj: Record<string, unknown>) => void
-): Promise<{ content: unknown[]; stopReason: string | null }> {
+): Promise<{ content: unknown[] }> {
   const res = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: {
@@ -185,7 +162,6 @@ async function streamClaudeTurn(
 
   const content: ({ type: string; text?: string; id?: string; name?: string; input?: unknown } & Record<string, unknown>)[] = []
   let partialJson = ''
-  let stopReason: string | null = null
 
   const reader = res.body.getReader()
   const decoder = new TextDecoder()
@@ -238,12 +214,9 @@ async function streamClaudeTurn(
           }
           break
         }
-        case 'message_delta':
-          stopReason = event.delta?.stop_reason ?? stopReason
-          break
       }
     }
   }
 
-  return { content, stopReason }
+  return { content }
 }
