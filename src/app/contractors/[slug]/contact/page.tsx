@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `Contact ${contractor.company_name} — ${contractor.city}, ${contractor.state}`,
-    description: `Request a quote or contact ${contractor.company_name} in ${contractor.city}, ${contractor.state}. Get a response in as little as ${contractor.avg_quote_turnaround_hours ?? 4} hours.`,
+    description: `Request a quote or contact ${contractor.company_name} in ${contractor.city}, ${contractor.state}.${contractor.avg_quote_turnaround_hours != null ? ` Get a response in as little as ${contractor.avg_quote_turnaround_hours} hours.` : ''}`,
     alternates: { canonical: `${SITE_URL}/contractors/${slug}/contact` },
   }
 }
@@ -87,9 +87,11 @@ export default async function ContactContractorPage({ params }: Props) {
                   </span>
                 )}
               </div>
-              <p className="text-xs text-neutral-400 mt-1">
-                Avg. response in {contractor.avg_quote_turnaround_hours ?? 4} hours
-              </p>
+              {contractor.avg_quote_turnaround_hours != null && (
+                <p className="text-xs text-neutral-400 mt-1">
+                  Avg. response in {contractor.avg_quote_turnaround_hours} hours
+                </p>
+              )}
             </div>
           </div>
         </div>

@@ -575,9 +575,11 @@ export default async function ContractorProfilePage({ params }: Props) {
                 <div className="bg-white rounded-xl border border-neutral-200 shadow-sm overflow-hidden">
                   <div className="bg-primary-600 px-5 py-4">
                     <h2 className="text-base font-semibold text-white">Request a Quote</h2>
-                    <p className="text-xs text-primary-200 mt-0.5">
-                      Avg. response in {contractor.avg_quote_turnaround_hours ?? 4} hours
-                    </p>
+                    {contractor.avg_quote_turnaround_hours != null && (
+                      <p className="text-xs text-primary-200 mt-0.5">
+                        Avg. response in {contractor.avg_quote_turnaround_hours} hours
+                      </p>
+                    )}
                   </div>
                   <div className="p-5">
                     <ContactForm
