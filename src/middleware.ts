@@ -3,8 +3,8 @@ import { updateSession } from '@/lib/supabase/middleware'
 
 // ponytail: in-memory per-instance rate limit — fine for one lambda/regional
 // instance; move to Upstash/KV if the agent ever gets real abuse traffic.
-// quote-requests is limited too: a scope_agent lead can trigger outbound
-// contractor emails, so it must not be free to hammer.
+// quote-requests is limited too: each one emails the site owner and creates a
+// CRM contact, so it must not be free to hammer.
 const RATE_LIMITED_PATHS: Record<string, number> = {
   '/api/ai/chat': 20,        // per IP per window
   '/api/quote-requests': 10,
