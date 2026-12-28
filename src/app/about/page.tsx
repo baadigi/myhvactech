@@ -215,7 +215,7 @@ export default function AboutPage() {
                 {[
                   'Get in front of facility managers actively looking for commercial HVAC',
                   'Showcase past projects, certifications, and equipment expertise',
-                  'Receive qualified leads matched to your specialties',
+                  'Get found by buyers through your profile',
                   'Highlight your SLAs, emergency response, and multi-site coverage',
                   'Stand out from residential-focused competitors',
                   'Build your reputation with verified commercial reviews',

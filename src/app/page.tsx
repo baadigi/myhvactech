@@ -320,7 +320,7 @@ export default async function HomePage() {
               How It Works
             </h2>
             <p className="text-neutral-500 text-base max-w-xl mx-auto">
-              Get matched with the right commercial HVAC contractor in minutes, not days.
+              Find the right commercial HVAC contractor without the guesswork.
             </p>
           </div>
 
@@ -625,7 +625,7 @@ export default async function HomePage() {
           href="/get-quotes"
           className="flex items-center justify-center gap-2 w-full h-12 rounded-lg bg-primary-600 text-white font-semibold text-sm hover:bg-primary-700 transition-colors"
         >
-          Get Matched — Free
+          Get Free Quotes
           <MessageSquareDiff size={18} aria-hidden="true" />
         </Link>
       </div>
