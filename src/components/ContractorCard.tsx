@@ -71,15 +71,12 @@ export default function ContractorCard({
   const extraSystemCount = (contractor.system_types ?? []).length - visibleSystemTypes.length
 
   return (
-    <Link
-      href={`/contractors/${contractor.slug}`}
+    <div
       className={cn(
-        'group block bg-white rounded-lg border border-neutral-200 shadow-sm',
+        'group relative block bg-white rounded-lg border border-neutral-200 shadow-sm',
         'hover:shadow-md hover:border-neutral-300 transition-all duration-150',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
         className
       )}
-      aria-label={`View ${contractor.company_name} profile`}
     >
       <div className="flex flex-col sm:flex-row gap-0">
         {/* Logo / Initials */}
@@ -106,7 +103,13 @@ export default function ContractorCard({
         <div className="flex-1 p-4 min-w-0">
           <div className="flex flex-wrap items-start gap-2 mb-1">
             <h3 className="text-base font-semibold text-neutral-900 group-hover:text-primary-600 transition-colors leading-snug">
-              {contractor.company_name}
+              {/* The name's link covers the whole card (after:inset-0); the phone and quote buttons sit above it. */}
+              <Link
+                href={`/contractors/${contractor.slug}`}
+                className="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary-500"
+              >
+                {contractor.company_name}
+              </Link>
             </h3>
             <div className="flex flex-wrap gap-1.5">
               {contractor.is_verified ? (
@@ -228,14 +231,12 @@ export default function ContractorCard({
 
           {/* CTAs */}
           <div
-            className="flex flex-wrap items-center gap-2 mt-2"
-            onClick={(e) => e.preventDefault()}
+            className="relative z-10 flex flex-wrap items-center gap-2 mt-2 w-fit"
           >
             <Button
               variant="primary"
               size="sm"
-              onClick={(e) => {
-                e.preventDefault()
+              onClick={() => {
                 window.location.href = `/contractors/${contractor.slug}/contact`
               }}
             >
@@ -244,25 +245,18 @@ export default function ContractorCard({
             </Button>
 
             {contractor.phone && (
-              // Not an <a> — this card is already wrapped in a <Link> (<a>), and
-              // nesting anchors is invalid HTML and causes a hydration mismatch.
-              <button
-                type="button"
+              <a
+                href={`tel:${contractor.phone}`}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-200 text-sm text-neutral-700 font-medium hover:bg-neutral-50 hover:border-neutral-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-                onClick={(e) => {
-                  e.preventDefault()
-                  e.stopPropagation()
-                  window.location.href = `tel:${contractor.phone}`
-                }}
-                aria-label={`Call ${contractor.company_name}`}
+                aria-label={`Call ${contractor.company_name} at ${formatPhoneNumber(contractor.phone)}`}
               >
                 <Phone size={14} aria-hidden="true" />
                 {formatPhoneNumber(contractor.phone)}
-              </button>
+              </a>
             )}
           </div>
         </div>
       </div>
-    </Link>
+    </div>
   )
 }
