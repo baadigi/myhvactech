@@ -169,10 +169,10 @@ function Step1({
       </div>
 
       {/* Building type */}
-      <div>
-        <label className={labelBase}>
+      <div role="group" aria-labelledby="group-1">
+        <span id="group-1" className={labelBase}>
           Building Type <span className="text-red-500" aria-hidden="true">*</span>
-        </label>
+        </span>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {BUILDING_TYPES.map((bt) => (
             <label
@@ -261,8 +261,8 @@ function Step1({
       </div>
 
       {/* System types */}
-      <div>
-        <label className={labelBase}>System Types Installed (select all that apply)</label>
+      <div role="group" aria-labelledby="group-2">
+        <span id="group-2" className={labelBase}>System Types Installed (select all that apply)</span>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {SYSTEM_TYPES.map((st) => (
             <label key={st.value} className="flex items-center gap-2.5 cursor-pointer group py-1">
@@ -304,10 +304,10 @@ function Step2({
       </div>
 
       {/* Service type */}
-      <div>
-        <label className={labelBase}>
+      <div role="group" aria-labelledby="group-3">
+        <span id="group-3" className={labelBase}>
           Service Type <span className="text-red-500" aria-hidden="true">*</span>
-        </label>
+        </span>
         <div className="space-y-2">
           {SERVICE_TYPES.map((st) => (
             <label
@@ -364,8 +364,8 @@ function Step2({
       </div>
 
       {/* Budget band */}
-      <div>
-        <label className={labelBase}>Estimated Budget</label>
+      <div role="group" aria-labelledby="group-4">
+        <span id="group-4" className={labelBase}>Estimated Budget</span>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {BUDGET_BANDS.map((bb) => (
             <label
@@ -400,8 +400,8 @@ function Step2({
       </div>
 
       {/* Timing */}
-      <div>
-        <label className={labelBase}>When do you need this done?</label>
+      <div role="group" aria-labelledby="group-5">
+        <span id="group-5" className={labelBase}>When do you need this done?</span>
         <div className="space-y-2">
           {TIMING_OPTIONS.map((to) => (
             <label
@@ -566,8 +566,8 @@ function Step3({
       </div>
 
       {/* City / State / Zip */}
-      <div>
-        <label className={labelBase}>Property Location</label>
+      <div role="group" aria-labelledby="group-6">
+        <span id="group-6" className={labelBase}>Property Location</span>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <div className="col-span-2 sm:col-span-1">
             <input
