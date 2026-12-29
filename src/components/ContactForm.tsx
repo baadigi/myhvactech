@@ -123,8 +123,8 @@ export default function ContactForm({
         </div>
         <h3 className="text-base font-semibold text-neutral-900 mb-1">Request Sent!</h3>
         <p className="text-sm text-neutral-600">
-          <span className="font-medium">{contractorName}</span> typically responds within 2 hours.
-          We&apos;ll notify you by {form.preferred_contact === 'phone' ? 'phone' : 'email'}.
+          We got your request about <span className="font-medium">{contractorName}</span>.
+          Our team will follow up by {form.preferred_contact === 'phone' ? 'phone' : 'email'}.
         </p>
         {form.urgency === 'emergency' && (
           <p className="mt-3 text-sm text-red-600 font-medium">

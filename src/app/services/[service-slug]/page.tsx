@@ -35,7 +35,7 @@ const SERVICE_DESCRIPTIONS: Record<string, { full: string; what: string[] }> = {
   },
   'emergency-hvac-service': {
     full: '24/7 commercial HVAC emergency service is critical for buildings where temperature failures create health, safety, or financial consequences. Data centers, hospitals, restaurants, food storage, and pharmaceutical facilities cannot tolerate extended equipment outages. Even standard office buildings face productivity loss, tenant complaints, and potential lease violations during HVAC failures.',
-    what: ['24/7 dispatch with typical 1–4 hour response', 'Emergency diagnosis and temporary fix to restore function', 'Emergency parts sourcing', 'After-hours premium service documentation', 'Follow-up permanent repair scheduling', 'Incident report for insurance or facilities records'],
+    what: ['24/7 dispatch (ask for an arrival time when you call)', 'Emergency diagnosis and temporary fix to restore function', 'Emergency parts sourcing', 'After-hours premium service documentation', 'Follow-up permanent repair scheduling', 'Incident report for insurance or facilities records'],
   },
 }
 

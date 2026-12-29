@@ -46,7 +46,7 @@ export default function ContractorCard({
   )
 
   // Commercial indicators
-  const hasResponseTime = contractor.emergency_response_minutes != null
+  const hasResponseTime = (contractor.emergency_response_minutes ?? 0) > 0
   const has24_7 = contractor.offers_24_7
   const hasMultiSite = contractor.multi_site_coverage
   const hasServiceAgreements = contractor.offers_service_agreements

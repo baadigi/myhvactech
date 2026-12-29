@@ -154,7 +154,7 @@ function getFAQ(city: string, stateAbbr: string) {
     },
     {
       q: `Do ${city} commercial HVAC contractors offer emergency service?`,
-      a: `Yes, many commercial HVAC contractors in ${city} offer 24/7 emergency response. Response times vary — the best operators typically arrive within 2–4 hours for critical failures. Always confirm after-hours rates upfront, as emergency service typically carries a surcharge.`,
+      a: `Yes, many commercial HVAC contractors in ${city} offer 24/7 emergency response. Response times vary, so ask each company how soon it can arrive. Always confirm after-hours rates upfront, as emergency service typically carries a surcharge.`,
     },
     {
       q: `What's the best time of year to schedule HVAC maintenance in ${city}?`,
