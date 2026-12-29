@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
 import { SITE_URL } from '@/lib/constants'
 import { FAQSchema, BreadcrumbSchema } from '@/components/SchemaOrg'
+import RelatedReading from '@/components/RelatedReading'
+import { RESOURCE_READING } from '@/config/related-reading'
 import JsonLd from '@/components/JsonLd'
 import CostEstimator from '@/components/CostEstimator'
 
@@ -102,6 +104,8 @@ export default function CostCalculatorPage() {
             <p><strong>Local labor and market.</strong> Labor rates, code requirements, and equipment availability vary by region — which is exactly why a real quote from a local contractor beats any calculator.</p>
           </div>
         </section>
+
+        <RelatedReading heading="What should you do with your estimate?" text={RESOURCE_READING['commercial-hvac-cost-calculator']} />
 
         {/* FAQ */}
         <section>

@@ -9,6 +9,8 @@ import { HVAC_SERVICES, SITE_URL } from '@/lib/constants'
 import { buildOpenGraph } from '@/lib/og'
 import { clampDescription } from '@/lib/seo'
 import { ServiceSchema, FAQSchema, BreadcrumbSchema } from '@/components/SchemaOrg'
+import RelatedReading from '@/components/RelatedReading'
+import { SERVICE_READING } from '@/config/related-reading'
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -96,7 +98,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function getFAQ(serviceName: string, serviceSlug: string) {
   return [
     {
-      q: `What qualifications should a commercial ${serviceName.toLowerCase()} contractor have?`,
+      q: `What qualifications should a commercial ${serviceName.toLowerCase().replace(/^commercial /, '')} contractor have?`,
       a: `Commercial HVAC contractors should hold a state contractor's license, carry general liability insurance ($1M+ per occurrence), and employ NATE-certified technicians. For refrigerant work, EPA Section 608 certification is federally required. For specialized equipment like chillers or BAS systems, look for manufacturer-specific certifications.`,
     },
     {
@@ -213,6 +215,11 @@ export default async function ServicePage({ params }: Props) {
             </div>
           </section>
         )}
+
+        <RelatedReading
+          heading={`What should you read or plan alongside ${service.name}?`}
+          text={SERVICE_READING[serviceSlug]}
+        />
 
         {/* ── Find Contractors by City ─────────────────────────────────── */}
         <section className="mb-12">
