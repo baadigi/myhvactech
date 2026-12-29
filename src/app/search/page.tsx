@@ -57,7 +57,6 @@ interface Props {
   searchParams: Promise<SearchParams & {
     sort?: string
     minRating?: string
-    verified?: string
     emergency?: string
     radius?: string
     categories?: string
@@ -182,9 +181,6 @@ export default async function SearchPage({ searchParams }: Props) {
   }
 
   // Sidebar filters
-  if (params.verified === 'true') {
-    dbQuery = dbQuery.eq('is_verified', true)
-  }
   if (params.emergency === 'true') {
     dbQuery = dbQuery.eq('offers_24_7', true)
   }
@@ -265,7 +261,6 @@ export default async function SearchPage({ searchParams }: Props) {
             <SearchFilters
               selectedCategories={(params as Record<string, string>).categories?.split(',') ?? []}
               minRating={parseFloat((params as Record<string, string>).minRating || '0')}
-              verifiedOnly={(params as Record<string, string>).verified === 'true'}
               emergencyOnly={(params as Record<string, string>).emergency === 'true'}
               radius={parseInt((params as Record<string, string>).radius || '25', 10)}
               selectedBuildingTypes={params.buildingType ? params.buildingType.split(',') : []}
