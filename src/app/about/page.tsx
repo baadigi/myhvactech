@@ -229,7 +229,7 @@ export default function AboutPage() {
               <div className="mt-6">
                 <Link
                   href="/for-contractors"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-600 hover:text-amber-700 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 hover:text-amber-800 transition-colors"
                 >
                   List Your Business <ArrowRight className="w-4 h-4" />
                 </Link>

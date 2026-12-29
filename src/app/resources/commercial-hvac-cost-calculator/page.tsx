@@ -52,7 +52,7 @@ export default function CostCalculatorPage() {
   }
 
   return (
-    <main className="min-h-screen bg-neutral-50">
+    <div className="min-h-screen bg-neutral-50">
       <JsonLd data={webApp} />
       <FAQSchema items={FAQ.map((f) => ({ question: f.q, answer: f.a }))} />
       <BreadcrumbSchema items={[
@@ -127,6 +127,6 @@ export default function CostCalculatorPage() {
           </div>
         </section>
       </div>
-    </main>
+    </div>
   )
 }

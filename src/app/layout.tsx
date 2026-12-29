@@ -95,10 +95,16 @@ export default function RootLayout({
         <link rel="preconnect" href="https://dcxiruohzhbftqwpvhxo.supabase.co" />
       </head>
       <body className="min-h-screen flex flex-col bg-neutral-50 text-neutral-900">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-700 focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
         <WebsiteSchema />
         <OrganizationSchema />
         <Navbar />
-        <main className="flex-1 min-h-0">
+        <main id="main-content" tabIndex={-1} className="flex-1 min-h-0">
           {children}
         </main>
         <Footer />

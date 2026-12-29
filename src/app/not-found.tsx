@@ -5,7 +5,7 @@ import { SITE_NAME } from '@/lib/constants'
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen bg-neutral-50 flex items-center justify-center px-4 py-16">
+    <div className="min-h-screen bg-neutral-50 flex items-center justify-center px-4 py-16">
       <div className="max-w-lg w-full text-center">
 
         {/* SVG Illustration */}
@@ -86,6 +86,6 @@ export default function NotFound() {
           {SITE_NAME} — Commercial HVAC Contractor Directory
         </p>
       </div>
-    </main>
+    </div>
   )
 }

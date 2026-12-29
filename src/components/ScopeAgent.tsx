@@ -258,11 +258,11 @@ export default function ScopeAgent() {
       {/* Launcher */}
       <button
         onClick={toggleOpen}
-        aria-label={open ? 'Close Scope Agent chat' : `Find ${DIRECTORY_NOUN_PLURAL} — chat now`}
+        aria-label={open ? 'Close Scope Agent chat' : undefined}
         className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-neutral-900 text-white px-4 py-3 shadow-lg hover:bg-neutral-800 transition-colors"
       >
         {open ? <X className="w-5 h-5" /> : <MessageSquareText className="w-5 h-5" />}
-        {!open && <span className="text-sm font-semibold hidden sm:inline">Describe your job</span>}
+        {!open && <span className="text-sm font-semibold sr-only sm:not-sr-only">Describe your job</span>}
       </button>
 
       {/* Panel */}

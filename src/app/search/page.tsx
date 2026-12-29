@@ -242,7 +242,7 @@ export default async function SearchPage({ searchParams }: Props) {
   const activeSystemType = params.systemType
 
   return (
-    <main className="min-h-screen bg-neutral-50">
+    <div className="min-h-screen bg-neutral-50">
       {/* ── Compact Search Bar Header ─────────────────────────────────────── */}
       <div className="bg-white border-b border-neutral-200 px-4 py-3">
         <div className="max-w-7xl mx-auto">
@@ -426,6 +426,6 @@ export default async function SearchPage({ searchParams }: Props) {
 
         </div>
       </div>
-    </main>
+    </div>
   )
 }

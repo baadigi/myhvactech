@@ -159,7 +159,7 @@ export default async function StatePage({ params }: Props) {
     : ''
 
   return (
-    <main className="min-h-screen bg-neutral-50">
+    <div className="min-h-screen bg-neutral-50">
       <FAQSchema items={faq.map(f => ({ question: f.q, answer: f.a }))} />
       {cities.length > 0 && (
         <ItemListSchema items={cities.map((city) => ({
@@ -314,6 +314,6 @@ export default async function StatePage({ params }: Props) {
         </section>
 
       </div>
-    </main>
+    </div>
   )
 }

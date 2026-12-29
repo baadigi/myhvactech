@@ -5,5 +5,5 @@ export default function DashboardPhotosPage() {
   // - Drag to reorder
   // - Delete photos
   // - Tier-based photo limit enforcement
-  return <main><h1>Manage Photos</h1></main>
+  return <div><h1>Manage Photos</h1></div>
 }

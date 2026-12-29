@@ -5,5 +5,5 @@ export default function DashboardAnalyticsPage() {
   // - Lead funnel
   // - Top source pages
   // - IP company lookup (Gold tier)
-  return <main><h1>Analytics</h1></main>
+  return <div><h1>Analytics</h1></div>
 }

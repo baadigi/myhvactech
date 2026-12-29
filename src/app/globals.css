@@ -40,7 +40,7 @@
   --color-neutral-200: #e2e8f0;
   --color-neutral-300: #cbd5e1;
   --color-neutral-400: #94a3b8;
-  --color-neutral-500: #64748b;
+  --color-neutral-500: #5b6b82;
   --color-neutral-600: #475569;
   --color-neutral-700: #334155;
   --color-neutral-800: #1e293b;
@@ -82,6 +82,23 @@
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+/* Muted text: a darker step on light surfaces, a lighter one on dark ones. */
+:root { --ink-400: var(--color-neutral-500); }
+:is(.bg-neutral-800, .bg-neutral-900, .bg-primary-700, .bg-primary-800, .from-neutral-900, .from-primary-700, .from-primary-800, .from-primary-900) {
+  --ink-400: #94a3b8;
+  --color-neutral-500: #8694aa;
+  --color-neutral-600: #8694aa;
+}
+:is(.bg-neutral-800, .bg-neutral-900, .bg-primary-700, .bg-primary-800) :is(.bg-white, .bg-neutral-50, .bg-neutral-100) {
+  --ink-400: #5b6b82;
+  --color-neutral-500: #5b6b82;
+  --color-neutral-600: #475569;
+}
+
+@layer utilities {
+  .text-neutral-400 { color: var(--ink-400); }
 }
 
 /* Base Styles */

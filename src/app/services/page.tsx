@@ -77,7 +77,7 @@ const CATEGORIES = ['Repair', 'Installation', 'Maintenance', 'Emergency'] as con
 
 export default function ServicesPage() {
   return (
-    <main className="min-h-screen bg-neutral-50">
+    <div className="min-h-screen bg-neutral-50">
 
       {/* ── Hero ──────────────────────────────────────────────────────────── */}
       <section className="bg-white border-b border-neutral-200 py-12 px-4">
@@ -156,6 +156,6 @@ export default function ServicesPage() {
         </section>
 
       </div>
-    </main>
+    </div>
   )
 }

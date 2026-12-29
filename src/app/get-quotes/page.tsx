@@ -900,7 +900,7 @@ export default function GetQuotesPage() {
   // ── Render ──────────────────────────────────────────────────────────────────
 
   return (
-    <main className="min-h-screen bg-neutral-50">
+    <div className="min-h-screen bg-neutral-50">
       {/* Header */}
       <div className="bg-white border-b border-neutral-200">
         <div className="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between">
@@ -1043,6 +1043,6 @@ export default function GetQuotesPage() {
           </>
         )}
       </div>
-    </main>
+    </div>
   )
 }

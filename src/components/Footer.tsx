@@ -116,7 +116,7 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
-              <li>
+              <li className="text-sm">
                 <PrivacyChoicesLink className="text-sm text-neutral-400 hover:text-white transition-colors" />
               </li>
               <li>

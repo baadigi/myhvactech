@@ -37,7 +37,7 @@ const FAQ = [
 
 export default function MaintenancePlanPage() {
   return (
-    <main className="min-h-screen bg-neutral-50">
+    <div className="min-h-screen bg-neutral-50">
       <FAQSchema items={FAQ.map((f) => ({ question: f.q, answer: f.a }))} />
       <BreadcrumbSchema items={[
         { name: 'Home', url: SITE_URL },
@@ -104,6 +104,6 @@ export default function MaintenancePlanPage() {
           </div>
         </section>
       </div>
-    </main>
+    </div>
   )
 }

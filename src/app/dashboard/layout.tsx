@@ -241,9 +241,9 @@ export default async function DashboardLayout({
         </header>
 
         {/* Page content */}
-        <main className="flex-1 pb-20 lg:pb-0">
+        <div className="flex-1 pb-20 lg:pb-0">
           {children}
-        </main>
+        </div>
       </div>
 
       {/* ── Mobile bottom navigation ──────────────────── */}

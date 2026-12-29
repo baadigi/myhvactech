@@ -3,5 +3,5 @@ export default function DashboardMessagesPage() {
   // - Conversation threads
   // - Real-time updates (Supabase Realtime)
   // - Reply interface
-  return <main><h1>Messages</h1></main>
+  return <div><h1>Messages</h1></div>
 }

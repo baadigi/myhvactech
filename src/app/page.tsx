@@ -363,7 +363,7 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left: Headline */}
             <div>
-              <p className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-primary-400 mb-4">
+              <p className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-primary-300 mb-4">
                 Why My HVAC Tech
               </p>
               <h2
@@ -372,14 +372,14 @@ export default async function HomePage() {
                 style={{ fontFamily: 'var(--font-plus-jakarta-sans, "Plus Jakarta Sans", sans-serif)' }}
               >
                 Built for Commercial.{' '}
-                <span className="text-primary-400">Not Residential.</span>
+                <span className="text-primary-300">Not Residential.</span>
               </h2>
               <p className="text-neutral-400 text-base leading-relaxed mb-6">
                 Angi and HomeAdvisor were built for homeowners. My HVAC Tech was built from the ground up for facility managers, property managers, and commercial real estate professionals who need contractors that can handle office towers, industrial facilities, healthcare campuses, and everything in between.
               </p>
               <Link
                 href="/about"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-400 hover:text-primary-300 transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-300 hover:text-primary-200 transition-colors"
               >
                 Learn more about our vetting process →
               </Link>
@@ -392,7 +392,7 @@ export default async function HomePage() {
                   key={point.text}
                   className="flex items-start gap-3 bg-neutral-800 rounded-xl p-4 border border-neutral-700"
                 >
-                  <span className="mt-0.5 shrink-0 text-primary-400">{point.icon}</span>
+                  <span className="mt-0.5 shrink-0 text-primary-300">{point.icon}</span>
                   <p className="text-sm text-neutral-200 leading-relaxed">{point.text}</p>
                 </div>
               ))}

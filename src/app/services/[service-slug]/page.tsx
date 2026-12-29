@@ -138,7 +138,7 @@ export default async function ServicePage({ params }: Props) {
   }[service.category] || 'bg-neutral-100 text-neutral-600'
 
   return (
-    <main className="min-h-screen bg-neutral-50">
+    <div className="min-h-screen bg-neutral-50">
       <ServiceSchema
         name={service.name}
         description={content?.full || `${service.name} is a critical commercial building service.`}
@@ -277,6 +277,6 @@ export default async function ServicePage({ params }: Props) {
         </section>
 
       </div>
-    </main>
+    </div>
   )
 }

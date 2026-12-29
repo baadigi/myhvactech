@@ -128,7 +128,7 @@ export default function PrivacyPolicyPage() {
           <h2 id="cookies">4. Cookies &amp; Tracking Technologies</h2>
           <p>We use the following cookies and tracking technologies:</p>
 
-          <div className="overflow-x-auto not-prose mb-6">
+          <div tabIndex={0} role="region" aria-label="Table" className="overflow-x-auto not-prose mb-6">
             <table className="w-full text-sm border border-neutral-200 rounded-lg overflow-hidden">
               <thead className="bg-neutral-100">
                 <tr>
@@ -226,7 +226,7 @@ export default function PrivacyPolicyPage() {
           {/* 6. Third-Party Services */}
           <h2 id="third-party">6. Third-Party Services</h2>
           <p>Our Site uses the following third-party services that may collect data:</p>
-          <div className="overflow-x-auto not-prose mb-6">
+          <div tabIndex={0} role="region" aria-label="Table" className="overflow-x-auto not-prose mb-6">
             <table className="w-full text-sm border border-neutral-200 rounded-lg overflow-hidden">
               <thead className="bg-neutral-100">
                 <tr>

@@ -85,7 +85,7 @@ const FAQ = [
 
 export default function ForContractorsPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white">
 
       {/* ── Hero ──────────────────────────────────────────────────────────── */}
       <section className="bg-gradient-to-br from-primary-900 via-primary-800 to-primary-700 py-20 px-4 text-white">
@@ -314,6 +314,6 @@ export default function ForContractorsPage() {
         </div>
       </section>
 
-    </main>
+    </div>
   )
 }

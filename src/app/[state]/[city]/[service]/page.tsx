@@ -214,7 +214,7 @@ export default async function CityServicePage({ params }: Props) {
     .slice(0, 4)
 
   return (
-    <main className="min-h-screen bg-neutral-50">
+    <div className="min-h-screen bg-neutral-50">
       <ServiceSchema
         name={`${serviceObj.name} in ${cityName}, ${stateObj.abbr}`}
         description={serviceDescription}
@@ -411,6 +411,6 @@ export default async function CityServicePage({ params }: Props) {
         </section>
 
       </div>
-    </main>
+    </div>
   )
 }

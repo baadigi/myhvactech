@@ -132,7 +132,7 @@ export default function ClaimListingClient({ contractor }: { contractor: Contrac
   // Already claimed
   if (contractor.is_claimed) {
     return (
-      <main className="min-h-screen bg-neutral-50 flex items-center justify-center px-4">
+      <div className="min-h-screen bg-neutral-50 flex items-center justify-center px-4">
         <div className="bg-white rounded-xl shadow-lg p-8 max-w-md w-full text-center">
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-amber-100">
             <AlertTriangle className="h-6 w-6 text-amber-600" />
@@ -155,14 +155,14 @@ export default function ClaimListingClient({ contractor }: { contractor: Contrac
             Back to listing
           </Link>
         </div>
-      </main>
+      </div>
     )
   }
 
   // Success state
   if (success) {
     return (
-      <main className="min-h-screen bg-neutral-50 flex items-center justify-center px-4">
+      <div className="min-h-screen bg-neutral-50 flex items-center justify-center px-4">
         <div className="bg-white rounded-xl shadow-lg p-8 max-w-md w-full text-center">
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
             <CheckCircle className="h-6 w-6 text-green-600" />
@@ -190,23 +190,23 @@ export default function ClaimListingClient({ contractor }: { contractor: Contrac
             </Link>
           </div>
         </div>
-      </main>
+      </div>
     )
   }
 
   // Auth loading state
   if (authLoading) {
     return (
-      <main className="min-h-screen bg-neutral-50 flex items-center justify-center">
+      <div className="min-h-screen bg-neutral-50 flex items-center justify-center">
         <div className="animate-pulse text-neutral-400 text-sm">Loading…</div>
-      </main>
+      </div>
     )
   }
 
   // Not logged in — prompt to sign up / log in
   if (!user) {
     return (
-      <main className="min-h-screen bg-neutral-50 flex items-center justify-center px-4">
+      <div className="min-h-screen bg-neutral-50 flex items-center justify-center px-4">
         <div className="bg-white rounded-xl shadow-lg p-8 max-w-md w-full">
           <div className="text-center mb-6">
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary-100">
@@ -258,13 +258,13 @@ export default function ClaimListingClient({ contractor }: { contractor: Contrac
             After signing in, you can submit your claim for review.
           </p>
         </div>
-      </main>
+      </div>
     )
   }
 
   // Logged in — show claim form
   return (
-    <main className="min-h-screen bg-neutral-50 py-12 px-4">
+    <div className="min-h-screen bg-neutral-50 py-12 px-4">
       <div className="max-w-lg mx-auto">
         {/* Back link */}
         <Link
@@ -405,6 +405,6 @@ export default function ClaimListingClient({ contractor }: { contractor: Contrac
           </form>
         </div>
       </div>
-    </main>
+    </div>
   )
 }

@@ -320,7 +320,7 @@ export default async function ContractorProfilePage({ params }: Props) {
         return schemaItems.length > 0 ? <FAQSchema items={schemaItems} /> : null
       })()}
 
-      <main className="min-h-screen bg-neutral-50">
+      <div className="min-h-screen bg-neutral-50">
 
         {/* ── Cover Image Area ─────────────────────────────────────────────── */}
         <div className="h-36 md:h-44 bg-gradient-to-br from-primary-700 to-primary-900 relative overflow-hidden">
@@ -801,7 +801,7 @@ export default async function ContractorProfilePage({ params }: Props) {
           </div>
 
         </div>
-      </main>
+      </div>
     </>
   )
 }

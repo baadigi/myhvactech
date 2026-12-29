@@ -5,5 +5,5 @@ export default function DashboardBillingPage() {
   // - Upgrade CTA for lower tiers
   // - Invoice history
   // - Apply coupon code
-  return <main><h1>Billing</h1></main>
+  return <div><h1>Billing</h1></div>
 }

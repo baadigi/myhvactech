@@ -12,9 +12,9 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       </header>
 
       {/* Centered content */}
-      <main className="flex-1 flex items-start justify-center px-4 py-8">
+      <div className="flex-1 flex items-start justify-center px-4 py-8">
         {children}
-      </main>
+      </div>
 
       {/* Minimal footer */}
       <footer className="py-6 text-center">

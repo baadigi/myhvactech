@@ -38,7 +38,7 @@ export default async function ClaimIndexPage({ searchParams }: Props) {
   }
 
   return (
-    <main className="min-h-screen bg-neutral-50">
+    <div className="min-h-screen bg-neutral-50">
       {/* Hero */}
       <section className="bg-gradient-to-br from-primary-900 via-primary-800 to-primary-700 py-16 px-4 text-white">
         <div className="max-w-2xl mx-auto text-center">
@@ -179,6 +179,6 @@ export default async function ClaimIndexPage({ searchParams }: Props) {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

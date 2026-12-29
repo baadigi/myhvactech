@@ -237,9 +237,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         </header>
 
         {/* Page content */}
-        <main className="flex-1">
+        <div className="flex-1">
           {children}
-        </main>
+        </div>
       </div>
     </div>
   )

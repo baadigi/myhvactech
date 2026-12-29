@@ -93,7 +93,7 @@ export default function ServiceCard({ service, className, variant = 'compact', i
 
         {/* Gradient scrim for label legibility */}
         <div
-          className="absolute inset-0 bg-gradient-to-t from-neutral-900/85 via-neutral-900/25 to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-neutral-900/85 via-neutral-900/25 max-sm:via-neutral-900/65 to-transparent"
           aria-hidden="true"
         />
         <div className="relative flex items-end justify-between gap-2 p-4">

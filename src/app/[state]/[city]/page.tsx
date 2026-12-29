@@ -209,7 +209,7 @@ export default async function CityPage({ params }: Props) {
     : ''
 
   return (
-    <main className="min-h-screen bg-neutral-50">
+    <div className="min-h-screen bg-neutral-50">
       <FAQSchema items={faq.map(f => ({ question: f.q, answer: f.a }))} />
       {contractors.length > 0 && (
         <ItemListSchema items={contractors.map((c) => ({
@@ -488,6 +488,6 @@ export default async function CityPage({ params }: Props) {
         </section>
 
       </div>
-    </main>
+    </div>
   )
 }

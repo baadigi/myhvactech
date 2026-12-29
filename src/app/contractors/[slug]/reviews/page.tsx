@@ -28,9 +28,9 @@ export default async function ContractorReviewsPage({ params }: Props) {
 
   // TODO: Render paginated reviews list with rating breakdown
   return (
-    <main>
+    <div>
       <h1>Reviews for {contractor.company_name}</h1>
       <p>{contractor.avg_rating} avg · {contractor.review_count} reviews</p>
-    </main>
+    </div>
   )
 }

@@ -42,7 +42,7 @@ const TOOLS = [
 
 export default function ResourcesPage() {
   return (
-    <main className="min-h-screen bg-neutral-50">
+    <div className="min-h-screen bg-neutral-50">
       <BreadcrumbSchema items={[
         { name: 'Home', url: SITE_URL },
         { name: 'Resources', url: `${SITE_URL}/resources` },
@@ -96,6 +96,6 @@ export default function ResourcesPage() {
           </Link>
         </section>
       </div>
-    </main>
+    </div>
   )
 }
