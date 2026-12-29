@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
 import { SITE_URL } from '@/lib/constants'
 import { FAQSchema, BreadcrumbSchema } from '@/components/SchemaOrg'
+import RelatedReading from '@/components/RelatedReading'
+import { RESOURCE_READING } from '@/config/related-reading'
 import MaintenancePlanBuilder from '@/components/MaintenancePlanBuilder'
 
 const TITLE = 'Commercial HVAC Maintenance Plan Builder'
@@ -81,6 +83,8 @@ export default function MaintenancePlanPage() {
             <p><strong>Longer equipment life.</strong> Maintained rooftop units and chillers last years longer, deferring big capital replacements.</p>
           </div>
         </section>
+
+        <RelatedReading heading="What should you do after you build a plan?" text={RESOURCE_READING['commercial-hvac-maintenance-plan']} />
 
         <section>
           <h2 className="text-xl font-semibold text-neutral-900 mb-5">Frequently Asked Questions</h2>

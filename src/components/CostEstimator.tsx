@@ -129,7 +129,7 @@ export default function CostEstimator() {
                 />
                 <div className="flex items-center gap-2 mt-1.5">
                   <input
-                    type="number" min={500} value={sqft}
+                    type="number" min={500} value={sqft} aria-label="Building square footage"
                     onChange={(e) => setSqft(Math.max(0, Number(e.target.value)))}
                     className={fieldCls + ' max-w-[160px]'}
                   />
@@ -139,7 +139,7 @@ export default function CostEstimator() {
             ) : (
               <div className="flex items-center gap-2">
                 <input
-                  type="number" min={1} value={tons}
+                  type="number" min={1} value={tons} aria-label="Tons of cooling"
                   onChange={(e) => setTons(Math.max(0, Number(e.target.value)))}
                   className={fieldCls + ' max-w-[160px]'}
                 />

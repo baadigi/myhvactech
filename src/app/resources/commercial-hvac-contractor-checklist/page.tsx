@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
 import { SITE_URL } from '@/lib/constants'
 import { FAQSchema, BreadcrumbSchema } from '@/components/SchemaOrg'
+import RelatedReading from '@/components/RelatedReading'
+import { RESOURCE_READING } from '@/config/related-reading'
 import ContractorChecklist from '@/components/ContractorChecklist'
 
 const TITLE = 'Commercial HVAC Contractor Checklist + RFP'
@@ -81,6 +83,8 @@ export default function ChecklistPage() {
             <p><strong>Bids vary wildly without a scope.</strong> The single biggest source of surprise change orders is a vague scope. Send every contractor the same RFP and the bids become comparable.</p>
           </div>
         </section>
+
+        <RelatedReading heading="Which contractors should you check with this list?" text={RESOURCE_READING['commercial-hvac-contractor-checklist']} />
 
         <section>
           <h2 className="text-xl font-semibold text-neutral-900 mb-5">Frequently Asked Questions</h2>
