@@ -25,9 +25,25 @@ export function clampDescription(desc: string, max = 155): string {
 
 // Stored profile text calls reviews, customers, quotes etc. "verified", but nothing
 // on the site is verified by us. Drop the adjective at render instead of rewriting
-// thousands of rows. Keeps the verb ("can be verified through", "independently verified").
+// thousands of rows. Keeps advice ("should be verified through") and
+// "verified by customers"; VERB_CLAIMS rewords "the company is verified to/as/for".
 // ponytail: word lists, not grammar; extend them if a live scan finds a bad sentence.
-export function dropVerified(text: string): string {
+const VERB_CLAIMS: [RegExp, string][] = [
+  [/\b(is|are) verified to (servic|serv|provid)e\b/gi, '$1 listed as $2ing'],
+  [/\b(is|are) verified to carry\b/gi, '$1 listed as carrying'],
+  [/\b(is|are|is primarily) verified (as|for|on)\b/gi, '$1 listed $2'],
+  [/\bis verified at 100%/gi, 'should be confirmed before hiring'],
+  [/\bare independently verified and /gi, ''],
+  [/\bare independently verified through\b/gi, 'are listed in'],
+  [/\bcurrently verified\b/gi, 'current'],
+  [/\bregionally verified\b/gi, 'regional'],
+  [/\bpublicly verified\b/gi, 'publicly available'],
+  [/\ban independently verified (?=[^aeiou\s])/gi, 'a '],
+  [/(?<!\b(?:or|is|are|be|been) )\bindependently verified (?!and |by |for |through )/gi, ''],
+]
+
+export function dropVerified(input: string): string {
+  const text = VERB_CLAIMS.reduce((s, [from, to]) => s.replace(from, to), input)
   return text.replace(
     /(?<![-\w])(?:(a) )?(?<!\b(?:is|are|be|been|was|were|\w+ly) )(verified)\s+(?!(?:by|to|for|through|as|on|at|across|in|that|with|via|against|and|or|power)\b(?! \w+ing condition))(\S)(\S*)/gi,
     (_m, article: string | undefined, verified: string, first: string, rest: string) => {
