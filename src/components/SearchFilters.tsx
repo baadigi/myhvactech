@@ -8,7 +8,6 @@ import { cn } from '@/lib/utils'
 interface SearchFiltersProps {
   selectedCategories?: string[]
   minRating?: number
-  verifiedOnly?: boolean
   emergencyOnly?: boolean
   radius?: number
   // Commercial-specific props
@@ -98,7 +97,6 @@ const Divider = () => <div className="h-px bg-neutral-200" />
 export default function SearchFilters({
   selectedCategories: initialCategories = [],
   minRating: initialMinRating = 0,
-  verifiedOnly: initialVerified = false,
   emergencyOnly: initialEmergency = false,
   radius: initialRadius = 25,
   selectedBuildingTypes: initialBuildingTypes = [],
@@ -111,7 +109,6 @@ export default function SearchFilters({
   // ── Existing state ──────────────────────────────────────────────────────────
   const [categories, setCategories] = useState<string[]>(initialCategories)
   const [minRating, setMinRating] = useState(initialMinRating)
-  const [verifiedOnly, setVerifiedOnly] = useState(initialVerified)
   const [emergencyOnly, setEmergencyOnly] = useState(initialEmergency)
   const [radius, setRadius] = useState(initialRadius)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -160,7 +157,6 @@ export default function SearchFilters({
   const totalFilterCount =
     categories.length +
     (minRating > 0 ? 1 : 0) +
-    (verifiedOnly ? 1 : 0) +
     (emergencyOnly ? 1 : 0) +
     commercialFilterCount
 
@@ -169,7 +165,6 @@ export default function SearchFilters({
   const handleReset = () => {
     setCategories([])
     setMinRating(0)
-    setVerifiedOnly(false)
     setEmergencyOnly(false)
     setRadius(25)
     setBuildingTypes([])
@@ -311,6 +306,7 @@ export default function SearchFilters({
       {/* ── Search Radius ────────────────────────────────────────────────── */}
       <FilterSection title="Search Radius">
         <select
+          aria-label="Search radius"
           value={radius}
           onChange={(e) => setRadius(parseInt(e.target.value, 10))}
           className="w-full text-sm border border-neutral-200 rounded-lg px-3 py-2 bg-white text-neutral-700 focus:outline-none focus:ring-2 focus:ring-primary-500"
@@ -327,13 +323,6 @@ export default function SearchFilters({
 
       {/* ── Toggles ──────────────────────────────────────────────────────── */}
       <div className="space-y-3">
-        <ToggleSwitch
-          label="Verified Only"
-          description="License &amp; insurance confirmed"
-          checked={verifiedOnly}
-          onChange={() => setVerifiedOnly(!verifiedOnly)}
-        />
-
         {/* 24/7 Emergency Response (renamed) */}
         <ToggleSwitch
           label="24/7 Emergency Response"
