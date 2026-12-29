@@ -26,7 +26,7 @@ export function OrganizationSchema() {
     '@type': 'Organization',
     name: SITE_NAME,
     url: SITE_URL,
-    logo: `${SITE_URL}/logo.png`,
+    logo: `${SITE_URL}/logo.jpg`,
     contactPoint: {
       '@type': 'ContactPoint',
       email: 'listings@myhvac.tech',
@@ -119,7 +119,7 @@ interface BlogPostProps {
 
 export function BlogPostSchema(props: BlogPostProps) {
   const { headline, excerpt, datePublished, dateModified, url, cover_image_url } = props
-  const logo = `${SITE_URL}/logo.png`
+  const logo = `${SITE_URL}/logo.jpg`
 
   const data: Record<string, unknown> = {
     '@context': 'https://schema.org',

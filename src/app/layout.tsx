@@ -50,9 +50,9 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: `${SITE_URL}/og-image.png`,
+        url: `${SITE_URL}/logo.jpg`,
         width: 1200,
-        height: 630,
+        height: 550,
         alt: `${SITE_NAME} — Find Commercial HVAC Contractors`,
       },
     ],
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${SITE_NAME} — Find Commercial HVAC Contractors`,
     description: SITE_DESCRIPTION,
-    images: [`${SITE_URL}/og-image.png`],
+    images: [`${SITE_URL}/logo.jpg`],
   },
   alternates: {
     types: {
