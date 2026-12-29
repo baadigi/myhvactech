@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { Suspense } from 'react'
 import { headers } from 'next/headers'
 import { ChevronLeft, ChevronRight, ArrowRight, SearchX } from 'lucide-react'
 import { SITE_NAME, HVAC_SERVICES, BUILDING_TYPES, SYSTEM_TYPES, US_STATES } from '@/lib/constants'
@@ -82,6 +83,11 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     robots: { index: false, follow: true },
   }
 }
+
+// Only what ContractorCard shows. Full rows are ~15 KB each, all of it shipped to
+// the browser; that made the page 500 KB and caused hydration errors on slow loads.
+const CARD_COLUMNS =
+  'id, slug, company_name, city, state, phone, logo_url, short_description, description, google_editorial_summary, google_rating, google_review_count, avg_rating, review_count, system_types, emergency_response_minutes, offers_24_7, offers_service_agreements, multi_site_coverage, is_featured, is_verified'
 
 // ─── Pagination link ─────────────────────────────────────────────────────────
 
@@ -270,12 +276,12 @@ export default async function SearchPage({ searchParams }: Props) {
     totalResults = near.length
     const ids = near.slice(from, from + pageSize).map((c) => c.id)
     if (ids.length) {
-      const { data: rows, error: rowsError } = await supabase.from('contractors').select('*').in('id', ids)
+      const { data: rows, error: rowsError } = await supabase.from('contractors').select(CARD_COLUMNS).in('id', ids)
       if (rowsError) console.error('search radius rows failed', rowsError)
       contractors = ((rows ?? []) as unknown as Contractor[]).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id))
     }
   } else {
-    const { data, count, error } = await search('*').range(from, from + pageSize - 1)
+    const { data, count, error } = await search(CARD_COLUMNS).range(from, from + pageSize - 1)
     if (error) console.error('search query failed', error)
     contractors = (data ?? []) as unknown as Contractor[]
     totalResults = count ?? 0
@@ -307,6 +313,9 @@ export default async function SearchPage({ searchParams }: Props) {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 py-6">
+        {/* Lets React wait for this part if the page is still downloading; without it,
+            hydration fails and the whole page is redrawn. */}
+        <Suspense fallback={<div className="min-h-screen" />}>
         <div className="flex flex-col lg:flex-row gap-6">
 
           {/* ── Sidebar Filters ───────────────────────────────────────────── */}
@@ -447,6 +456,7 @@ export default async function SearchPage({ searchParams }: Props) {
           </div>
 
         </div>
+        </Suspense>
       </div>
     </div>
   )
