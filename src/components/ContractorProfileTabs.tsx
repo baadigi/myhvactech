@@ -306,7 +306,7 @@ export default function ContractorProfileTabs({ contractor }: Props) {
     <div>
       {/* ponytail: every tab panel stays in the HTML (inactive = `hidden`) so crawlers read services, reviews, projects and photos. */}
       {/* Tab nav */}
-      <div className="flex border-b border-neutral-200 mb-6 overflow-x-auto">
+      <div role="group" aria-label="Profile sections" className="flex border-b border-neutral-200 mb-6 overflow-x-auto">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -317,8 +317,8 @@ export default function ContractorProfileTabs({ contractor }: Props) {
                 ? 'border-primary-500 text-primary-600'
                 : 'border-transparent text-neutral-500 hover:text-neutral-700 hover:border-neutral-300'
             )}
-            aria-selected={activeTab === tab.id}
-            role="tab"
+            type="button"
+            aria-pressed={activeTab === tab.id}
           >
             {tab.label}
           </button>

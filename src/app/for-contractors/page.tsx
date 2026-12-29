@@ -149,7 +149,7 @@ export default function ForContractorsPage() {
                   <div className="w-10 h-10 rounded-xl bg-primary-100 text-primary-600 flex items-center justify-center shrink-0">
                     {icon}
                   </div>
-                  <span className="text-2xl font-bold text-neutral-200 font-display">{step}</span>
+                  <span className="text-2xl font-bold text-neutral-500 font-display">{step}</span>
                 </div>
                 <h3 className="text-base font-semibold text-neutral-900 mb-2">{title}</h3>
                 <p className="text-sm text-neutral-500 leading-relaxed">{desc}</p>
@@ -310,7 +310,7 @@ export default function ForContractorsPage() {
             Claim Your Market Slot
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
-          <p className="text-primary-300 text-xs mt-4">Free listing available. No credit card required to get started.</p>
+          <p className="text-primary-200 text-xs mt-4">Free listing available. No credit card required to get started.</p>
         </div>
       </section>
 

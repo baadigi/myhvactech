@@ -47,7 +47,7 @@ export default function MapEmbed({ lat, lng, label, height = 260 }: MapEmbedProp
         iconAnchor: [14, 36],
       })
 
-      const marker = L.marker([lat, lng], { icon }).addTo(map)
+      const marker = L.marker([lat, lng], { icon, title: label || 'Business location' }).addTo(map)
       if (label) marker.bindPopup(label)
 
       mapInstanceRef.current = map

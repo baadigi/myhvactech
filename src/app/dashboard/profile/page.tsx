@@ -395,8 +395,8 @@ export default function ProfilePage() {
                     ? 'border-primary-500 text-primary-600'
                     : 'border-transparent text-neutral-500 hover:text-neutral-700 hover:border-neutral-300',
                 ].join(' ')}
-                aria-selected={activeTab === tab.id}
-                role="tab"
+                type="button"
+                aria-pressed={activeTab === tab.id}
               >
                 {tab.label}
               </button>
@@ -404,7 +404,7 @@ export default function ProfilePage() {
           </nav>
         </div>
 
-        <div className="p-6" role="tabpanel">
+        <div className="p-6">
           {/* ── Basic Info ─────────────────────────────── */}
           {activeTab === 'basic' && (
             <div className="space-y-5 max-w-2xl">

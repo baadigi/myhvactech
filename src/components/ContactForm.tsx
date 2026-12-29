@@ -284,7 +284,7 @@ export default function ContactForm({
                   className="sr-only"
                 />
                 <span className="text-xs font-semibold">{opt.label}</span>
-                <span className="text-[10px] mt-0.5 leading-tight opacity-75">{opt.description}</span>
+                <span className="text-[10px] mt-0.5 leading-tight">{opt.description}</span>
               </label>
             ))}
           </div>

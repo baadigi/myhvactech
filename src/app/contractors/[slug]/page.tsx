@@ -686,7 +686,7 @@ export default async function ContractorProfilePage({ params }: Props) {
                         </p>
                         <Link
                           href={`/for-contractors/claim/${contractor.slug}`}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-xs font-semibold transition-colors"
                         >
                           <ShieldCheck size={12} aria-hidden="true" />
                           Claim This Listing
