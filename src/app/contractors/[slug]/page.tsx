@@ -108,8 +108,19 @@ async function getContractor(slug: string) {
     }
   }
 
+  const clean = (t: string | null) => t && dropVerified(t)
+  const cleanQa = (items: unknown) => Array.isArray(items)
+    ? items.map((i) => ({ ...i, question: clean(i.question), answer: clean(i.answer) }))
+    : items
+
   return {
     ...contractor,
+    short_description: clean(contractor.short_description),
+    meta_description: clean(contractor.meta_description),
+    description: clean(contractor.description),
+    description_draft: clean(contractor.description_draft),
+    faq: cleanQa(contractor.faq),
+    qa_snippets: cleanQa(contractor.qa_snippets),
     reviews: reviews ?? [],
     photos: photos ?? [],
     sample_projects: sampleProjects ?? [],
@@ -198,11 +209,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // `absolute` opts out of the global "%s | My HVAC Tech" template so the
     // 60-char budget above is real (no hidden +15 suffix pushing it over).
     title: { absolute: rawTitle },
-    description: clampDescription(dropVerified(contractor.meta_description || `Looking for a commercial HVAC contractor in ${contractor.city}, ${contractor.state}? ${contractor.company_name} is listed on My HVAC Tech — compare services and Google reviews, and request a free quote.`)),
+    description: clampDescription(contractor.meta_description || `Looking for a commercial HVAC contractor in ${contractor.city}, ${contractor.state}? ${contractor.company_name} is listed on My HVAC Tech — compare services and Google reviews, and request a free quote.`),
     alternates: { canonical: `${SITE_URL}/contractors/${slug}` },
     openGraph: buildOpenGraph({
       title: contractor.company_name,
-      description: dropVerified(contractor.short_description || contractor.meta_description || `${contractor.company_name} — commercial HVAC contractor in ${contractor.city}, ${contractor.state}.`),
+      description: contractor.short_description || contractor.meta_description || `${contractor.company_name} — commercial HVAC contractor in ${contractor.city}, ${contractor.state}.`,
       path: `/contractors/${slug}`,
     }),
   }

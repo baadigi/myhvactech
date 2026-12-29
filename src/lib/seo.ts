@@ -23,12 +23,20 @@ export function clampDescription(desc: string, max = 155): string {
   return (lastSpace > 60 ? cut.slice(0, lastSpace) : cut).trimEnd() + '…'
 }
 
-// Stored profile text says "verified reviews/info/quotes", but nothing on the site
-// is verified by us. Drop the word at render instead of rewriting ~4,000 rows.
+// Stored profile text calls reviews, customers, quotes etc. "verified", but nothing
+// on the site is verified by us. Drop the adjective at render instead of rewriting
+// thousands of rows. Keeps the verb ("can be verified through", "independently verified").
+// ponytail: word lists, not grammar; extend them if a live scan finds a bad sentence.
 export function dropVerified(text: string): string {
   return text.replace(
-    /(?<![-\w])(v)erified (?=((?:(?:google|customer|local|service|commercial|5-star|five-star) )*(?:reviews?|ratings?|feedback|info|details|quotes?|service)\b))(.)/gi,
-    (_m, v, _ahead, next) => (v === 'V' ? next.toUpperCase() : next),
+    /(?<![-\w])(?:(a) )?(?<!\b(?:is|are|be|been|was|were|\w+ly) )(verified)\s+(?!(?:by|to|for|through|as|on|at|across|in|that|with|via|against|and|or|power)\b(?! \w+ing condition))(\S)(\S*)/gi,
+    (_m, article: string | undefined, verified: string, first: string, rest: string) => {
+      if (article) {
+        const vowel = /^(?:[aeio]|u(?!ni|s)|hvac)/i.test(first + rest)
+        return `${article}${vowel ? 'n' : ''} ${first}${rest}`
+      }
+      return (verified[0] === 'V' ? first.toUpperCase() : first) + rest
+    },
   )
 }
 

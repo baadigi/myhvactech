@@ -45,7 +45,7 @@ const DIFFERENTIATORS = [
     icon: Zap,
     title: 'Emergency Response',
     description:
-      'See which contractors offer guaranteed emergency response times, 24/7 availability, and after-hours service — critical when your RTU goes down at 2 AM.',
+      'See which contractors list 24/7 availability and after-hours service — critical when your RTU goes down at 2 AM.',
   },
   {
     icon: BarChart3,
@@ -113,7 +113,7 @@ export default function AboutPage() {
                 {[
                   ['Filter by tonnage range', 'Search by "HVAC near me"'],
                   ['Past commercial projects', 'Star ratings only'],
-                  ['SLA & response time data', 'No service level info'],
+                  ['24/7 emergency service filter', 'No service level info'],
                   ['System-specific search (RTU, VRF, chiller)', 'Generic categories'],
                   ['Multi-site coverage info', 'Single location only'],
                   ['Service agreement comparison', 'Not available'],

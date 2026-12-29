@@ -345,7 +345,7 @@ export default function ContractorProfileTabs({ contractor }: Props) {
                         Emergency Response
                       </span>
                       <span className="text-sm font-semibold text-red-700">
-                        {contractor.emergency_response_minutes} min guaranteed
+                        {contractor.emergency_response_minutes} min (stated by the company)
                       </span>
                     </div>
                   )}

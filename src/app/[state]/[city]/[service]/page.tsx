@@ -92,14 +92,14 @@ const SERVICE_DESCRIPTIONS: Record<string, string> = {
 }
 
 const WHAT_TO_EXPECT: Record<string, string[]> = {
-  'commercial-hvac-repair': ['Initial diagnosis across heating and cooling equipment with a written estimate', 'Parts sourcing — often same-day for common components', 'Repair with warranty on labor and parts', 'System test and performance verification', 'Documentation for maintenance and warranty records'],
+  'commercial-hvac-repair': ['Initial diagnosis across heating and cooling equipment with a written estimate', 'Parts sourcing (ask what is in stock)', 'Repair with warranty on labor and parts', 'System test and performance verification', 'Documentation for maintenance and warranty records'],
   'commercial-hvac-service': ['Scheduling that works around building operating hours', 'Full inspection of heating and cooling equipment', 'Diagnosis and repair, or a quote for larger work', 'Filter, refrigerant, and electrical checks', 'Service report with any recommended follow-ups'],
   'commercial-hvac-installation': ['Site survey and load calculation sized to the building', 'Equipment selection and a detailed written proposal', 'Removal of old equipment where applicable', 'Code-compliant installation and commissioning', 'Startup verification and warranty registration'],
   'commercial-hvac-maintenance': ['Scheduled preventive visits (often quarterly or biannual)', 'Filter changes, coil cleaning, and refrigerant checks', 'Electrical inspection and controls calibration', 'Priority scheduling for members during peak season', 'Documented reports supporting warranty and compliance'],
   'commercial-hvac-replacement': ['Assessment of whether repair or replacement is more cost-effective', 'Load recalculation and high-efficiency equipment options', 'Removal and disposal of the old system', 'Installation, commissioning, and startup testing', 'Rebate/financing guidance and warranty registration'],
-  'commercial-ac-repair': ['Initial diagnosis and written estimate', 'Parts sourcing (usually same-day for common components)', 'Repair with warranty on labor and parts', 'System test and performance verification', 'Documentation for maintenance records'],
+  'commercial-ac-repair': ['Initial diagnosis and written estimate', 'Parts sourcing (ask what is in stock)', 'Repair with warranty on labor and parts', 'System test and performance verification', 'Documentation for maintenance records'],
   'rooftop-unit-service': ['Safety inspection and general condition assessment', 'Filter replacement and coil cleaning', 'Refrigerant pressure check and top-off if needed', 'Electrical connection inspection and tightening', 'Lubrication of moving parts', 'Performance report with recommendations'],
-  'emergency-hvac-service': ['Phone triage to assess urgency and dispatch appropriate crew', 'Arrival typically within 1–4 hours of initial call', 'Diagnosis and temporary fix to restore function if full repair requires parts', 'Upfront emergency service pricing (higher than standard rates)', 'Follow-up for permanent repair if temp fix was applied'],
+  'emergency-hvac-service': ['Phone triage to assess urgency and dispatch appropriate crew', 'The contractor gives you an arrival time (ask for it up front)', 'Diagnosis and temporary fix to restore function if full repair requires parts', 'Upfront emergency service pricing (higher than standard rates)', 'Follow-up for permanent repair if temp fix was applied'],
 }
 
 function getWhatToExpect(serviceSlug: string): string[] {
@@ -126,7 +126,7 @@ function getFAQ(serviceName: string, city: string, stateAbbr: string) {
     },
     {
       q: `How long does ${serviceName.toLowerCase()} typically take?`,
-      a: `The timeline depends on system complexity and parts availability. Simple repairs often complete in 2–4 hours. Larger installations or replacements may take 1–5 days. Emergency service typically restores basic function within a few hours even if a full repair requires ordering parts.`,
+      a: `The timeline depends on system complexity and parts availability. Simple repairs are often done in one visit. Larger installations or replacements may take 1–5 days. In an emergency, ask if a temporary fix can restore heating or cooling while parts are on order.`,
     },
     {
       q: `Is ${serviceName.toLowerCase()} covered by building insurance?`,
