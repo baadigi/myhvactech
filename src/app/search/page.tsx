@@ -1,18 +1,15 @@
 import { Metadata } from 'next'
 import { headers } from 'next/headers'
-import dynamic from 'next/dynamic'
-import { MapPin, ChevronLeft, ChevronRight, ArrowRight, SearchX } from 'lucide-react'
-import { SITE_NAME, HVAC_SERVICES, BUILDING_TYPES, US_STATES } from '@/lib/constants'
-import type { SearchParams, Contractor, Service } from '@/lib/types'
+import { ChevronLeft, ChevronRight, ArrowRight, SearchX } from 'lucide-react'
+import { SITE_NAME, HVAC_SERVICES, BUILDING_TYPES, SYSTEM_TYPES, US_STATES } from '@/lib/constants'
+import type { SearchParams, Contractor } from '@/lib/types'
 import ContractorCard from '@/components/ContractorCard'
 import SearchBar from '@/components/SearchBar'
+import SearchFilters, { SortSelect } from '@/components/SearchFilters'
+import { boxAround, cityCenter, milesBetween, pageWindow } from '@/lib/search-geo'
 import Link from 'next/link'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { TRADE_KEY } from '@/lib/trade-scope'
-
-const SearchFilters = dynamic(() => import('@/components/SearchFilters'), {
-  loading: () => <div className="animate-pulse bg-neutral-100 rounded-xl h-48" />,
-})
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -51,6 +48,12 @@ function parseLocation(input: string): { city?: string; state?: string } {
   return { city: trimmed }
 }
 
+/** Keep only the values we offer, so a hand-typed URL can't break the query or the labels. */
+function pick(param: string | undefined, options: readonly { value: string; label: string }[]) {
+  const asked = param?.split(',') ?? []
+  return options.filter((o) => asked.includes(o.value))
+}
+
 // ─── Types ───────────────────────────────────────────────────────────────────
 
 interface Props {
@@ -59,13 +62,10 @@ interface Props {
     minRating?: string
     emergency?: string
     radius?: string
-    categories?: string
     buildingType?: string
     systemType?: string
     serviceAgreement?: string
     multiSite?: string
-    tonnageMin?: string
-    tonnageMax?: string
   }>
 }
 
@@ -83,6 +83,21 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   }
 }
 
+// ─── Pagination link ─────────────────────────────────────────────────────────
+
+function PageLink({ href, label, children }: { href: string | null; label: string; children: React.ReactNode }) {
+  const look = 'inline-flex items-center gap-1 px-3 py-2 rounded-lg border text-sm'
+  return href ? (
+    <Link href={href} prefetch={false} aria-label={label} className={`${look} border-neutral-200 text-neutral-700 hover:bg-neutral-50 transition-colors`}>
+      {children}
+    </Link>
+  ) : (
+    <span aria-hidden="true" className={`${look} bg-neutral-100 border-transparent text-neutral-500`}>
+      {children}
+    </span>
+  )
+}
+
 // ─── Page ────────────────────────────────────────────────────────────────────
 
 export default async function SearchPage({ searchParams }: Props) {
@@ -90,7 +105,7 @@ export default async function SearchPage({ searchParams }: Props) {
   const rawCity = params.city || ''
   const rawState = params.state || ''
   const q = params.q || ''
-  const currentPage = parseInt(params.page || '1', 10)
+  const currentPage = Math.max(1, parseInt(params.page || '1', 10) || 1)
   const pageSize = 20
   const sort = params.sort || 'relevance'
 
@@ -154,88 +169,126 @@ export default async function SearchPage({ searchParams }: Props) {
         ? `${geoFallbackCity} area`
         : ''
 
-  // ── Fetch from Supabase (admin client bypasses RLS) ────────
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  let dbQuery: any = supabase
-    .from('contractors')
-    .select('*', { count: 'exact' })
-    .eq('trade', TRADE_KEY)
-    .neq('subscription_status', 'cancelled')
-
-  // Location filters
+  // ── Radius search ──────────────────────────────────────────
+  // Centre = the middle of the city's own listings, so no geocoding service is needed.
+  let center = null
   if (effectiveCity) {
-    dbQuery = dbQuery.ilike('city', effectiveCity)
+    let cityQuery = supabase
+      .from('contractors')
+      .select('state, google_lat, google_lng')
+      .eq('trade', TRADE_KEY)
+      .ilike('city', effectiveCity)
+      .not('google_lat', 'is', null)
+      .not('google_lng', 'is', null)
+      .limit(500)
+    if (effectiveState) cityQuery = cityQuery.ilike('state', effectiveState)
+    center = cityCenter((await cityQuery).data ?? [])
   }
-  if (effectiveState) {
-    dbQuery = dbQuery.ilike('state', effectiveState)
-  }
+  const askedRadius = parseInt(params.radius || '', 10)
+  const radius = center && [10, 25, 50, 100].includes(askedRadius) ? askedRadius : 0
 
-  // Text search only when q is neither a known service nor a location (both already applied)
-  if (q && !qIsService && !qIsLocation) {
-    const safeQ = q.replace(/[,()*]/g, ' ').trim() // these break PostgREST `or` syntax
-    if (safeQ) {
-      dbQuery = dbQuery.or(
-        `company_name.ilike.%${safeQ}%,description.ilike.%${safeQ}%,short_description.ilike.%${safeQ}%`
+  // ── Filters ────────────────────────────────────────────────
+  const buildingTypes = pick(params.buildingType, BUILDING_TYPES)
+  const systemTypes = pick(params.systemType, SYSTEM_TYPES)
+  const minRating = params.minRating === '4' || params.minRating === '4.5' ? params.minRating : ''
+  const hasFilters =
+    buildingTypes.length > 0 ||
+    systemTypes.length > 0 ||
+    !!minRating ||
+    [params.emergency, params.serviceAgreement, params.multiSite].includes('true')
+
+  // Admin client bypasses RLS
+  const search = (columns: string) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    let query: any = supabase
+      .from('contractors')
+      .select(columns, { count: 'exact' })
+      .eq('trade', TRADE_KEY)
+      .neq('subscription_status', 'cancelled')
+
+    if (center && radius) {
+      const box = boxAround(center, radius)
+      query = query
+        .gte('google_lat', box.minLat)
+        .lte('google_lat', box.maxLat)
+        .gte('google_lng', box.minLng)
+        .lte('google_lng', box.maxLng)
+    } else {
+      if (effectiveCity) query = query.ilike('city', effectiveCity)
+      if (effectiveState) query = query.ilike('state', effectiveState)
+    }
+
+    // Text search only when q is neither a known service nor a location (both already applied)
+    if (q && !qIsService && !qIsLocation) {
+      const safeQ = q.replace(/[,()*]/g, ' ').trim() // these break PostgREST `or` syntax
+      if (safeQ) {
+        query = query.or(
+          `company_name.ilike.%${safeQ}%,description.ilike.%${safeQ}%,short_description.ilike.%${safeQ}%`
+        )
+      }
+    }
+
+    if (params.emergency === 'true') query = query.eq('offers_24_7', true)
+    if (params.serviceAgreement === 'true') query = query.eq('offers_service_agreements', true)
+    if (params.multiSite === 'true') query = query.eq('multi_site_coverage', true)
+    // Same rating the card shows: Google's, or our own when there is no Google rating
+    if (minRating) {
+      query = query.or(
+        `google_rating.gte.${minRating},and(google_rating.is.null,avg_rating.gte.${minRating})`
       )
     }
+    if (buildingTypes.length) query = query.overlaps('building_types_served', buildingTypes.map((o) => o.value))
+    if (systemTypes.length) query = query.overlaps('system_types', systemTypes.map((o) => o.value))
+
+    if (sort === 'rating') {
+      query = query
+        .order('google_rating', { ascending: false, nullsFirst: false })
+        .order('google_review_count', { ascending: false, nullsFirst: false })
+    } else if (sort === 'reviews') {
+      query = query.order('google_review_count', { ascending: false, nullsFirst: false })
+    } else {
+      query = query.order('is_verified', { ascending: false }).order('company_name', { ascending: true })
+    }
+    return query.order('id') // tie-breaker, so no listing repeats or goes missing between pages
   }
 
-  // Sidebar filters
-  if (params.emergency === 'true') {
-    dbQuery = dbQuery.eq('offers_24_7', true)
-  }
-  if (params.serviceAgreement === 'true') {
-    dbQuery = dbQuery.eq('offers_service_agreements', true)
-  }
-  if (params.multiSite === 'true') {
-    dbQuery = dbQuery.eq('multi_site_coverage', true)
-  }
-  if (params.minRating) {
-    const minR = parseFloat(params.minRating)
-    if (minR > 0) dbQuery = dbQuery.gte('avg_rating', minR)
-  }
-  if (params.buildingType) {
-    const types = params.buildingType.split(',')
-    dbQuery = dbQuery.overlaps('building_types_served', types)
-  }
-  if (params.systemType) {
-    const types = params.systemType.split(',')
-    dbQuery = dbQuery.overlaps('system_types', types)
-  }
-  if (params.tonnageMin) {
-    const minT = parseInt(params.tonnageMin, 10)
-    if (!isNaN(minT)) dbQuery = dbQuery.gte('tonnage_range_max', minT)
-  }
-  if (params.tonnageMax) {
-    const maxT = parseInt(params.tonnageMax, 10)
-    if (!isNaN(maxT)) dbQuery = dbQuery.lte('tonnage_range_min', maxT)
-  }
-
-  // Sort
-  if (sort === 'rating') {
-    dbQuery = dbQuery.order('avg_rating', { ascending: false })
-  } else if (sort === 'reviews') {
-    dbQuery = dbQuery.order('review_count', { ascending: false })
-  } else if (sort === 'response_time') {
-    dbQuery = dbQuery.order('emergency_response_minutes', { ascending: true, nullsFirst: false })
-  } else {
-    dbQuery = dbQuery.order('is_verified', { ascending: false }).order('company_name', { ascending: true })
-  }
-
-  // Pagination
+  // ── Fetch one page ─────────────────────────────────────────
   const from = (currentPage - 1) * pageSize
-  dbQuery = dbQuery.range(from, from + pageSize - 1)
+  let contractors: Contractor[] = []
+  let totalResults = 0
 
-  const { data, count } = await dbQuery
+  if (center && radius) {
+    // The database narrows to a box; the exact circle and "nearest" are worked out here.
+    // ponytail: capped at 1,000 rows by the API; move to a PostGIS function if one
+    // metro area ever gets near that.
+    const { data, error } = await search('id, google_lat, google_lng')
+    if (error) console.error('search radius query failed', error)
+    const near = ((data ?? []) as { id: string; google_lat: number; google_lng: number }[])
+      .map((c) => ({ id: c.id, miles: milesBetween(center, { lat: c.google_lat, lng: c.google_lng }) }))
+      .filter((c) => c.miles <= radius)
+    if (sort === 'distance') near.sort((a, b) => a.miles - b.miles)
+    totalResults = near.length
+    const ids = near.slice(from, from + pageSize).map((c) => c.id)
+    if (ids.length) {
+      const { data: rows, error: rowsError } = await supabase.from('contractors').select('*').in('id', ids)
+      if (rowsError) console.error('search radius rows failed', rowsError)
+      contractors = ((rows ?? []) as unknown as Contractor[]).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id))
+    }
+  } else {
+    const { data, count, error } = await search('*').range(from, from + pageSize - 1)
+    if (error) console.error('search query failed', error)
+    contractors = (data ?? []) as unknown as Contractor[]
+    totalResults = count ?? 0
+  }
 
-  const contractors: Contractor[] = (data ?? []) as unknown as Contractor[]
-  const totalResults = count ?? 0
   const totalPages = Math.ceil(totalResults / pageSize)
-
-  const activeBuildingType = params.buildingType
-    ? BUILDING_TYPES.find((bt) => bt.value === params.buildingType)?.label
-    : null
-  const activeSystemType = params.systemType
+  const pageHref = (page: number) => {
+    const next = new URLSearchParams(
+      Object.entries(params).filter((e): e is [string, string] => typeof e[1] === 'string')
+    )
+    next.set('page', String(page))
+    return `/search?${next}`
+  }
 
   return (
     <div className="min-h-screen bg-neutral-50">
@@ -258,16 +311,7 @@ export default async function SearchPage({ searchParams }: Props) {
 
           {/* ── Sidebar Filters ───────────────────────────────────────────── */}
           <aside className="w-full lg:w-64 shrink-0">
-            <SearchFilters
-              selectedCategories={(params as Record<string, string>).categories?.split(',') ?? []}
-              minRating={parseFloat((params as Record<string, string>).minRating || '0')}
-              emergencyOnly={(params as Record<string, string>).emergency === 'true'}
-              radius={parseInt((params as Record<string, string>).radius || '25', 10)}
-              selectedBuildingTypes={params.buildingType ? params.buildingType.split(',') : []}
-              selectedSystemTypes={params.systemType ? params.systemType.split(',') : []}
-              serviceAgreement={(params as Record<string, string>).serviceAgreement === 'true'}
-              multiSite={(params as Record<string, string>).multiSite === 'true'}
-            />
+            <SearchFilters totalResults={totalResults} canSearchByRadius={!!center} />
           </aside>
 
           {/* ── Main Results ──────────────────────────────────────────────── */}
@@ -293,16 +337,16 @@ export default async function SearchPage({ searchParams }: Props) {
             {/* Results header */}
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
               <div>
-                <p className="text-sm text-neutral-500">
+                <p className="text-sm text-neutral-500" aria-live="polite">
                   <span className="font-semibold text-neutral-900">{totalResults} contractor{totalResults !== 1 ? 's' : ''}</span>
                   {locationLabel ? (
-                    <>{' '}found in{' '}<span className="font-semibold text-neutral-900">{locationLabel}</span></>
+                    <>{' '}found {radius ? `within ${radius} miles of` : 'in'}{' '}<span className="font-semibold text-neutral-900">{locationLabel}</span></>
                   ) : q ? (
                     <>{' '}matching{' '}<span className="font-semibold text-neutral-900">&ldquo;{q}&rdquo;</span></>
                   ) : (
                     <>{' '}found</>
                   )}
-                  {q && locationLabel ? (
+                  {q && locationLabel && !qIsLocation ? (
                     <>{' '}for{' '}<span className="font-semibold text-neutral-900">&ldquo;{q}&rdquo;</span></>
                   ) : null}
                 </p>
@@ -311,19 +355,16 @@ export default async function SearchPage({ searchParams }: Props) {
                     Showing results near your location
                   </p>
                 )}
-                {activeBuildingType && (
+                {(buildingTypes.length > 0 || systemTypes.length > 0) && (
                   <p className="text-xs text-neutral-500 mt-1">
-                    Showing contractors for{' '}
-                    <span className="font-medium text-neutral-700">{activeBuildingType}</span>{' '}
-                    properties
-                  </p>
-                )}
-                {activeSystemType && (
-                  <p className="text-xs text-neutral-500 mt-0.5">
-                    Filtered by system type:{' '}
-                    <span className="font-medium text-neutral-700 capitalize">
-                      {activeSystemType.replace(/_/g, ' ').toUpperCase()}
+                    Showing contractors that list{' '}
+                    <span className="font-medium text-neutral-700">
+                      {[buildingTypes, systemTypes]
+                        .filter((group) => group.length > 0)
+                        .map((group) => group.map((o) => o.label).join(' or '))
+                        .join(', plus ')}
                     </span>
+                    . Many contractors haven&apos;t added these details yet.
                   </p>
                 )}
               </div>
@@ -331,17 +372,7 @@ export default async function SearchPage({ searchParams }: Props) {
                 <label htmlFor="sort-select" className="text-sm text-neutral-600 whitespace-nowrap">
                   Sort by:
                 </label>
-                <select
-                  id="sort-select"
-                  defaultValue={sort}
-                  className="text-sm border border-neutral-200 rounded-lg px-3 py-1.5 bg-white text-neutral-700 focus:outline-none focus:ring-2 focus:ring-primary-500"
-                >
-                  <option value="relevance">Relevance</option>
-                  <option value="rating">Highest Rated</option>
-                  <option value="distance">Nearest First</option>
-                  <option value="reviews">Most Reviews</option>
-                  <option value="response_time">Response Time</option>
-                </select>
+                <SortSelect canSortByDistance={radius > 0} />
               </div>
             </div>
 
@@ -351,7 +382,9 @@ export default async function SearchPage({ searchParams }: Props) {
                 <SearchX size={48} className="mx-auto text-neutral-300 mb-4" />
                 <h3 className="text-lg font-semibold text-neutral-800 mb-1">No contractors found</h3>
                 <p className="text-sm text-neutral-500 max-w-md mx-auto">
-                  {locationLabel
+                  {hasFilters
+                    ? `No contractors${locationLabel ? ` ${radius ? `within ${radius} miles of` : 'in'} ${locationLabel}` : ''} match these filters. Try removing one.`
+                    : locationLabel
                     ? `We don't have any contractors listed in ${locationLabel} yet. Try a nearby city or broaden your search.`
                     : 'Try searching for a specific city or state name.'}
                 </p>
@@ -366,20 +399,18 @@ export default async function SearchPage({ searchParams }: Props) {
 
             {/* Pagination */}
             {totalPages > 1 && (
-              <div className="mt-8 flex items-center justify-center gap-1">
-                <button
-                  disabled={currentPage <= 1}
-                  className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-neutral-200 text-sm text-neutral-700 hover:bg-neutral-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-                  aria-label="Previous page"
-                >
+              <nav aria-label="Search result pages" className="mt-8 flex flex-wrap items-center justify-center gap-1">
+                <PageLink href={currentPage > 1 ? pageHref(currentPage - 1) : null} label="Previous page">
                   <ChevronLeft size={15} aria-hidden="true" />
                   Previous
-                </button>
+                </PageLink>
 
-                {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => i + 1).map((page) => (
-                  <button
+                {pageWindow(currentPage, totalPages).map((page) => (
+                  <Link
                     key={page}
-                    className={`w-9 h-9 rounded-lg text-sm font-medium transition-colors ${
+                    href={pageHref(page)}
+                    prefetch={false}
+                    className={`w-9 h-9 rounded-lg text-sm font-medium transition-colors inline-flex items-center justify-center ${
                       page === currentPage
                         ? 'bg-primary-500 text-white'
                         : 'border border-neutral-200 text-neutral-700 hover:bg-neutral-50'
@@ -388,18 +419,14 @@ export default async function SearchPage({ searchParams }: Props) {
                     aria-current={page === currentPage ? 'page' : undefined}
                   >
                     {page}
-                  </button>
+                  </Link>
                 ))}
 
-                <button
-                  disabled={currentPage >= totalPages}
-                  className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-neutral-200 text-sm text-neutral-700 hover:bg-neutral-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-                  aria-label="Next page"
-                >
+                <PageLink href={currentPage < totalPages ? pageHref(currentPage + 1) : null} label="Next page">
                   Next
                   <ChevronRight size={15} aria-hidden="true" />
-                </button>
-              </div>
+                </PageLink>
+              </nav>
             )}
           </div>
 

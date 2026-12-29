@@ -1,38 +1,73 @@
 'use client'
 
-import { useState } from 'react'
+import { useOptimistic, useState, useTransition } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { SlidersHorizontal, ChevronDown } from 'lucide-react'
-import { HVAC_SERVICES, BUILDING_TYPES, SYSTEM_TYPES } from '@/lib/constants'
+import { BUILDING_TYPES, SYSTEM_TYPES } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 
-interface SearchFiltersProps {
-  selectedCategories?: string[]
-  minRating?: number
-  emergencyOnly?: boolean
-  radius?: number
-  // Commercial-specific props
-  selectedBuildingTypes?: string[]
-  selectedSystemTypes?: string[]
-  tonnageMin?: number | null
-  tonnageMax?: number | null
-  serviceAgreement?: boolean
-  multiSite?: boolean
-}
+// The URL is the only source of truth: every control writes to it, and the search
+// page (server) reads it. useOptimistic makes the control move before results land.
+//
+// Not offered, because almost no listing has the data (checked 2026-12-29, 4,906
+// listings): tonnage (5), service category (17), response time (6).
 
 const RATING_OPTIONS = [
-  { label: 'Any rating', value: 0 },
-  { label: '4+ stars', value: 4 },
-  { label: '4.5+ stars', value: 4.5 },
+  { label: 'Any rating', value: '' },
+  { label: '4+ stars', value: '4' },
+  { label: '4.5+ stars', value: '4.5' },
 ]
 
 const RADIUS_OPTIONS = [
-  { label: '10 miles', value: 10 },
-  { label: '25 miles', value: 25 },
-  { label: '50 miles', value: 50 },
-  { label: '100 miles', value: 100 },
+  { label: 'This city only', value: '' },
+  { label: 'Within 10 miles', value: '10' },
+  { label: 'Within 25 miles', value: '25' },
+  { label: 'Within 50 miles', value: '50' },
+  { label: 'Within 100 miles', value: '100' },
 ]
 
-const SERVICE_CATEGORIES = ['Installation', 'Repair', 'Maintenance', 'Emergency']
+const FILTER_KEYS = ['buildingType', 'systemType', 'minRating', 'emergency', 'serviceAgreement', 'multiSite', 'radius']
+
+function useSearchUrl() {
+  const router = useRouter()
+  const [pending, startTransition] = useTransition()
+  const [qs, setQs] = useOptimistic(useSearchParams().toString())
+  const params = new URLSearchParams(qs)
+
+  const update = (changes: Record<string, string>) => {
+    const next = new URLSearchParams(qs)
+    for (const [key, value] of Object.entries(changes)) {
+      if (value) next.set(key, value)
+      else next.delete(key)
+    }
+    next.delete('page') // a new filter or sort starts at page 1
+    startTransition(() => {
+      setQs(next.toString())
+      router.push(`/search?${next}`, { scroll: false })
+    })
+  }
+
+  return { params, update, pending }
+}
+
+// ─── Sort ─────────────────────────────────────────────────────────────────────
+
+export function SortSelect({ canSortByDistance }: { canSortByDistance: boolean }) {
+  const { params, update } = useSearchUrl()
+  return (
+    <select
+      id="sort-select"
+      value={params.get('sort') ?? ''}
+      onChange={(e) => update({ sort: e.target.value })}
+      className="text-sm border border-neutral-200 rounded-lg px-3 py-1.5 bg-white text-neutral-700 focus:outline-none focus:ring-2 focus:ring-primary-500"
+    >
+      <option value="">Relevance</option>
+      <option value="rating">Highest Rated</option>
+      <option value="reviews">Most Reviews</option>
+      {canSortByDistance && <option value="distance">Nearest First</option>}
+    </select>
+  )
+}
 
 // ─── Toggle Switch ────────────────────────────────────────────────────────────
 
@@ -95,207 +130,64 @@ const Divider = () => <div className="h-px bg-neutral-200" />
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 export default function SearchFilters({
-  selectedCategories: initialCategories = [],
-  minRating: initialMinRating = 0,
-  emergencyOnly: initialEmergency = false,
-  radius: initialRadius = 25,
-  selectedBuildingTypes: initialBuildingTypes = [],
-  selectedSystemTypes: initialSystemTypes = [],
-  tonnageMin: initialTonnageMin = null,
-  tonnageMax: initialTonnageMax = null,
-  serviceAgreement: initialServiceAgreement = false,
-  multiSite: initialMultiSite = false,
-}: SearchFiltersProps) {
-  // ── Existing state ──────────────────────────────────────────────────────────
-  const [categories, setCategories] = useState<string[]>(initialCategories)
-  const [minRating, setMinRating] = useState(initialMinRating)
-  const [emergencyOnly, setEmergencyOnly] = useState(initialEmergency)
-  const [radius, setRadius] = useState(initialRadius)
+  totalResults,
+  canSearchByRadius,
+}: {
+  totalResults: number
+  canSearchByRadius: boolean
+}) {
+  const { params, update, pending } = useSearchUrl()
   const [mobileOpen, setMobileOpen] = useState(false)
 
-  // ── Commercial-specific state ───────────────────────────────────────────────
-  const [buildingTypes, setBuildingTypes] = useState<string[]>(initialBuildingTypes)
-  const [systemTypes, setSystemTypes] = useState<string[]>(initialSystemTypes)
-  const [tonnageMin, setTonnageMin] = useState<string>(
-    initialTonnageMin != null ? String(initialTonnageMin) : ''
+  const list = (key: string) => params.get(key)?.split(',').filter(Boolean) ?? []
+  const toggleInList = (key: string, value: string) => {
+    const now = list(key)
+    update({ [key]: (now.includes(value) ? now.filter((v) => v !== value) : [...now, value]).join(',') })
+  }
+  const isOn = (key: string) => params.get(key) === 'true'
+  const toggle = (key: string) => update({ [key]: isOn(key) ? '' : 'true' })
+
+  const totalFilterCount = FILTER_KEYS.reduce((n, key) => n + list(key).length, 0)
+
+  const checkboxes = (title: string, key: string, options: readonly { value: string; label: string }[]) => (
+    <FilterSection title={title}>
+      <div className="space-y-1.5">
+        {options.map((opt) => (
+          <label key={opt.value} className="flex items-center gap-2.5 cursor-pointer group">
+            <input
+              type="checkbox"
+              checked={list(key).includes(opt.value)}
+              onChange={() => toggleInList(key, opt.value)}
+              className="w-4 h-4 rounded border-neutral-300 text-primary-500 focus:ring-primary-500 accent-primary-500"
+            />
+            <span className="text-sm text-neutral-700 group-hover:text-neutral-900">{opt.label}</span>
+          </label>
+        ))}
+      </div>
+    </FilterSection>
   )
-  const [tonnageMax, setTonnageMax] = useState<string>(
-    initialTonnageMax != null ? String(initialTonnageMax) : ''
-  )
-  const [serviceAgreement, setServiceAgreement] = useState(initialServiceAgreement)
-  const [multiSite, setMultiSite] = useState(initialMultiSite)
 
-  // ── Helpers ─────────────────────────────────────────────────────────────────
-
-  const toggleCategory = (cat: string) => {
-    setCategories((prev) =>
-      prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]
-    )
-  }
-
-  const toggleBuildingType = (val: string) => {
-    setBuildingTypes((prev) =>
-      prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]
-    )
-  }
-
-  const toggleSystemType = (val: string) => {
-    setSystemTypes((prev) =>
-      prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]
-    )
-  }
-
-  // Count active commercial filters (for mobile badge)
-  const commercialFilterCount =
-    buildingTypes.length +
-    systemTypes.length +
-    (tonnageMin ? 1 : 0) +
-    (tonnageMax ? 1 : 0) +
-    (serviceAgreement ? 1 : 0) +
-    (multiSite ? 1 : 0)
-
-  const totalFilterCount =
-    categories.length +
-    (minRating > 0 ? 1 : 0) +
-    (emergencyOnly ? 1 : 0) +
-    commercialFilterCount
-
-  // ── Reset ───────────────────────────────────────────────────────────────────
-
-  const handleReset = () => {
-    setCategories([])
-    setMinRating(0)
-    setEmergencyOnly(false)
-    setRadius(25)
-    setBuildingTypes([])
-    setSystemTypes([])
-    setTonnageMin('')
-    setTonnageMax('')
-    setServiceAgreement(false)
-    setMultiSite(false)
-  }
-
-  // ── Filter content (shared between desktop and mobile) ──────────────────────
-
-  const FilterContent = () => (
+  // Plain function, not a component: a component defined here would remount on
+  // every change and drop keyboard focus. `id` keeps the two radio groups apart.
+  const filterContent = (id: string) => (
     <div className="space-y-5">
-
-      {/* ── Building Type (NEW — at top) ─────────────────────────────────── */}
-      <FilterSection title="Building Type">
-        <div className="space-y-1.5">
-          {BUILDING_TYPES.map((bt) => (
-            <label key={bt.value} className="flex items-center gap-2.5 cursor-pointer group">
-              <input
-                type="checkbox"
-                checked={buildingTypes.includes(bt.value)}
-                onChange={() => toggleBuildingType(bt.value)}
-                className="w-4 h-4 rounded border-neutral-300 text-primary-500 focus:ring-primary-500 accent-primary-500"
-              />
-              <span className="text-sm text-neutral-700 group-hover:text-neutral-900">
-                {bt.label}
-              </span>
-            </label>
-          ))}
-        </div>
-      </FilterSection>
-
+      {checkboxes('Building Type', 'buildingType', BUILDING_TYPES)}
+      <Divider />
+      {checkboxes('System Type', 'systemType', SYSTEM_TYPES)}
       <Divider />
 
-      {/* ── System Type (NEW) ────────────────────────────────────────────── */}
-      <FilterSection title="System Type">
-        <div className="space-y-1.5">
-          {SYSTEM_TYPES.map((st) => (
-            <label key={st.value} className="flex items-center gap-2.5 cursor-pointer group">
-              <input
-                type="checkbox"
-                checked={systemTypes.includes(st.value)}
-                onChange={() => toggleSystemType(st.value)}
-                className="w-4 h-4 rounded border-neutral-300 text-primary-500 focus:ring-primary-500 accent-primary-500"
-              />
-              <span className="text-sm text-neutral-700 group-hover:text-neutral-900">
-                {st.label}
-              </span>
-            </label>
-          ))}
-        </div>
-      </FilterSection>
-
-      <Divider />
-
-      {/* ── Tonnage Range (NEW) ──────────────────────────────────────────── */}
-      <FilterSection title="Tonnage Range">
-        <div className="flex items-center gap-2">
-          <div className="flex-1">
-            <label htmlFor="sf-tonnage-min" className="sr-only">
-              Minimum tonnage
-            </label>
-            <input
-              id="sf-tonnage-min"
-              type="number"
-              min="1"
-              placeholder="Min"
-              value={tonnageMin}
-              onChange={(e) => setTonnageMin(e.target.value)}
-              className="w-full text-sm border border-neutral-200 rounded-lg px-3 py-2 bg-white text-neutral-700 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500"
-            />
-          </div>
-          <span className="text-neutral-400 text-xs">–</span>
-          <div className="flex-1">
-            <label htmlFor="sf-tonnage-max" className="sr-only">
-              Maximum tonnage
-            </label>
-            <input
-              id="sf-tonnage-max"
-              type="number"
-              min="1"
-              placeholder="Max"
-              value={tonnageMax}
-              onChange={(e) => setTonnageMax(e.target.value)}
-              className="w-full text-sm border border-neutral-200 rounded-lg px-3 py-2 bg-white text-neutral-700 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500"
-            />
-          </div>
-          <span className="text-xs text-neutral-500 whitespace-nowrap">tons</span>
-        </div>
-      </FilterSection>
-
-      <Divider />
-
-      {/* ── Service Category ─────────────────────────────────────────────── */}
-      <FilterSection title="Service Category">
-        <div className="space-y-1.5">
-          {SERVICE_CATEGORIES.map((cat) => (
-            <label key={cat} className="flex items-center gap-2.5 cursor-pointer group">
-              <input
-                type="checkbox"
-                checked={categories.includes(cat)}
-                onChange={() => toggleCategory(cat)}
-                className="w-4 h-4 rounded border-neutral-300 text-primary-500 focus:ring-primary-500 accent-primary-500"
-              />
-              <span className="text-sm text-neutral-700 group-hover:text-neutral-900">
-                {cat}
-              </span>
-            </label>
-          ))}
-        </div>
-      </FilterSection>
-
-      <Divider />
-
-      {/* ── Minimum Rating ───────────────────────────────────────────────── */}
       <FilterSection title="Minimum Rating">
         <div className="space-y-1.5">
           {RATING_OPTIONS.map((opt) => (
             <label key={opt.value} className="flex items-center gap-2.5 cursor-pointer group">
               <input
                 type="radio"
-                name="min-rating"
-                checked={minRating === opt.value}
-                onChange={() => setMinRating(opt.value)}
+                name={`${id}-min-rating`}
+                checked={(params.get('minRating') ?? '') === opt.value}
+                onChange={() => update({ minRating: opt.value })}
                 className="w-4 h-4 border-neutral-300 text-primary-500 focus:ring-primary-500 accent-primary-500"
               />
-              <span className="text-sm text-neutral-700 group-hover:text-neutral-900">
-                {opt.label}
-              </span>
+              <span className="text-sm text-neutral-700 group-hover:text-neutral-900">{opt.label}</span>
             </label>
           ))}
         </div>
@@ -303,60 +195,64 @@ export default function SearchFilters({
 
       <Divider />
 
-      {/* ── Search Radius ────────────────────────────────────────────────── */}
-      <FilterSection title="Search Radius">
-        <select
-          aria-label="Search radius"
-          value={radius}
-          onChange={(e) => setRadius(parseInt(e.target.value, 10))}
-          className="w-full text-sm border border-neutral-200 rounded-lg px-3 py-2 bg-white text-neutral-700 focus:outline-none focus:ring-2 focus:ring-primary-500"
-        >
-          {RADIUS_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </select>
-      </FilterSection>
+      {canSearchByRadius && (
+        <>
+          <FilterSection title="Search Radius">
+            <select
+              aria-label="Search radius"
+              value={params.get('radius') ?? ''}
+              onChange={(e) =>
+                // "Nearest" only means something with a radius
+                update({ radius: e.target.value, ...(!e.target.value && params.get('sort') === 'distance' && { sort: '' }) })
+              }
+              className="w-full text-sm border border-neutral-200 rounded-lg px-3 py-2 bg-white text-neutral-700 focus:outline-none focus:ring-2 focus:ring-primary-500"
+            >
+              {RADIUS_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </FilterSection>
+          <Divider />
+        </>
+      )}
 
-      <Divider />
-
-      {/* ── Toggles ──────────────────────────────────────────────────────── */}
       <div className="space-y-3">
-        {/* 24/7 Emergency Response (renamed) */}
         <ToggleSwitch
           label="24/7 Emergency Response"
           description="Available around the clock"
-          checked={emergencyOnly}
-          onChange={() => setEmergencyOnly(!emergencyOnly)}
+          checked={isOn('emergency')}
+          onChange={() => toggle('emergency')}
         />
-
-        {/* Offers Service Agreements (NEW) */}
         <ToggleSwitch
           label="Offers Service Agreements"
           description="Preventive maintenance contracts"
-          checked={serviceAgreement}
-          onChange={() => setServiceAgreement(!serviceAgreement)}
+          checked={isOn('serviceAgreement')}
+          onChange={() => toggle('serviceAgreement')}
         />
-
-        {/* Multi-Site Coverage (NEW) */}
         <ToggleSwitch
           label="Multi-Site Coverage"
           description="Manages multiple properties"
-          checked={multiSite}
-          onChange={() => setMultiSite(!multiSite)}
+          checked={isOn('multiSite')}
+          onChange={() => toggle('multiSite')}
         />
       </div>
 
-      {/* Reset */}
       <button
         type="button"
-        onClick={handleReset}
+        onClick={() => update(Object.fromEntries([...FILTER_KEYS, 'sort'].map((key) => [key, ''])))}
         className="w-full text-sm text-neutral-500 hover:text-neutral-700 underline underline-offset-2 transition-colors"
       >
         Reset filters
       </button>
     </div>
+  )
+
+  const countBadge = totalFilterCount > 0 && (
+    <span className="bg-primary-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+      {totalFilterCount}
+    </span>
   )
 
   return (
@@ -366,17 +262,14 @@ export default function SearchFilters({
         <div className="flex items-center gap-2 mb-4">
           <SlidersHorizontal size={16} className="text-neutral-500" aria-hidden="true" />
           <h2 className="text-sm font-semibold text-neutral-900">Filters</h2>
-          {totalFilterCount > 0 && (
-            <span className="ml-auto bg-primary-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-              {totalFilterCount}
-            </span>
-          )}
+          <span className="ml-auto text-xs text-neutral-500">{pending && 'Updating…'}</span>
+          {countBadge}
         </div>
-        <FilterContent />
+        {filterContent('desktop')}
       </div>
 
       {/* Mobile collapsible */}
-      <div className="lg:hidden bg-white rounded-xl border border-neutral-200 shadow-sm overflow-hidden">
+      <div className="lg:hidden bg-white rounded-xl border border-neutral-200 shadow-sm">
         <button
           type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
@@ -386,11 +279,7 @@ export default function SearchFilters({
           <div className="flex items-center gap-2">
             <SlidersHorizontal size={15} className="text-neutral-500" aria-hidden="true" />
             Filters
-            {totalFilterCount > 0 && (
-              <span className="bg-primary-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                {totalFilterCount}
-              </span>
-            )}
+            {countBadge}
           </div>
           <ChevronDown
             size={16}
@@ -400,9 +289,18 @@ export default function SearchFilters({
         </button>
         {mobileOpen && (
           <div className="px-4 pb-4 border-t border-neutral-100">
-            <div className="pt-4">
-              <FilterContent />
-            </div>
+            <div className="pt-4">{filterContent('mobile')}</div>
+            {/* Results sit below this long panel, so give a way straight to them */}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false)
+                window.scrollTo({ top: 0 })
+              }}
+              className="sticky bottom-3 mt-4 w-full min-h-11 rounded-lg bg-primary-500 text-white text-sm font-semibold hover:bg-primary-600 transition-colors"
+            >
+              {pending ? 'Updating…' : `Show ${totalResults} contractor${totalResults !== 1 ? 's' : ''}`}
+            </button>
           </div>
         )}
       </div>
