@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { MapPin, ChevronRight, Search, Star, Shield } from 'lucide-react'
+import { MapPin, ChevronRight, Search, Star } from 'lucide-react'
 import { US_STATES, HVAC_SERVICES, SITE_URL } from '@/lib/constants'
 import { buildOpenGraph } from '@/lib/og'
 import { firstFit } from '@/lib/seo'
@@ -98,13 +98,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     description: firstFit(
       155,
-      `Find top-rated commercial HVAC contractors in ${stateObj.name}. Compare verified reviews, request free quotes, and hire certified professionals for your building.`,
-      `Find top-rated commercial HVAC contractors in ${stateObj.name}. Compare verified reviews, request free quotes, and hire certified professionals.`,
+      `Find top-rated commercial HVAC contractors in ${stateObj.name}. Compare Google reviews, request free quotes, and check each company's license before you hire.`,
+      `Find top-rated commercial HVAC contractors in ${stateObj.name}. Compare Google reviews and request free quotes.`,
     ),
     alternates: { canonical: `${SITE_URL}/${state}` },
     openGraph: buildOpenGraph({
       title: `Commercial HVAC Contractors in ${stateObj.name}`,
-      description: `Browse ${stateObj.name}'s best commercial HVAC companies. Verified reviews, licensed contractors, free quotes.`,
+      description: `Browse ${stateObj.name}'s best commercial HVAC companies. Compare Google reviews and request free quotes.`,
       path: `/${state}`,
     }),
   }
@@ -116,7 +116,7 @@ function getFAQ(stateName: string, stateAbbr: string) {
   return [
     {
       q: `How do I find a licensed commercial HVAC contractor in ${stateName}?`,
-      a: `${stateName} requires commercial HVAC contractors to hold a state contractor's license. Use My HVAC Tech to compare contractors, then check the license number with the ${stateAbbr} licensing board. Always verify that the contractor carries general liability insurance and workers' compensation before signing a contract.`,
+      a: `License rules for commercial HVAC work vary by state and sometimes by city. Use My HVAC Tech to compare contractors, ask for the license number, then check it with the ${stateAbbr} licensing board or your local building department. Always verify that the contractor carries general liability insurance and workers' compensation before signing a contract.`,
     },
     {
       q: `What should I expect to pay for commercial HVAC service in ${stateName}?`,
@@ -124,11 +124,11 @@ function getFAQ(stateName: string, stateAbbr: string) {
     },
     {
       q: `Do commercial HVAC contractors in ${stateName} offer 24/7 emergency service?`,
-      a: `Many commercial HVAC contractors in ${stateName} offer 24/7 emergency response, particularly those serving healthcare, food service, and data center clients. Use the "Emergency Service" filter on My HVAC Tech to find contractors with confirmed after-hours availability.`,
+      a: `Many commercial HVAC contractors in ${stateName} offer 24/7 emergency response, particularly those serving healthcare, food service, and data center clients. Use the "Emergency Service" filter on My HVAC Tech to find contractors that list after-hours service.`,
     },
     {
       q: `What commercial HVAC certifications should I look for in ${stateName}?`,
-      a: `Look for NATE (North American Technician Excellence) certified technicians, which validates hands-on HVAC competency. For refrigerant handling, EPA Section 608 certification is federally required. In ${stateName}, commercial work typically requires a state contractor license. Manufacturer certifications from Carrier, Trane, or Lennox indicate authorized service capability.`,
+      a: `Look for NATE (North American Technician Excellence) certified technicians, which validates hands-on HVAC competency. For refrigerant handling, EPA Section 608 certification is federally required. Ask which state or local license the work requires in ${stateName}. Manufacturer certifications from Carrier, Trane, or Lennox indicate authorized service capability.`,
     },
   ]
 }
@@ -184,16 +184,16 @@ export default async function StatePage({ params }: Props) {
             Commercial HVAC Contractors in {stateObj.name}
           </h1>
           <p className="text-lg text-neutral-600 max-w-3xl leading-relaxed">
-            Browse {stateObj.name}&apos;s top-rated commercial HVAC companies. Whether you manage a single office building or a portfolio of industrial facilities, My HVAC Tech connects you with licensed, insured contractors who specialize in commercial systems.
+            Browse {stateObj.name}&apos;s top-rated commercial HVAC companies. Whether you manage a single office building or a portfolio of industrial facilities, My HVAC Tech helps you compare contractors that work on commercial systems. Check each company&apos;s license and insurance before you hire.
           </p>
           <div className="flex flex-wrap gap-4 mt-6 text-sm text-neutral-600">
             <span className="flex items-center gap-1.5">
               <Star size={14} className="text-warning" aria-hidden="true" />
-              Verified reviews
+              Google reviews
             </span>
             <span className="flex items-center gap-1.5">
-              <Shield size={14} className="text-accent-500" aria-hidden="true" />
-              License &amp; insurance checked
+              <Search size={14} className="text-accent-500" aria-hidden="true" />
+              Free to search and compare
             </span>
             <span className="flex items-center gap-1.5">
               <MapPin size={14} className="text-primary-500" aria-hidden="true" />

@@ -145,8 +145,8 @@ function getQuickAnswers(serviceName: string, city: string, stateAbbr: string, c
     {
       q: `Who offers ${svc} in ${city}, ${stateAbbr}?`,
       a: count > 0
-        ? `My HVAC Tech lists ${count} commercial HVAC ${count === 1 ? 'contractor' : 'contractors'} providing ${svc} in ${city}, ${stateAbbr}. Each profile shows verified Google reviews, service capabilities, and a free-quote request so facility managers can compare options in one place.`
-        : `Facility managers can find commercial HVAC contractors offering ${svc} in and around ${city}, ${stateAbbr} on My HVAC Tech, with verified Google reviews and free-quote requests on every profile.`,
+        ? `My HVAC Tech lists ${count} commercial HVAC ${count === 1 ? 'contractor' : 'contractors'} providing ${svc} in ${city}, ${stateAbbr}. Each profile shows Google reviews when the company has them, service capabilities, and a free-quote request so facility managers can compare options in one place.`
+        : `Facility managers can find commercial HVAC contractors offering ${svc} in and around ${city}, ${stateAbbr} on My HVAC Tech, compare Google reviews, and request free quotes.`,
     },
     {
       q: `How much does ${svc} cost in ${city}?`,
@@ -154,7 +154,7 @@ function getQuickAnswers(serviceName: string, city: string, stateAbbr: string, c
     },
     {
       q: `How do I choose a ${svc} contractor in ${city}?`,
-      a: `Choose a ${city}-area contractor with documented commercial (not just residential) experience, a valid state license and insurance, and strong verified reviews from similar properties. Confirm their warranty on parts and labor and their typical emergency response time before signing a service agreement.`,
+      a: `Choose a ${city}-area contractor with documented commercial (not just residential) experience, a valid state license and insurance, and strong reviews from similar properties. Confirm their warranty on parts and labor and their typical emergency response time before signing a service agreement.`,
     },
   ]
 }
@@ -177,7 +177,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: { absolute: clampTitle(`${serviceObj.name} in ${cityName}, ${stateObj.abbr} | My HVAC Tech`) },
-    description: clampDescription(`Find the best ${serviceObj.name.toLowerCase()} contractors in ${cityName}, ${stateObj.abbr}. Compare verified reviews, pricing, and request free quotes from licensed professionals.`),
+    description: clampDescription(`Find the best ${serviceObj.name.toLowerCase()} contractors in ${cityName}, ${stateObj.abbr}. Compare Google reviews, request free quotes, and check each license before you hire.`),
     alternates: { canonical: `${SITE_URL}/${state}/${city}/${service}` },
     // Always noindex: service pages render the same contractor list as the parent
     // city (no per-service listing data), so they are near-duplicates at scale — the
@@ -186,7 +186,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots: { index: false, follow: true },
     openGraph: buildOpenGraph({
       title: `${serviceObj.name} in ${cityName}, ${stateObj.abbr}`,
-      description: `Top-rated ${serviceObj.name.toLowerCase()} contractors in ${cityName}. Verified reviews, free quotes.`,
+      description: `Top-rated ${serviceObj.name.toLowerCase()} contractors in ${cityName}. Compare Google reviews and request free quotes.`,
       path: `/${state}/${city}/${service}`,
     }),
   }
@@ -207,7 +207,7 @@ export default async function CityServicePage({ params }: Props) {
   const whatToExpect = getWhatToExpect(service)
   const quickAnswers = getQuickAnswers(serviceObj.name, cityName, stateObj.abbr, contractors.length)
   const faq = getFAQ(serviceObj.name, cityName, stateObj.abbr)
-  const serviceDescription = SERVICE_DESCRIPTIONS[service] || `${serviceObj.name} is an essential commercial building service. Licensed contractors provide expert diagnosis, repair, installation, and maintenance.`
+  const serviceDescription = SERVICE_DESCRIPTIONS[service] || `${serviceObj.name} is an essential commercial building service. Compare contractors, and check each company's license and insurance before you hire.`
 
   const relatedServices = HVAC_SERVICES
     .filter((s) => s.slug !== service && s.category === serviceObj.category)

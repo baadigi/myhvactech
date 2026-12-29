@@ -309,6 +309,7 @@ You write in the National LLM-SEO format so the page is quotable by AI answer en
 
 HARD RULES:
 - GROUNDING: Use ONLY facts in the CONTRACTOR FACTS or WEBSITE CONTENT provided. NEVER invent years in business, certifications, license numbers, crew size, brands, response times, or claims. If a fact is not given, do not state it. This is the most important rule.
+- Never call reviews, quotes, info or a company "verified" or "vetted". Say "licensed" or "insured" only if the facts say it.
 - TRADE CHECK: if the WEBSITE CONTENT shows the company works in a different trade (roofing, plumbing, electrical, IT…) and gives no evidence of commercial HVAC work, say plainly what the company does. Do NOT call it a commercial HVAC contractor or attribute HVAC services, systems, certifications or technicians to it — this overrides the keyword and question instructions.
 - Third person, present tense. Reader = commercial facility/property manager.
 - Every FAQ answer must be answerable from the given facts. If you lack specific facts, ask/answer general-but-accurate questions grounded in the systems/building-types/city that ARE given (e.g. "What commercial HVAC systems does {company} service?" answered from the systems list). Do NOT fabricate specifics to fill an FAQ.
@@ -322,7 +323,7 @@ function buildUserPrompt(factSheet: string, websiteText: string | null, qaQuesti
   const websiteSection = websiteText
     ? `\n\nWEBSITE CONTENT (extract real facts only — services, history, certifications, service areas; do not copy sentences verbatim):\n${websiteText}`
     : ''
-  return `CONTRACTOR FACTS (verified data — the ONLY facts you may state):
+  return `CONTRACTOR FACTS (the ONLY facts you may state):
 ${factSheet}${websiteSection}
 
 QUICK-ANSWER QUESTIONS (answer these 3 verbatim, in this order):
@@ -335,7 +336,7 @@ Return ONLY a valid JSON object, no prose around it, in exactly this shape:
   ],
   "description": "The About body. Direct-answer lead sentence first, then 2–4 short paragraphs separated by blank lines. 180–320 words. Plain text, no markdown.",
   "short_description": "150–160 chars for the listing card. Include city + top real differentiator.",
-  "meta_description": "150–160 chars SEO meta. Include company name, city, and a CTA like 'verified reviews' or 'free quotes'.",
+  "meta_description": "150–160 chars SEO meta. Include company name, city, and a CTA like 'Google reviews' or 'free quotes'.",
   "faq": [
     { "question": "...", "answer": "1–3 self-contained sentences, grounded in the facts." }
   ]

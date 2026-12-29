@@ -83,11 +83,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `${service.name} Contractors`,
-    description: clampDescription(`Find licensed ${service.name.toLowerCase()} contractors near you. Compare verified reviews, request free quotes, and hire certified commercial HVAC professionals.`),
+    description: clampDescription(`Looking for ${service.name} contractors? Compare Google reviews, request free quotes, and check each company's license before you hire.`),
     alternates: { canonical: `${SITE_URL}/services/${service.slug}` },
     openGraph: buildOpenGraph({
       title: `${service.name} — Commercial HVAC Contractors`,
-      description: `Find licensed ${service.name.toLowerCase()} contractors near you. Verified reviews, free quotes.`,
+      description: `Find ${service.name} contractors near you. Compare Google reviews and request free quotes.`,
       path: `/services/${service.slug}`,
     }),
   }
@@ -178,7 +178,7 @@ export default async function ServicePage({ params }: Props) {
                 {service.name}
               </h1>
               <p className="text-lg text-neutral-600 max-w-3xl leading-relaxed">
-                {content?.full || `${service.name} is a critical commercial building service. Licensed contractors provide expert diagnosis, quality workmanship, and documented service records for all commercial systems.`}
+                {content?.full || `${service.name} is a critical commercial building service. Compare contractors near you, and check each company's license and insurance before you hire.`}
               </p>
             </div>
           </div>

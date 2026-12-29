@@ -79,7 +79,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
   return {
     title: `Commercial HVAC Contractors${city}${query} | ${SITE_NAME}`,
-    description: `Search and compare commercial HVAC contractors${city}. Filter by building type, system, service, and more. Read verified reviews and request free quotes.`,
+    description: `Search and compare commercial HVAC contractors${city}. Filter by building type, system, service, and more. Read reviews and request free quotes.`,
     robots: { index: false, follow: true },
   }
 }
