@@ -7,6 +7,7 @@ import { SYSTEM_TYPES } from '@/lib/constants'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import RatingStars from '@/components/RatingStars'
+import { dropVerified } from '@/lib/seo'
 import { cn, formatPhoneNumber, truncate } from '@/lib/utils'
 
 interface ContractorCardProps {
@@ -34,7 +35,8 @@ export default function ContractorCard({
   const displayRating = contractor.google_rating ?? contractor.avg_rating
   const displayReviewCount = contractor.google_review_count ?? contractor.review_count
   const isGoogleRated = contractor.google_rating != null && (contractor.google_review_count ?? 0) > 0
-  const blurb = contractor.short_description ?? contractor.google_editorial_summary ?? contractor.description
+  const rawBlurb = contractor.short_description ?? contractor.google_editorial_summary ?? contractor.description
+  const blurb = rawBlurb && dropVerified(rawBlurb)
   const allServices = contractor.services ?? services
   const visibleServices = allServices.slice(0, 3)
   const extraCount = allServices.length - visibleServices.length

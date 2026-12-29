@@ -9,11 +9,11 @@ import { buildOpenGraph } from '@/lib/og'
 
 export const metadata: Metadata = {
   title: 'Commercial HVAC Services',
-  description: 'Browse all commercial HVAC services. Find licensed contractors for AC repair, chiller maintenance, rooftop unit service, emergency HVAC, and more.',
+  description: 'Browse all commercial HVAC services. Compare contractors for AC repair, chiller maintenance, rooftop unit service, emergency HVAC, and more.',
   alternates: { canonical: `${SITE_URL}/services` },
   openGraph: buildOpenGraph({
     title: 'Commercial HVAC Services',
-    description: 'Find licensed contractors for any commercial HVAC service.',
+    description: 'Compare contractors for any commercial HVAC service.',
     path: '/services',
   }),
 }
@@ -86,7 +86,7 @@ export default function ServicesPage() {
             Commercial HVAC Services
           </h1>
           <p className="text-lg text-neutral-600 max-w-3xl leading-relaxed">
-            From emergency AC repair to full chiller plant installations, My HVAC Tech connects building owners, property managers, and facility directors with licensed commercial HVAC contractors for every service need.
+            From emergency AC repair to full chiller plant installations, My HVAC Tech helps building owners, property managers, and facility directors compare commercial HVAC contractors for every service need.
           </p>
           <div className="mt-6">
             <Link

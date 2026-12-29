@@ -7,7 +7,7 @@ export function buildRfpTemplate(): string {
 =================================================
 Prepared by My HVAC Tech  ·  myhvac.tech/resources
 
-Fill in the bracketed sections, then send to 3+ vetted contractors so every
+Fill in the bracketed sections, then send to 3+ contractors so every
 bid covers the same scope. Apples-to-apples bids = better pricing and fewer
 surprise change orders.
 

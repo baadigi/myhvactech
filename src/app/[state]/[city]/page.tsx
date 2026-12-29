@@ -127,8 +127,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     description: firstFit(
       155,
-      `Find and compare the best commercial HVAC contractors in ${cityName}, ${stateDisplay}. Verified reviews, licensed professionals, free quotes for your commercial property.`,
-      `Find and compare the best commercial HVAC contractors in ${cityName}, ${stateDisplay}. Verified reviews, licensed professionals, and free quotes.`,
+      `Find and compare the best commercial HVAC contractors in ${cityName}, ${stateDisplay}. Compare Google reviews, request free quotes, and check each company's license before you hire.`,
+      `Find and compare the best commercial HVAC contractors in ${cityName}, ${stateDisplay}. See Google reviews and request free quotes.`,
     ),
     alternates: { canonical: `${SITE_URL}/${state}/${city}` },
     ...(!shouldIndex && { robots: { index: false, follow: true } }),
@@ -162,7 +162,7 @@ function getFAQ(city: string, stateAbbr: string) {
     },
     {
       q: `Are commercial HVAC contractors in ${city} licensed and insured?`,
-      a: `Reputable commercial HVAC contractors in ${city} hold a current ${stateAbbr} contractor license and carry general liability plus workers' compensation insurance. Before hiring, ask for the license number and a certificate of insurance — legitimate commercial operators provide both without hesitation.`,
+      a: `Reputable commercial HVAC contractors in ${city} hold the state or local license the work requires and carry general liability plus workers' compensation insurance. Before hiring, ask for the license number and a certificate of insurance — legitimate commercial operators provide both without hesitation.`,
     },
   ]
 }
@@ -365,7 +365,7 @@ export default async function CityPage({ params }: Props) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {[
               { icon: <Building2 size={18} aria-hidden="true" />, title: 'Commercial-Focused Only', desc: 'Every contractor listed works on commercial buildings — RTUs, chillers, VRF — not residential.' },
-              { icon: <Star size={18} aria-hidden="true" />, title: 'Real Google Reviews', desc: 'Ratings pulled from verified Google Business Profiles — not anonymous form submissions.' },
+              { icon: <Star size={18} aria-hidden="true" />, title: 'Real Google Reviews', desc: 'Ratings pulled from Google Business Profiles — not anonymous form submissions.' },
               { icon: <Clock size={18} aria-hidden="true" />, title: 'Compare in One Place', desc: 'Side-by-side systems serviced, ratings, and contact info — no calling around.' },
               { icon: <Shield size={18} aria-hidden="true" />, title: 'Free to Use', desc: 'No cost to search, compare, or request quotes. Ever.' },
             ].map(({ icon, title, desc }) => (

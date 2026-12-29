@@ -23,6 +23,15 @@ export function clampDescription(desc: string, max = 155): string {
   return (lastSpace > 60 ? cut.slice(0, lastSpace) : cut).trimEnd() + '…'
 }
 
+// Stored profile text says "verified reviews/info/quotes", but nothing on the site
+// is verified by us. Drop the word at render instead of rewriting ~4,000 rows.
+export function dropVerified(text: string): string {
+  return text.replace(
+    /(?<![-\w])(v)erified (?=((?:(?:google|customer|local|service|commercial|5-star|five-star) )*(?:reviews?|ratings?|feedback|info|details|quotes?|service)\b))(.)/gi,
+    (_m, v, _ahead, next) => (v === 'V' ? next.toUpperCase() : next),
+  )
+}
+
 // First wording that fits the budget (longest first); falls back to the last.
 export function firstFit(max: number, ...options: string[]): string {
   return options.find((o) => o.length <= max) ?? options[options.length - 1]

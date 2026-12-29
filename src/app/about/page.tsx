@@ -218,7 +218,7 @@ export default function AboutPage() {
                   'Get found by buyers through your profile',
                   'Highlight your SLAs, emergency response, and multi-site coverage',
                   'Stand out from residential-focused competitors',
-                  'Build your reputation with verified commercial reviews',
+                  'Build your reputation with commercial customer reviews',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm text-neutral-700">
                     <CheckCircle className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" />

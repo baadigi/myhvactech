@@ -20,7 +20,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { TRADE_KEY } from '@/lib/trade-scope'
 import { citySlug as toCitySlug, stateSlug as toStateSlug } from '@/lib/slug'
 import { buildOpenGraph } from '@/lib/og'
-import { clampDescription } from '@/lib/seo'
+import { clampDescription, dropVerified } from '@/lib/seo'
 
 // ISR: cache at the edge, refresh hourly (public service-role data only).
 // generateStaticParams (even empty) is required to opt a dynamic route into
@@ -198,11 +198,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // `absolute` opts out of the global "%s | My HVAC Tech" template so the
     // 60-char budget above is real (no hidden +15 suffix pushing it over).
     title: { absolute: rawTitle },
-    description: clampDescription(contractor.meta_description || `Looking for a commercial HVAC contractor in ${contractor.city}, ${contractor.state}? ${contractor.company_name} is listed on My HVAC Tech with verified reviews and ratings — compare services and request a free quote.`),
+    description: clampDescription(dropVerified(contractor.meta_description || `Looking for a commercial HVAC contractor in ${contractor.city}, ${contractor.state}? ${contractor.company_name} is listed on My HVAC Tech — compare services and Google reviews, and request a free quote.`)),
     alternates: { canonical: `${SITE_URL}/contractors/${slug}` },
     openGraph: buildOpenGraph({
       title: contractor.company_name,
-      description: contractor.short_description || contractor.meta_description || `${contractor.company_name} — commercial HVAC contractor in ${contractor.city}, ${contractor.state}.`,
+      description: dropVerified(contractor.short_description || contractor.meta_description || `${contractor.company_name} — commercial HVAC contractor in ${contractor.city}, ${contractor.state}.`),
       path: `/contractors/${slug}`,
     }),
   }
