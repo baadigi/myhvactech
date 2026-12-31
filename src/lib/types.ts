@@ -1,3 +1,12 @@
+// Facts read off the company's own website, stored in contractors.attributes.site_facts.
+export interface SiteFacts {
+  areas?: string[]
+  credentials?: string[]
+  projects?: string[]
+  highlights?: string[]
+  checked_on?: string // YYYY-MM-DD
+}
+
 export interface Contractor {
   id: string
   created_at: string
@@ -87,6 +96,9 @@ export interface Contractor {
   // ─── Relations ─────────────────────────────────────────────
   services?: Service[]
   service_areas?: ServiceArea[]
+  site_facts?: SiteFacts | null
+  /** Shown in place of "Commercial HVAC" for listings that only do one side trade, e.g. "Commercial Refrigeration". */
+  focus?: string | null
   reviews?: Review[]
   photos?: ContractorPhoto[]
   sample_projects?: SampleProject[]
