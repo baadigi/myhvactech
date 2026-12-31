@@ -11,6 +11,7 @@ import ContractorCard from '@/components/ContractorCard'
 import InlineLinks, { plain } from '@/components/InlineLinks'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { TRADE_KEY } from '@/lib/trade-scope'
+import { CARD_COLUMNS } from '@/lib/contractor-fields'
 import { citySlug } from '@/lib/slug'
 
 // ISR: cache at the edge, refresh hourly (public service-role data only).
@@ -73,7 +74,7 @@ async function getFeaturedContractors(stateAbbr: string): Promise<Contractor[]> 
 
   const { data } = await db
     .from('contractors')
-    .select('*')
+    .select(CARD_COLUMNS)
     .eq('trade', TRADE_KEY)
     .eq('state', stateAbbr)
     .neq('subscription_status', 'cancelled')

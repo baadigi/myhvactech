@@ -18,6 +18,7 @@ import { formatPhoneNumber, externalUrl } from '@/lib/utils'
 import { BreadcrumbSchema, FAQSchema } from '@/components/SchemaOrg'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { TRADE_KEY } from '@/lib/trade-scope'
+import { CARD_COLUMNS, tabContractor } from '@/lib/contractor-fields'
 import { citySlug as toCitySlug, stateSlug as toStateSlug } from '@/lib/slug'
 import { buildOpenGraph } from '@/lib/og'
 import { clampDescription, dropVerified } from '@/lib/seo'
@@ -139,24 +140,7 @@ async function getSimilarContractors(contractor: { id: string; city: string; sta
   const db = createAdminClient()
   const { data } = await db
     .from('contractors')
-    .select(`
-      id, company_name, slug, short_description, logo_url,
-      city, state, avg_rating, review_count, subscription_tier,
-      is_verified, is_featured, is_claimed, commercial_verified,
-      years_commercial_experience, system_types, building_types_served,
-      brands_serviced, emergency_response_minutes, offers_24_7,
-      sla_summary, multi_site_coverage, max_sites_supported,
-      offers_service_agreements, service_agreement_types,
-      dispatch_crm, avg_quote_turnaround_hours, uses_gps_tracking,
-      num_technicians, num_nate_certified, metro_area, slot_tier,
-      tonnage_range_min, tonnage_range_max, service_radius_miles,
-      year_established, license_number, insurance_verified,
-      phone, email, website, street_address, zip_code, country,
-      subscription_status, created_at, updated_at, owner_id,
-      cover_image_url, location, operating_hours, stripe_customer_id,
-      stripe_subscription_id, meta_title, meta_description, profile_views,
-      commercial_verified
-    `)
+    .select(CARD_COLUMNS)
     .eq('trade', TRADE_KEY)
     .eq('state', contractor.state)
     .neq('id', contractor.id)
@@ -576,7 +560,7 @@ export default async function ContractorProfilePage({ params }: Props) {
 
             {/* Main content with tabs */}
             <div className="flex-1 min-w-0">
-              <ContractorProfileTabs contractor={contractor} />
+              <ContractorProfileTabs contractor={tabContractor(contractor)} />
             </div>
 
             {/* Sidebar */}
