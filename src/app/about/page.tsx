@@ -183,7 +183,7 @@ export default function AboutPage() {
                   'Search contractors by building type, system, and tonnage',
                   'Compare service agreements side by side',
                   'Read Google reviews',
-                  'Request quotes from multiple contractors at once',
+                  'Send one quote request and our team follows up by email',
                   'See which contractors list 24/7 emergency service',
                   'Find multi-site contractors for portfolio coverage',
                 ].map((item) => (
