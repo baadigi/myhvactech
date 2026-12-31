@@ -83,6 +83,18 @@ function mapGoogleHoursToOperatingHours(
   for (const period of openingHours.periods) {
     const dayName = DAY_NAMES[period.open.day]
     if (!dayName) continue
+    // Around the clock: Google sends one period that starts at midnight and runs over
+    // several days, or never closes. Without this only the first day was saved.
+    if (period.open.time === '0000' && period.close?.day !== period.open.day) {
+      const days = period.close ? (period.close.day - period.open.day + 7) % 7 : 7
+      for (let i = 0; i < days; i++) {
+        result[DAY_NAMES[(period.open.day + i) % 7]] = { open: '00:00', close: '23:59' }
+      }
+      if (period.close && period.close.time !== '0000') {
+        result[DAY_NAMES[period.close.day]] = { open: '00:00', close: `${period.close.time.slice(0, 2)}:${period.close.time.slice(2)}` }
+      }
+      continue
+    }
     const formatTime = (t: string) => {
       const padded = t.padStart(4, '0')
       return `${padded.slice(0, 2)}:${padded.slice(2)}`
