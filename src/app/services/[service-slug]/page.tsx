@@ -63,9 +63,17 @@ const TOP_CITIES = [
   { state: 'california', city: 'los-angeles', label: 'Los Angeles, CA' },
   { state: 'florida', city: 'miami', label: 'Miami, FL' },
   { state: 'illinois', city: 'chicago', label: 'Chicago, IL' },
-  { state: 'new-york', city: 'new-york-city', label: 'New York, NY' },
+  { state: 'new-york', city: 'new-york', label: 'New York, NY' },
   { state: 'georgia', city: 'atlanta', label: 'Atlanta, GA' },
   { state: 'north-carolina', city: 'charlotte', label: 'Charlotte, NC' },
+  { state: 'nevada', city: 'las-vegas', label: 'Las Vegas, NV' },
+  { state: 'california', city: 'san-diego', label: 'San Diego, CA' },
+  { state: 'california', city: 'san-jose', label: 'San Jose, CA' },
+  { state: 'texas', city: 'dallas', label: 'Dallas, TX' },
+  { state: 'texas', city: 'san-antonio', label: 'San Antonio, TX' },
+  { state: 'indiana', city: 'indianapolis', label: 'Indianapolis, IN' },
+  { state: 'massachusetts', city: 'boston', label: 'Boston, MA' },
+  { state: 'new-mexico', city: 'albuquerque', label: 'Albuquerque, NM' },
 ]
 
 // ─── Static Params ────────────────────────────────────────────────────────────
@@ -230,7 +238,7 @@ export default async function ServicePage({ params }: Props) {
             {TOP_CITIES.map(({ state, city, label }) => (
               <Link
                 key={`${state}/${city}`}
-                href={`/${state}/${city}/${serviceSlug}`}
+                href={`/${state}/${city}`}
                 className="flex items-center gap-2 bg-white border border-neutral-200 rounded-xl px-4 py-3 text-sm font-medium text-neutral-700 hover:border-primary-300 hover:text-primary-700 hover:bg-primary-50 transition-all group"
               >
                 <MapPin size={12} className="text-neutral-400 group-hover:text-primary-500 shrink-0" aria-hidden="true" />
