@@ -8,6 +8,7 @@ import { firstFit } from '@/lib/seo'
 import { FAQSchema, BreadcrumbSchema, ItemListSchema } from '@/components/SchemaOrg'
 import type { Contractor } from '@/lib/types'
 import ContractorCard from '@/components/ContractorCard'
+import InlineLinks, { plain } from '@/components/InlineLinks'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { TRADE_KEY } from '@/lib/trade-scope'
 
@@ -120,7 +121,7 @@ function getFAQ(stateName: string, stateAbbr: string) {
     },
     {
       q: `What should I expect to pay for commercial HVAC service in ${stateName}?`,
-      a: `Commercial HVAC costs in ${stateName} vary significantly based on system type, building size, and service complexity. Routine maintenance contracts typically run $150–$400 per unit per year. Emergency service calls average $300–$800 for diagnosis and basic repairs. System replacements for rooftop units range from $8,000–$35,000 depending on tonnage.`,
+      a: `Prices that contractors publish online run from $360 to $2,130 a year to maintain one rooftop unit, depending on its size and the number of visits. Repairs and replacements depend on the equipment, roof access and wiring, so get written quotes from two or three ${stateName} companies. See [what commercial HVAC maintenance costs](/guides/commercial-hvac-maintenance) for the full price table.`,
     },
     {
       q: `Do commercial HVAC contractors in ${stateName} offer 24/7 emergency service?`,
@@ -153,14 +154,9 @@ export default async function StatePage({ params }: Props) {
     { name: 'Emergency', services: HVAC_SERVICES.filter(s => s.category === 'Emergency') },
   ]
 
-  // Pick a default city slug for service links
-  const defaultCitySlug = cities[0]
-    ? cities[0].toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
-    : ''
-
   return (
     <div className="min-h-screen bg-neutral-50">
-      <FAQSchema items={faq.map(f => ({ question: f.q, answer: f.a }))} />
+      <FAQSchema items={faq.map(f => ({ question: f.q, answer: plain(f.a) }))} />
       {cities.length > 0 && (
         <ItemListSchema items={cities.map((city) => ({
           name: `${city}, ${stateObj.abbr}`,
@@ -235,12 +231,6 @@ export default async function StatePage({ params }: Props) {
             <h2 className="text-xl font-semibold text-neutral-900">
               Featured Contractors in {stateObj.name}
             </h2>
-            <Link
-              href={`/search?state=${stateObj.abbr}`}
-              className="text-sm text-primary-600 hover:text-primary-700 font-medium flex items-center gap-1"
-            >
-              View all <ChevronRight size={14} aria-hidden="true" />
-            </Link>
           </div>
 
           {contractors.length > 0 ? (
@@ -271,32 +261,30 @@ export default async function StatePage({ params }: Props) {
         </section>
 
         {/* ── Services in State ────────────────────────────────────────── */}
-        {defaultCitySlug && (
-          <section className="mb-12">
-            <h2 className="text-xl font-semibold text-neutral-900 mb-5">
-              Commercial HVAC Services in {stateObj.name}
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {serviceCategories.map(({ name, services }) => (
-                <div key={name}>
-                  <h3 className="text-sm font-semibold text-neutral-500 uppercase tracking-wide mb-2">{name}</h3>
-                  <div className="space-y-1">
-                    {services.map((svc) => (
-                      <Link
-                        key={svc.slug}
-                        href={`/${state}/${defaultCitySlug}/${svc.slug}`}
-                        className="flex items-center gap-2 text-sm text-neutral-700 hover:text-primary-600 py-1 transition-colors"
-                      >
-                        <ChevronRight size={12} className="text-neutral-300 shrink-0" aria-hidden="true" />
-                        {svc.name} in {stateObj.name}
-                      </Link>
-                    ))}
-                  </div>
+        <section className="mb-12">
+          <h2 className="text-xl font-semibold text-neutral-900 mb-5">
+            Commercial HVAC Services in {stateObj.name}
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {serviceCategories.map(({ name, services }) => (
+              <div key={name}>
+                <h3 className="text-sm font-semibold text-neutral-500 uppercase tracking-wide mb-2">{name}</h3>
+                <div className="space-y-1">
+                  {services.map((svc) => (
+                    <Link
+                      key={svc.slug}
+                      href={`/services/${svc.slug}`}
+                      className="flex items-center gap-2 text-sm text-neutral-700 hover:text-primary-600 min-h-11 transition-colors"
+                    >
+                      <ChevronRight size={12} className="text-neutral-300 shrink-0" aria-hidden="true" />
+                      {svc.name}
+                    </Link>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </section>
-        )}
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* ── FAQ ─────────────────────────────────────────────────────────── */}
         <section>
@@ -307,7 +295,7 @@ export default async function StatePage({ params }: Props) {
             {faq.map((item, i) => (
               <div key={i} className="bg-white border border-neutral-200 rounded-xl p-5">
                 <h3 className="text-sm font-semibold text-neutral-900 mb-2">{item.q}</h3>
-                <p className="text-sm text-neutral-600 leading-relaxed">{item.a}</p>
+                <p className="text-sm text-neutral-600 leading-relaxed"><InlineLinks text={item.a} /></p>
               </div>
             ))}
           </div>

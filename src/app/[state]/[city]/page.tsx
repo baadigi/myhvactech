@@ -9,7 +9,7 @@ import ContractorCard from '@/components/ContractorCard'
 import { citySlug } from '@/lib/slug'
 import { getCityContractors, getCityListings, type CityListing } from '@/lib/city-contractors'
 import { CITY_FACTS, type CityFacts } from '@/config/city-facts'
-import InlineLinks from '@/components/InlineLinks'
+import InlineLinks, { plain } from '@/components/InlineLinks'
 import { buildOpenGraph } from '@/lib/og'
 import { firstFit } from '@/lib/seo'
 
@@ -128,8 +128,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 type CityStats = ReturnType<typeof getCityStats>
 
-// Answers may carry [anchor](/path) links; the schema gets the plain text.
-const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
 
 function getFAQ(city: string, stateAbbr: string, stats: CityStats, emergencyFirms: string[], facts?: CityFacts) {
   const place = `${city}, ${stateAbbr}`
@@ -297,10 +295,10 @@ export default async function CityPage({ params }: Props) {
               Commercial HVAC Contractors in {cityName}
             </h2>
             <Link
-              href={`/search?city=${cityName}&state=${stateObj.abbr}`}
+              href={`/${state}`}
               className="text-sm text-primary-600 hover:text-primary-700 font-medium flex items-center gap-1 min-h-11 shrink-0"
             >
-              View all <ChevronRight size={14} aria-hidden="true" />
+              All {stateObj.name} contractors <ChevronRight size={14} aria-hidden="true" />
             </Link>
           </div>
 
@@ -318,11 +316,11 @@ export default async function CityPage({ params }: Props) {
                 We&apos;re expanding our coverage. Check back soon or search nearby cities.
               </p>
               <Link
-                href={`/search?state=${stateObj.abbr}`}
+                href={`/${state}`}
                 className="inline-flex items-center gap-2 bg-primary-500 text-white text-sm font-medium px-5 py-2.5 rounded-lg hover:bg-primary-600 transition-colors"
               >
                 <Search size={14} aria-hidden="true" />
-                Search all {stateObj.name} contractors
+                See all {stateObj.name} contractors
               </Link>
             </div>
           )}
@@ -415,7 +413,7 @@ export default async function CityPage({ params }: Props) {
             {HVAC_SERVICES.map((svc) => (
               <Link
                 key={svc.slug}
-                href={`/${state}/${city}/${svc.slug}`}
+                href={`/services/${svc.slug}`}
                 className="flex items-center gap-2 bg-white border border-neutral-200 rounded-xl px-4 py-3 text-sm text-neutral-700 hover:border-primary-300 hover:text-primary-700 hover:bg-primary-50 transition-all group"
               >
                 <ChevronRight size={12} className="text-neutral-300 group-hover:text-primary-500 shrink-0" aria-hidden="true" />

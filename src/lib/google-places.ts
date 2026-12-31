@@ -203,7 +203,7 @@ export async function syncContractorGoogle(
   // Auto-fill empty core fields from Google
   const { data: currentContractor } = await db
     .from('contractors')
-    .select('phone, website, street_address, operating_hours, description')
+    .select('phone, website, street_address, operating_hours, description, google_last_synced_at')
     .eq('trade', TRADE_KEY)
     .eq('id', contractorId)
     .single()
@@ -212,7 +212,8 @@ export async function syncContractorGoogle(
     if (!currentContractor.phone && result.formatted_phone_number) {
       updateData.phone = result.formatted_phone_number
     }
-    if (!currentContractor.website && result.website) {
+    // First sync only. After that a blank website means we removed a dead or hijacked one.
+    if (!currentContractor.website && !currentContractor.google_last_synced_at && result.website) {
       updateData.website = result.website
     }
     if (!currentContractor.street_address && result.formatted_address) {

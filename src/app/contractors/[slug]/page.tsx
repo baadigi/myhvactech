@@ -771,10 +771,10 @@ export default async function ContractorProfilePage({ params }: Props) {
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-lg font-semibold text-neutral-900">Similar Contractors in {contractor.state}</h2>
                 <Link
-                  href={`/search?city=${contractor.city}&state=${contractor.state}`}
-                  className="text-sm text-primary-600 hover:text-primary-700 font-medium flex items-center gap-1"
+                  href={`/${stateSlug}`}
+                  className="text-sm text-primary-600 hover:text-primary-700 font-medium flex items-center gap-1 min-h-11"
                 >
-                  View all
+                  All {stateName} contractors
                   <ChevronRight size={14} aria-hidden="true" />
                 </Link>
               </div>
@@ -795,17 +795,17 @@ export default async function ContractorProfilePage({ params }: Props) {
             <div className="flex flex-wrap gap-2">
               <Link
                 href={`/${stateSlug}/${citySlug}`}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-primary-50 border border-primary-200 text-primary-700 text-sm font-medium px-3 py-2 hover:bg-primary-100 transition-colors"
+                className="inline-flex items-center gap-1.5 min-h-11 rounded-lg bg-primary-50 border border-primary-200 text-primary-700 text-sm font-medium px-3 py-2 hover:bg-primary-100 transition-colors"
               >
                 All Commercial HVAC Contractors in {contractor.city}, {stateAbbr}
               </Link>
               {pillarLinks.map((s) => (
                 <Link
                   key={s.slug}
-                  href={`/${stateSlug}/${citySlug}/${s.slug}`}
-                  className="inline-flex items-center rounded-lg border border-neutral-200 bg-white text-neutral-700 text-sm px-3 py-2 hover:border-primary-300 hover:text-primary-700 transition-colors"
+                  href={`/services/${s.slug}`}
+                  className="inline-flex items-center min-h-11 rounded-lg border border-neutral-200 bg-white text-neutral-700 text-sm px-3 py-2 hover:border-primary-300 hover:text-primary-700 transition-colors"
                 >
-                  {s.name} in {contractor.city}
+                  {s.name}
                 </Link>
               ))}
             </div>
