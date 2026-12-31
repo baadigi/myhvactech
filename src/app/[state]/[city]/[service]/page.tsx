@@ -118,7 +118,7 @@ function getFAQ(serviceName: string, city: string, stateAbbr: string) {
   return [
     {
       q: `How much does ${serviceName.toLowerCase()} cost in ${city}, ${stateAbbr}?`,
-      a: `${serviceName} costs in ${city} vary based on system size, building type, and scope. Request quotes from multiple contractors through My HVAC Tech to compare pricing. Always ask for itemized written estimates before authorizing any work.`,
+      a: `${serviceName} costs in ${city} vary based on system size, building type, and scope. Compare listings on My HVAC Tech, or send one quote request and our team follows up by email. Always ask for itemized written estimates before authorizing any work.`,
     },
     {
       q: `How do I choose the best ${serviceName.toLowerCase()} contractor in ${city}?`,
@@ -343,7 +343,7 @@ export default async function CityServicePage({ params }: Props) {
                   href={`/search?city=${cityName}&state=${stateObj.abbr}&service=${service}`}
                   className="inline-flex items-center gap-1.5 mt-3 text-sm font-semibold text-amber-700 hover:text-amber-900 transition-colors"
                 >
-                  Get free quotes from {cityName} contractors
+                  See {cityName} contractors
                   <ChevronRight size={13} aria-hidden="true" />
                 </Link>
               </div>
