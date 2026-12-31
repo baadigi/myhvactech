@@ -381,7 +381,7 @@ export default async function HomePage() {
                 href="/about"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-300 hover:text-primary-200 transition-colors"
               >
-                Learn more about our vetting process →
+                Learn more about My HVAC Tech →
               </Link>
             </div>
 

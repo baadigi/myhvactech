@@ -24,7 +24,7 @@ const HOW_IT_WORKS = [
   {
     step: '01',
     title: 'Complete Your Commercial Profile',
-    desc: 'Add your commercial experience, system expertise, sample projects, and SLA commitments. The more detail you provide, the better we can match you to the right leads.',
+    desc: 'Add your commercial experience, system expertise, sample projects, and service agreements. The more detail you provide, the easier it is for property managers to find and compare you.',
     icon: <Building2 size={20} aria-hidden="true" />,
   },
   {
