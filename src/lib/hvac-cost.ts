@@ -23,7 +23,7 @@ export const SQFT_PER_TON: Record<string, number> = {
 
 // Installed cost per ton (equipment + labor), low–high, by system type. Replacement
 // and new installs use this; repair and maintenance use their own bases below.
-const PER_TON: Record<string, [number, number]> = {
+export const PER_TON: Record<string, [number, number]> = {
   rtu: [2000, 3500], // packaged rooftop units — most common, lowest cost
   split_system: [2500, 4000],
   heat_pump: [3000, 4500],

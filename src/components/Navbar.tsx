@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import Logo from '@/components/Logo'
-import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/utils'
 
 const navLinks = [
@@ -13,7 +12,6 @@ const navLinks = [
   { label: 'Services', href: '/services' },
   { label: 'Resources', href: '/resources' },
   { label: 'Blog', href: '/blog' },
-  { label: 'For Contractors', href: '/for-contractors' },
 ]
 
 export default function Navbar() {
@@ -43,7 +41,7 @@ export default function Navbar() {
                     key={link.href}
                     href={link.href}
                     className={cn(
-                      'px-3 py-2 rounded-md text-sm font-medium transition-colors duration-150',
+                      'inline-flex items-center min-h-11 px-3 rounded-md text-sm font-medium transition-colors duration-150',
                       isActive
                         ? 'text-primary-600 bg-primary-50'
                         : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50'
@@ -57,20 +55,22 @@ export default function Navbar() {
 
             {/* Right: CTA + mobile toggle */}
             <div className="flex items-center gap-3">
-              <Button
-                variant="primary"
-                size="sm"
-                className="hidden sm:inline-flex"
-                onClick={() => {
-                  window.location.href = '/for-contractors'
-                }}
+              <Link
+                href="/for-contractors"
+                className="hidden lg:inline-flex items-center min-h-11 px-2 text-sm text-neutral-600 hover:text-neutral-900 hover:underline underline-offset-4"
               >
-                List Your Business
-              </Button>
+                List your business
+              </Link>
+              <Link
+                href="/get-quotes"
+                className="inline-flex items-center min-h-11 px-4 rounded-sm bg-accent-500 text-white text-sm font-semibold hover:bg-accent-600 transition-colors"
+              >
+                Request quotes
+              </Link>
 
               {/* Mobile hamburger */}
               <button
-                className="md:hidden flex items-center justify-center w-10 h-10 rounded-md text-neutral-600 hover:bg-neutral-100 transition-colors"
+                className="md:hidden flex items-center justify-center w-11 h-11 rounded-md text-neutral-600 hover:bg-neutral-100 transition-colors"
                 onClick={() => setMobileOpen((v) => !v)}
                 aria-expanded={mobileOpen}
                 aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
@@ -93,7 +93,7 @@ export default function Navbar() {
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      'px-3 py-2.5 rounded-md text-sm font-medium transition-colors',
+                      'flex items-center min-h-11 px-3 rounded-md text-sm font-medium transition-colors',
                       isActive
                         ? 'text-primary-600 bg-primary-50'
                         : 'text-neutral-700 hover:text-neutral-900 hover:bg-neutral-50'
@@ -107,9 +107,9 @@ export default function Navbar() {
                 <Link
                   href="/for-contractors"
                   onClick={() => setMobileOpen(false)}
-                  className="block w-full text-center px-4 py-2.5 rounded-lg bg-primary-500 text-white text-sm font-medium hover:bg-primary-600 transition-colors"
+                  className="flex items-center min-h-11 px-3 rounded-md text-sm font-medium text-neutral-700 hover:text-neutral-900 hover:bg-neutral-50"
                 >
-                  List Your Business
+                  List your business
                 </Link>
               </div>
             </nav>
