@@ -6,7 +6,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { TRADE_KEY } from '@/lib/trade-scope'
 import type { SiteFacts } from '@/lib/types'
 
-// One-off: loads the rebuilt company profiles in data/profiles-2026-12-31.json.
+// One-off: loads the remaining rewritten listings in data/listings-2026-12-31b.json.
 // Safe to re-run: a listing that already has this batch's site_facts.checked_on is skipped,
 // and claimed, owned, paying or hidden listings are never touched.
 // ponytail: single-use route, delete it with its cron entry and data file in the next update.
@@ -44,7 +44,7 @@ export async function GET(request: NextRequest) {
 
   const dry = request.nextUrl.searchParams.get('dry') === '1'
   const profiles = JSON.parse(
-    readFileSync(path.join(process.cwd(), 'data/profiles-2026-12-31.json'), 'utf8')
+    readFileSync(path.join(process.cwd(), 'data/listings-2026-12-31b.json'), 'utf8')
   ) as ProfileRow[]
   const db = createAdminClient()
 
