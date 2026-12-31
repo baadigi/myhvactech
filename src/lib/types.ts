@@ -1,9 +1,11 @@
-// Facts read off the company's own website, stored in contractors.attributes.site_facts.
+// Facts read off the company's own website (or its Google listing), stored in contractors.attributes.site_facts.
 export interface SiteFacts {
   areas?: string[]
   credentials?: string[]
   projects?: string[]
   highlights?: string[]
+  source?: 'google' // set when there was no readable website and the text comes from their Google listing
+  reviews?: boolean // with source 'google': customer reviews were used too
   checked_on?: string // YYYY-MM-DD
 }
 

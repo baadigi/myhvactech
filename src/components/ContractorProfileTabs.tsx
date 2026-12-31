@@ -297,7 +297,7 @@ export default function ContractorProfileTabs({ contractor }: Props) {
 
   const tabs: { id: Tab; label: string }[] = [
     { id: 'overview', label: 'Overview' },
-    { id: 'services', label: `Services (${contractor.services?.length || 0})` },
+    ...(contractor.services?.length ? [{ id: 'services' as Tab, label: `Services (${contractor.services.length})` }] : []),
     { id: 'reviews', label: `Reviews (${contractor.review_count})` },
     ...(hasProjects ? [{ id: 'projects' as Tab, label: `Projects (${contractor.sample_projects!.length})` }] : []),
     ...(hasPhotos ? [{ id: 'photos' as Tab, label: 'Photos' }] : []),
@@ -357,7 +357,9 @@ export default function ContractorProfileTabs({ contractor }: Props) {
               </div>
               {site?.checked_on && (
                 <p className="text-xs text-neutral-500 mt-3">
-                  Based on {contractor.company_name}&rsquo;s own website, read{' '}
+                  {site.source === 'google'
+                    ? `Based on their Google listing${site.reviews ? ' and customer reviews' : ''}, as of `
+                    : `Based on ${contractor.company_name}’s own website, read `}
                   {new Date(`${site.checked_on}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })}.
                   We have not checked these details independently.
                 </p>
@@ -655,9 +657,12 @@ export default function ContractorProfileTabs({ contractor }: Props) {
           {/* Operating Hours */}
           {(() => {
             const normalizedHours = normalizeHoursKeys(contractor.operating_hours)
-            const hasStructuredHours = normalizedHours && Object.keys(normalizedHours).length > 0
             const weekdayText = contractor.google_hours?.weekday_text
             const hasWeekdayText = weekdayText && weekdayText.length > 0
+            // Saved hours are wrong for around-the-clock shops synced before 2027 (only the
+            // first day was kept), so show Google's own lines for those.
+            const savedAroundClock = Object.values(normalizedHours ?? {}).some((h) => h?.open === '00:00')
+            const hasStructuredHours = normalizedHours && Object.keys(normalizedHours).length > 0 && !(hasWeekdayText && savedAroundClock)
 
             if (!hasStructuredHours && !hasWeekdayText) return null
 
@@ -813,7 +818,7 @@ export default function ContractorProfileTabs({ contractor }: Props) {
       )}
 
       {/* ── Services Tab ────────────────────────────────────────────────────── */}
-      {(
+      {!!contractor.services?.length && (
         <div hidden={activeTab !== 'services'}>
           <h2 className="text-base font-semibold text-neutral-900 mb-4">Services Offered</h2>
           {contractor.services && contractor.services.length > 0 ? (
