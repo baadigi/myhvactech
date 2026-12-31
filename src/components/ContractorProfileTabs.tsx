@@ -9,6 +9,7 @@ import {
   Landmark, Utensils, Layers, Timer
 } from 'lucide-react'
 import type { Contractor, Review, SampleProject } from '@/lib/types'
+import type { TabContractor } from '@/lib/contractor-fields'
 import { BUILDING_TYPES, SYSTEM_TYPES, SERVICE_AGREEMENT_TYPES } from '@/lib/constants'
 import { Badge } from '@/components/ui/Badge'
 import RatingStars from '@/components/RatingStars'
@@ -24,7 +25,7 @@ const SHOW_GOOGLE_PHOTOS = false
 type Tab = 'overview' | 'services' | 'reviews' | 'projects' | 'photos'
 
 interface Props {
-  contractor: Contractor & { reviews?: Review[] }
+  contractor: TabContractor
 }
 
 const DAYS_ORDER = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']

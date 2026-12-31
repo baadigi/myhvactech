@@ -1,6 +1,7 @@
 import type { Contractor } from '@/lib/types'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { TRADE_KEY } from '@/lib/trade-scope'
+import { CARD_COLUMNS } from '@/lib/contractor-fields'
 import { citySlug } from '@/lib/slug'
 import { cityCenter, milesBetween } from '@/lib/search-geo'
 
@@ -26,7 +27,7 @@ export async function getCityContractors(slug: string, stateAbbr: string, order:
   const ids = (slim ?? []).filter((c) => citySlug(c.city) === slug).slice(0, 20).map((c) => c.id as string)
   if (!ids.length) return []
 
-  const { data } = await db.from('contractors').select('*').in('id', ids)
+  const { data } = await db.from('contractors').select(CARD_COLUMNS).in('id', ids)
   const byId = new Map((data ?? []).map((c) => [c.id, c]))
   return ids.map((id) => byId.get(id)).filter(Boolean) as unknown as Contractor[]
 }

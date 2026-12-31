@@ -11,6 +11,7 @@ import { boxAround, cityCenter, milesBetween, pageWindow } from '@/lib/search-ge
 import Link from 'next/link'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { TRADE_KEY } from '@/lib/trade-scope'
+import { CARD_COLUMNS } from '@/lib/contractor-fields'
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -83,11 +84,6 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     robots: { index: false, follow: true },
   }
 }
-
-// Only what ContractorCard shows. Full rows are ~15 KB each, all of it shipped to
-// the browser; that made the page 500 KB and caused hydration errors on slow loads.
-const CARD_COLUMNS =
-  'id, slug, company_name, city, state, phone, logo_url, short_description, description, google_editorial_summary, google_rating, google_review_count, avg_rating, review_count, system_types, emergency_response_minutes, offers_24_7, offers_service_agreements, multi_site_coverage, is_featured, is_verified'
 
 // ─── Pagination link ─────────────────────────────────────────────────────────
 
