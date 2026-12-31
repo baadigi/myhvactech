@@ -245,7 +245,7 @@ export default function HomeView({ place, stats, firms, services }: Props) {
           </dl>
           <p className="after">
             Planning ahead? Build a <Link href="/resources/commercial-hvac-maintenance-plan">commercial HVAC maintenance plan</Link> for
-            your building.
+            your building, or see <Link href="/guides/commercial-hvac-maintenance">what commercial HVAC maintenance costs</Link>.
           </p>
         </div>
       </section>
