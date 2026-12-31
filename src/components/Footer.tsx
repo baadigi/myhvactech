@@ -47,8 +47,7 @@ export default function Footer() {
           <div className="sm:col-span-2 lg:col-span-1">
             <Logo className="rounded-md" showText={true} />
             <p className="mt-4 text-sm text-neutral-400 leading-relaxed max-w-xs">
-              The trusted directory for commercial HVAC contractors. Find, compare, and hire
-              the best heating and cooling professionals near you.
+              A directory of commercial HVAC contractors.
             </p>
             <p className="mt-4 text-xs text-neutral-400">
               <a
@@ -138,10 +137,12 @@ export default function Footer() {
           42 of 55 states (and their city pages and listings) were reachable only
           through the sitemap (Dec 2026 crawl). */}
       <nav aria-labelledby="footer-states" className="border-t border-neutral-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <h3 id="footer-states" className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <details className="group">
+          <summary id="footer-states" className="flex items-center justify-between min-h-11 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm font-semibold text-white uppercase tracking-wider">
             Browse by State
-          </h3>
+            <span aria-hidden="true" className="text-xl font-normal group-open:rotate-45">+</span>
+          </summary>
           <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-6">
             {US_STATES.map((st) => (
               <li key={st.abbr}>
@@ -154,6 +155,7 @@ export default function Footer() {
               </li>
             ))}
           </ul>
+          </details>
         </div>
       </nav>
 
