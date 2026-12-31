@@ -114,6 +114,9 @@ export default function ContractorCard({
               </Link>
             </h3>
             <div className="flex flex-wrap gap-1.5">
+              {contractor.focus && (
+                <Badge variant="service" className="shrink-0">{contractor.focus}</Badge>
+              )}
               {contractor.is_verified ? (
                 <Badge variant="verified" className="shrink-0">
                   <CheckCircle size={11} aria-hidden="true" />

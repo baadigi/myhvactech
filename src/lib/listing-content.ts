@@ -84,7 +84,8 @@ export function buildFactSheet(c: ContractorRow): string {
   facts.push(`Location: ${c.google_formatted_address || `${c.city}, ${c.state}`}`)
   if (c.year_established) facts.push(`Established: ${c.year_established}`)
   if (c.years_commercial_experience) facts.push(`Commercial experience: ${c.years_commercial_experience} years`)
-  if (c.service_radius_miles) facts.push(`Service radius: ${c.service_radius_miles} miles`)
+  // service_radius_miles is left out on purpose: 25 is the column default, not something
+  // a company told us, and it ended up stated as fact on ~4,500 profiles.
   if (c.google_rating && c.google_review_count) {
     facts.push(`Google rating: ${c.google_rating}/5 (${c.google_review_count} reviews)`)
   }
@@ -170,7 +171,7 @@ export function generateFallback(c: ContractorRow): string {
     : c.year_established
       ? `Established in ${c.year_established}, `
       : ''
-  parts.push(`${exp}${c.company_name} is a commercial HVAC contractor serving ${c.city}, ${c.state} and the surrounding area${c.service_radius_miles ? ` within a ${c.service_radius_miles}-mile radius` : ''}.`)
+  parts.push(`${exp}${c.company_name} is a commercial HVAC contractor serving ${c.city}, ${c.state} and the surrounding area.`)
   if (c.google_rating && c.google_review_count) parts.push(`Rated ${c.google_rating}/5 on Google across ${c.google_review_count} reviews.`)
   if (c.system_types.length > 0) parts.push(`Services ${c.system_types.map((st) => SYSTEM_LABELS[st] || st).join(', ')}.`)
   if (c.building_types_served.length > 0) parts.push(`Works on ${c.building_types_served.map((bt) => BUILDING_LABELS[bt] || bt).join(', ')}.`)

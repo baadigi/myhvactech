@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import {
-  MapPin, Clock, Shield, Camera, Building2, Thermometer,
+  MapPin, Clock, Shield, Building2, Thermometer,
   Wrench, Zap, Settings, Wind, CheckCircle, ChevronRight,
   AlertTriangle, ClipboardList, Cpu, Users, BarChart2,
   HeartPulse, Store, Factory, GraduationCap, Bed, Server,
@@ -13,9 +13,7 @@ import type { TabContractor } from '@/lib/contractor-fields'
 import { BUILDING_TYPES, SYSTEM_TYPES, SERVICE_AGREEMENT_TYPES } from '@/lib/constants'
 import { Badge } from '@/components/ui/Badge'
 import RatingStars from '@/components/RatingStars'
-import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/utils'
-import MapEmbed from '@/components/MapEmbed'
 
 // ponytail: off since 2026-12-21. Every Google photo 502'd: saved photo_references
 // expired (400) and Google denies the Photo call even on fresh ones (403).
@@ -291,6 +289,8 @@ function ReviewCard({ review }: { review: Review }) {
 
 export default function ContractorProfileTabs({ contractor }: Props) {
   const hasProjects = !!(contractor.sample_projects && contractor.sample_projects.length > 0)
+  const hasPhotos = !!contractor.photos?.length || (SHOW_GOOGLE_PHOTOS && !!contractor.google_photos?.length)
+  const site = contractor.site_facts
   const [activeTab, setActiveTab] = useState<Tab>('overview')
   const reviews = contractor.reviews || []
   const todayKey = getTodayKey()
@@ -300,7 +300,7 @@ export default function ContractorProfileTabs({ contractor }: Props) {
     { id: 'services', label: `Services (${contractor.services?.length || 0})` },
     { id: 'reviews', label: `Reviews (${contractor.review_count})` },
     ...(hasProjects ? [{ id: 'projects' as Tab, label: `Projects (${contractor.sample_projects!.length})` }] : []),
-    { id: 'photos', label: 'Photos' },
+    ...(hasPhotos ? [{ id: 'photos' as Tab, label: 'Photos' }] : []),
   ]
 
   return (
@@ -330,8 +330,82 @@ export default function ContractorProfileTabs({ contractor }: Props) {
       {(
         <div hidden={activeTab !== 'overview'} className="space-y-8">
 
+          {/* Quick Answers — AI-citable Q&A snippets, above the About body */}
+          {contractor.qa_snippets && contractor.qa_snippets.length > 0 && (
+            <section>
+              <h2 className="text-base font-semibold text-neutral-900 mb-3 flex items-center gap-2">
+                <Zap size={16} className="text-primary-500" aria-hidden="true" />
+                Quick Answers
+              </h2>
+              <div className="space-y-3">
+                {contractor.qa_snippets.map((item, i) => (
+                  <div key={i} className="rounded-lg border border-primary-100 bg-primary-50/40 px-4 py-3">
+                    <h3 className="text-sm font-semibold text-neutral-900 mb-1">{item.question}</h3>
+                    <p className="text-sm text-neutral-700 leading-relaxed">{item.answer}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Description — draft (staged/preview) takes precedence over live description */}
+          {(Boolean(contractor.description_draft) || Boolean(contractor.description) || Boolean(contractor.google_editorial_summary)) && (
+            <section>
+              <h2 className="text-base font-semibold text-neutral-900 mb-3">About</h2>
+              <div className="prose prose-sm max-w-none text-neutral-700 leading-relaxed whitespace-pre-line">
+                {contractor.description_draft || contractor.description || contractor.google_editorial_summary || ''}
+              </div>
+              {site?.checked_on && (
+                <p className="text-xs text-neutral-500 mt-3">
+                  Based on {contractor.company_name}&rsquo;s own website, read{' '}
+                  {new Date(`${site.checked_on}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })}.
+                  We have not checked these details independently.
+                </p>
+              )}
+              {!contractor.description_draft && !contractor.description && Boolean(contractor.google_editorial_summary) && (
+                <p className="text-xs text-neutral-400 mt-2">Source: Google Business Profile</p>
+              )}
+            </section>
+          )}
+
+          {/* Specific facts from the company site */}
+          {!!site?.highlights?.length && (
+            <section>
+              <h2 className="text-base font-semibold text-neutral-900 mb-3 flex items-center gap-2">
+                <ClipboardList size={16} className="text-neutral-400" aria-hidden="true" />
+                Good to Know
+              </h2>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+                {site.highlights.map((item) => (
+                  <li key={item} className="flex items-start gap-2 text-sm text-neutral-700 leading-relaxed">
+                    <CheckCircle size={15} className="text-primary-500 shrink-0 mt-1" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {/* Jobs the company names on its site */}
+          {!!site?.projects?.length && (
+            <section>
+              <h2 className="text-base font-semibold text-neutral-900 mb-3 flex items-center gap-2">
+                <Building2 size={16} className="text-neutral-400" aria-hidden="true" />
+                Named Projects and Clients
+              </h2>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+                {site.projects.map((item) => (
+                  <li key={item} className="flex items-start gap-2 text-sm text-neutral-700 leading-relaxed">
+                    <CheckCircle size={15} className="text-primary-500 shrink-0 mt-1" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           {/* Commercial Capabilities */}
-          {(Boolean(contractor.emergency_response_minutes) || contractor.offers_24_7 || Boolean(contractor.sla_summary) || contractor.multi_site_coverage || Boolean(contractor.dispatch_crm)) && (
+          {(Boolean(contractor.emergency_response_minutes) || contractor.offers_24_7 || contractor.offers_service_agreements || Boolean(contractor.sla_summary) || contractor.multi_site_coverage || Boolean(contractor.dispatch_crm)) && (
             <section>
               <h2 className="text-base font-semibold text-neutral-900 mb-3 flex items-center gap-2">
                 <Cpu size={16} className="text-neutral-400" aria-hidden="true" />
@@ -350,15 +424,24 @@ export default function ContractorProfileTabs({ contractor }: Props) {
                       </span>
                     </div>
                   )}
-                  <div className="flex items-center justify-between px-4 py-3">
-                    <span className="text-sm text-neutral-600 flex items-center gap-1.5">
-                      <Zap size={14} className="text-neutral-400" aria-hidden="true" />
-                      24/7 Availability
-                    </span>
-                    <span className={cn('text-sm font-semibold', contractor.offers_24_7 ? 'text-green-700' : 'text-neutral-400')}>
-                      {contractor.offers_24_7 ? 'Yes — always available' : 'No'}
-                    </span>
-                  </div>
+                  {contractor.offers_24_7 && (
+                    <div className="flex items-center justify-between px-4 py-3">
+                      <span className="text-sm text-neutral-600 flex items-center gap-1.5">
+                        <Zap size={14} className="text-neutral-400" aria-hidden="true" />
+                        24/7 Service
+                      </span>
+                      <span className="text-sm font-semibold text-green-700">Yes</span>
+                    </div>
+                  )}
+                  {contractor.offers_service_agreements && (
+                    <div className="flex items-center justify-between px-4 py-3">
+                      <span className="text-sm text-neutral-600 flex items-center gap-1.5">
+                        <ClipboardList size={14} className="text-neutral-400" aria-hidden="true" />
+                        Maintenance Plans
+                      </span>
+                      <span className="text-sm font-semibold text-neutral-900">Offered</span>
+                    </div>
+                  )}
                   {contractor.multi_site_coverage && (
                     <div className="flex items-center justify-between px-4 py-3">
                       <span className="text-sm text-neutral-600 flex items-center gap-1.5">
@@ -410,55 +493,6 @@ export default function ContractorProfileTabs({ contractor }: Props) {
                     <p className="text-sm text-primary-800 leading-relaxed">{contractor.sla_summary}</p>
                   </div>
                 )}
-              </div>
-            </section>
-          )}
-
-          {/* Quick Answers — AI-citable Q&A snippets, above the About body */}
-          {contractor.qa_snippets && contractor.qa_snippets.length > 0 && (
-            <section>
-              <h2 className="text-base font-semibold text-neutral-900 mb-3 flex items-center gap-2">
-                <Zap size={16} className="text-primary-500" aria-hidden="true" />
-                Quick Answers
-              </h2>
-              <div className="space-y-3">
-                {contractor.qa_snippets.map((item, i) => (
-                  <div key={i} className="rounded-lg border border-primary-100 bg-primary-50/40 px-4 py-3">
-                    <h3 className="text-sm font-semibold text-neutral-900 mb-1">{item.question}</h3>
-                    <p className="text-sm text-neutral-700 leading-relaxed">{item.answer}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* Description — draft (staged/preview) takes precedence over live description */}
-          {(Boolean(contractor.description_draft) || Boolean(contractor.description) || Boolean(contractor.google_editorial_summary)) && (
-            <section>
-              <h2 className="text-base font-semibold text-neutral-900 mb-3">About</h2>
-              <div className="prose prose-sm max-w-none text-neutral-700 leading-relaxed whitespace-pre-line">
-                {contractor.description_draft || contractor.description || contractor.google_editorial_summary || ''}
-              </div>
-              {!contractor.description_draft && !contractor.description && Boolean(contractor.google_editorial_summary) && (
-                <p className="text-xs text-neutral-400 mt-2">Source: Google Business Profile</p>
-              )}
-            </section>
-          )}
-
-          {/* FAQ */}
-          {contractor.faq && contractor.faq.length > 0 && (
-            <section>
-              <h2 className="text-base font-semibold text-neutral-900 mb-3 flex items-center gap-2">
-                <ClipboardList size={16} className="text-neutral-400" aria-hidden="true" />
-                Frequently Asked Questions
-              </h2>
-              <div className="divide-y divide-neutral-100 rounded-lg border border-neutral-200">
-                {contractor.faq.map((item, i) => (
-                  <div key={i} className="px-4 py-3">
-                    <h3 className="text-sm font-semibold text-neutral-900 mb-1">{item.question}</h3>
-                    <p className="text-sm text-neutral-700 leading-relaxed">{item.answer}</p>
-                  </div>
-                ))}
               </div>
             </section>
           )}
@@ -538,10 +572,61 @@ export default function ContractorProfileTabs({ contractor }: Props) {
                       <span className="text-primary-500">
                         {BUILDING_ICON_MAP[meta.icon] ?? <Building2 size={15} />}
                       </span>
-                      <span className="text-sm text-neutral-800 font-medium">{meta.label}</span>
+                      <span className="text-sm text-neutral-800 font-medium">{meta.label.replace(/ \(50\+ units\)/, '')}</span>
                     </div>
                   )
                 })}
+              </div>
+            </section>
+          )}
+
+          {/* Areas the company says it serves */}
+          {!!site?.areas?.length && (
+            <section>
+              <h2 className="text-base font-semibold text-neutral-900 mb-3 flex items-center gap-2">
+                <MapPin size={16} className="text-neutral-400" aria-hidden="true" />
+                Areas Served
+              </h2>
+              <ul className="flex flex-wrap gap-2">
+                {site.areas.map((area) => (
+                  <li key={area}><Badge variant="service">{area}</Badge></li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {/* Credentials the company states */}
+          {!!site?.credentials?.length && (
+            <section>
+              <h2 className="text-base font-semibold text-neutral-900 mb-3 flex items-center gap-2">
+                <Shield size={16} className="text-neutral-400" aria-hidden="true" />
+                Credentials
+              </h2>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+                {site.credentials.map((item) => (
+                  <li key={item} className="flex items-start gap-2 text-sm text-neutral-700 leading-relaxed">
+                    <CheckCircle size={15} className="text-primary-500 shrink-0 mt-1" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {/* FAQ */}
+          {contractor.faq && contractor.faq.length > 0 && (
+            <section>
+              <h2 className="text-base font-semibold text-neutral-900 mb-3 flex items-center gap-2">
+                <ClipboardList size={16} className="text-neutral-400" aria-hidden="true" />
+                Frequently Asked Questions
+              </h2>
+              <div className="divide-y divide-neutral-100 rounded-lg border border-neutral-200">
+                {contractor.faq.map((item, i) => (
+                  <div key={i} className="px-4 py-3">
+                    <h3 className="text-sm font-semibold text-neutral-900 mb-1">{item.question}</h3>
+                    <p className="text-sm text-neutral-700 leading-relaxed">{item.answer}</p>
+                  </div>
+                ))}
               </div>
             </section>
           )}
@@ -663,38 +748,32 @@ export default function ContractorProfileTabs({ contractor }: Props) {
                     {area.city}, {area.state_abbr}
                   </Badge>
                 ))}
-                {contractor.service_radius_miles > 0 && (
-                  <Badge variant="default">
-                    Up to {contractor.service_radius_miles} miles
-                  </Badge>
-                )}
               </div>
             </section>
           )}
 
           {/* License & Insurance */}
+          {(contractor.license_number || contractor.insurance_verified || contractor.year_established) && (
           <section>
             <h2 className="text-base font-semibold text-neutral-900 mb-3 flex items-center gap-2">
               <Shield size={16} className="text-neutral-400" aria-hidden="true" />
-              License &amp; Insurance
+              License &amp; History
             </h2>
             <div className="bg-white border border-neutral-200 rounded-xl divide-y divide-neutral-100">
               {contractor.license_number && (
                 <div className="flex items-center justify-between px-4 py-3">
-                  <span className="text-sm text-neutral-600">License Number</span>
+                  <span className="text-sm text-neutral-600">License (listed by the company)</span>
                   <span className="text-sm font-mono font-medium text-neutral-900">{contractor.license_number}</span>
                 </div>
               )}
-              <div className="flex items-center justify-between px-4 py-3">
-                <span className="text-sm text-neutral-600">Insurance Verified</span>
-                <span className={cn('text-sm font-medium', contractor.insurance_verified ? 'text-green-600' : 'text-neutral-400')}>
-                  {contractor.insurance_verified ? (
-                    <span className="flex items-center gap-1">
-                      <CheckCircle size={14} aria-hidden="true" /> Verified
-                    </span>
-                  ) : 'Not verified'}
-                </span>
-              </div>
+              {contractor.insurance_verified && (
+                <div className="flex items-center justify-between px-4 py-3">
+                  <span className="text-sm text-neutral-600">Insurance</span>
+                  <span className="text-sm font-medium text-green-700 flex items-center gap-1">
+                    <CheckCircle size={14} aria-hidden="true" /> Verified
+                  </span>
+                </div>
+              )}
               {contractor.year_established && (
                 <div className="flex items-center justify-between px-4 py-3">
                   <span className="text-sm text-neutral-600">In Business Since</span>
@@ -703,6 +782,7 @@ export default function ContractorProfileTabs({ contractor }: Props) {
               )}
             </div>
           </section>
+          )}
 
           {/* Location Map */}
           <section>
@@ -712,23 +792,19 @@ export default function ContractorProfileTabs({ contractor }: Props) {
             </h2>
             {(() => {
               const addressStr = contractor.google_formatted_address || `${contractor.street_address || ''} ${contractor.city}, ${contractor.state} ${contractor.zip_code || ''}`.trim()
-              const hasCoords = contractor.google_lat && contractor.google_lng
+              // ponytail: no map. Nearly every saved lat/lng is a shared city-centre point, so a pin
+              // showed the wrong place. Bring MapEmbed back once addresses are geocoded.
               return (
-                <div className="rounded-xl overflow-hidden border border-neutral-200">
-                  {hasCoords ? (
-                    <MapEmbed
-                      lat={Number(contractor.google_lat)}
-                      lng={Number(contractor.google_lng)}
-                      label={contractor.company_name}
-                    />
-                  ) : (
-                    <div className="h-[260px] bg-neutral-100 flex items-center justify-center text-sm text-neutral-500">
-                      Map unavailable
-                    </div>
-                  )}
-                  <div className="bg-white px-4 py-3">
-                    <p className="text-sm font-medium text-neutral-700">{addressStr}</p>
-                  </div>
+                <div className="bg-white rounded-xl border border-neutral-200 px-4 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                  <p className="text-sm font-medium text-neutral-700">{addressStr}</p>
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${contractor.company_name} ${addressStr}`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center min-h-11 text-sm font-medium text-primary-600 hover:text-primary-700"
+                  >
+                    Open in Google Maps
+                  </a>
                 </div>
               )
             })()}
@@ -766,9 +842,6 @@ export default function ContractorProfileTabs({ contractor }: Props) {
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-neutral-900">{service.name}</p>
-                    {service.description && (
-                      <p className="text-xs text-neutral-500 mt-0.5">{service.description}</p>
-                    )}
                     <Badge
                       variant={
                         service.category === 'Emergency' ? 'emergency'
@@ -825,22 +898,15 @@ export default function ContractorProfileTabs({ contractor }: Props) {
                 </div>
                 <RatingStars rating={contractor.avg_rating} size="md" className="mt-2 justify-center" />
                 <p className="text-xs text-neutral-400 mt-1">
-                  Based on {contractor.review_count} reviews
+                  {reviews.length ? `Based on ${contractor.review_count} reviews` : `${contractor.review_count} reviews on Google`}
                 </p>
               </div>
-              <div className="flex-1">
-                <RatingBarChart reviews={reviews} />
-              </div>
+              {reviews.length > 0 && (
+                <div className="flex-1">
+                  <RatingBarChart reviews={reviews} />
+                </div>
+              )}
             </div>
-          </div>
-
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-semibold text-neutral-900">
-              {reviews.length} Review{reviews.length !== 1 ? 's' : ''}
-            </h2>
-            <Button variant="outline" size="sm">
-              Write a Review
-            </Button>
           </div>
 
           {reviews.length > 0 ? (
@@ -849,11 +915,7 @@ export default function ContractorProfileTabs({ contractor }: Props) {
                 <ReviewCard key={review.id} review={review} />
               ))}
             </div>
-          ) : (
-            <div className="text-center py-12 bg-white rounded-xl border border-neutral-200">
-              <p className="text-neutral-500 text-sm">No reviews yet. Be the first to review!</p>
-            </div>
-          )}
+          ) : null}
         </div>
       )}
 
@@ -880,7 +942,7 @@ export default function ContractorProfileTabs({ contractor }: Props) {
       )}
 
       {/* ── Photos Tab ──────────────────────────────────────────────────────── */}
-      {(
+      {hasPhotos && (
         <div hidden={activeTab !== 'photos'}>
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-base font-semibold text-neutral-900">Photos</h2>
@@ -918,25 +980,8 @@ export default function ContractorProfileTabs({ contractor }: Props) {
                   ))}
                 </div>
               </>
-            ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {Array.from({ length: 6 }).map((_, i) => (
-                  <div
-                    key={i}
-                    className="aspect-square bg-neutral-200 rounded-xl flex flex-col items-center justify-center border border-neutral-300 text-neutral-400"
-                  >
-                    <Camera size={24} aria-hidden="true" />
-                    <span className="text-xs mt-1.5">No photo</span>
-                  </div>
-                ))}
-              </div>
-            )
+            ) : null
           )}
-          <p className="text-sm text-neutral-400 text-center mt-6">
-            {contractor.photos && contractor.photos.length > 0
-              ? 'Photos uploaded by the contractor.'
-              : 'Photos will appear once uploaded by the contractor or synced from Google.'}
-          </p>
         </div>
       )}
     </div>

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import {
-  Phone, Globe, Share2, CheckCircle, Star, MapPin, Zap,
+  Phone, Globe, CheckCircle, Star, MapPin, Zap,
   Clock, Shield, Camera, Calendar, ExternalLink, ChevronRight,
   Building2, Thermometer, Wrench, Award, ShieldCheck, Users,
   AlertTriangle, ClipboardList, Timer, Cpu
@@ -127,6 +127,8 @@ async function getContractor(slug: string) {
     sample_projects: sampleProjects ?? [],
     services,
     service_areas: serviceAreas,
+    site_facts: contractor.attributes?.site_facts ?? null,
+    focus: contractor.attributes?.focus ?? null,
     google_reviews: googleReviews,
     // Defaults for optional fields
     system_types: contractor.system_types ?? [],
@@ -180,10 +182,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Longest version that fits in 60 chars, so long company names lose the
   // filler words instead of getting chopped mid-phrase ("… — Commercial HVAC in").
   const where = `${contractor.city}, ${contractor.state}`
+  const trade = contractor.focus ?? 'Commercial HVAC'
   const rawTitle = [
     contractor.meta_title?.replace(/\s*\|\s*My HVAC Tech\s*$/i, ''),
-    `${contractor.company_name} — Commercial HVAC in ${where}`,
-    `${contractor.company_name} — HVAC in ${where}`,
+    `${contractor.company_name} — ${trade} in ${where}`,
+    !contractor.focus && `${contractor.company_name} — HVAC in ${where}`,
     `${contractor.company_name} — ${where}`,
   // Nothing fits: shorten the name at a word break and keep the city, so the
   // title stays unique and readable ("Ambient Edge Heating — Las Vegas, NV").
@@ -193,11 +196,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // `absolute` opts out of the global "%s | My HVAC Tech" template so the
     // 60-char budget above is real (no hidden +15 suffix pushing it over).
     title: { absolute: rawTitle },
-    description: clampDescription(contractor.meta_description || `Looking for a commercial HVAC contractor in ${contractor.city}, ${contractor.state}? ${contractor.company_name} is listed on My HVAC Tech — compare services and Google reviews, and request a free quote.`),
+    description: clampDescription(contractor.meta_description || `Looking for ${contractor.focus ? `${trade.toLowerCase()} service` : 'a commercial HVAC contractor'} in ${where}? ${contractor.company_name} is listed on My HVAC Tech — compare services and Google reviews, and request a free quote.`),
     alternates: { canonical: `${SITE_URL}/contractors/${slug}` },
     openGraph: buildOpenGraph({
       title: contractor.company_name,
-      description: contractor.short_description || contractor.meta_description || `${contractor.company_name} — commercial HVAC contractor in ${contractor.city}, ${contractor.state}.`,
+      description: contractor.short_description || contractor.meta_description || `${contractor.company_name} — ${contractor.focus ? trade.toLowerCase() : 'commercial HVAC contractor'} in ${where}.`,
       path: `/contractors/${slug}`,
     }),
   }
@@ -229,10 +232,16 @@ export default async function ContractorProfilePage({ params }: Props) {
     return found ? found.label : sat
   })
 
+  const hasCapabilities = Boolean(
+    contractor.offers_24_7 || contractor.offers_service_agreements || contractor.license_number ||
+    contractor.emergency_response_minutes || contractor.dispatch_crm || contractor.avg_quote_turnaround_hours ||
+    (contractor.multi_site_coverage && contractor.max_sites_supported)
+  )
+
   // JSON-LD structured data
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'HVACBusiness',
+    '@type': contractor.focus ? 'LocalBusiness' : 'HVACBusiness',
     name: contractor.company_name,
     image: contractor.logo_url,
     address: {
@@ -244,12 +253,13 @@ export default async function ContractorProfilePage({ params }: Props) {
     },
     telephone: contractor.phone,
     url: externalUrl(contractor.website) || `${SITE_URL}/contractors/${contractor.slug}`,
-    areaServed: contractor.metro_area || `${contractor.city}, ${contractor.state}`,
+    areaServed: contractor.site_facts?.areas?.length ? contractor.site_facts.areas : contractor.metro_area || `${contractor.city}, ${contractor.state}`,
     knowsAbout: systemTypeLabels,
     aggregateRating: contractor.review_count > 0 ? {
       '@type': 'AggregateRating',
       ratingValue: (contractor.google_rating ?? contractor.avg_rating).toString(),
-      reviewCount: ((contractor.google_review_count ?? 0) + contractor.review_count).toString(),
+      // review_count is a copy of the Google count, so adding the two doubled it
+      reviewCount: Math.max(contractor.google_review_count ?? 0, contractor.review_count).toString(),
     } : undefined,
     review: contractor.reviews.slice(0, 5).map((r: Review) => ({
       '@type': 'Review',
@@ -286,6 +296,7 @@ export default async function ContractorProfilePage({ params }: Props) {
   }
   const pillarSlugs = [
     ...new Set([
+      ...(contractor.focus === 'Commercial Refrigeration' ? ['commercial-refrigeration'] : []),
       'commercial-hvac-repair', 'commercial-hvac-service', 'commercial-hvac-installation',
       'commercial-hvac-maintenance', 'emergency-hvac-service',
       ...(contractor.system_types ?? []).map((st: string) => SYSTEM_SERVICE_MAP[st]).filter(Boolean),
@@ -344,6 +355,7 @@ export default async function ContractorProfilePage({ params }: Props) {
                     {contractor.company_name}
                   </h1>
                   <div className="flex flex-wrap gap-1.5 mt-1">
+                    {contractor.focus && <Badge variant="service">{contractor.focus}</Badge>}
                     {/* commercial_verified is set by the bulk import, not by a credential check,
                         so it is not shown. Google reviews are a real, public signal. */}
                     {(contractor.review_count ?? 0) > 0 && (
@@ -380,7 +392,10 @@ export default async function ContractorProfilePage({ params }: Props) {
                 <div className="flex flex-wrap items-center gap-4 text-sm text-neutral-600 mb-2">
                   <span className="flex items-center gap-1">
                     <MapPin size={13} aria-hidden="true" />
-                    {[contractor.street_address, contractor.city, contractor.state, contractor.zip_code].filter(Boolean).join(', ')}
+                    {/* Imported street_address often already ends in "City, ST 12345" */}
+                    {/, [A-Z]{2}\b/.test(contractor.street_address ?? '')
+                      ? contractor.street_address
+                      : [contractor.street_address, contractor.city, contractor.state, contractor.zip_code].filter(Boolean).join(', ')}
                   </span>
                   {yearsInBusiness && yearsInBusiness > 0 && (
                     <span className="flex items-center gap-1">
@@ -428,19 +443,16 @@ export default async function ContractorProfilePage({ params }: Props) {
                       </span>
                     )}
                     {contractor.offers_24_7 && (
-                      <>
-                        <span className="text-neutral-300">&middot;</span>
                         <span className="flex items-center gap-1 text-red-700 font-medium">
                           <Zap size={13} aria-hidden="true" />
                           24/7 Available
                         </span>
-                      </>
                     )}
                   </div>
                 )}
 
-                {/* Rating */}
-                {contractor.review_count > 0 && (
+                {/* Rating. review_count is a copy of the Google count, so show one or the other */}
+                {contractor.review_count > 0 && !contractor.google_rating && (
                   <div className="flex items-center gap-2 mt-1">
                     <RatingStars rating={contractor.avg_rating} size="md" />
                     <span className="text-sm font-semibold text-neutral-900">
@@ -531,13 +543,6 @@ export default async function ContractorProfilePage({ params }: Props) {
                 <ExternalLink size={12} className="text-neutral-400" aria-hidden="true" />
               </a>
             )}
-            <button
-              className="inline-flex items-center gap-2 h-12 px-5 rounded-lg border border-neutral-300 bg-white text-neutral-700 font-medium text-sm hover:bg-neutral-50 transition-colors"
-              aria-label="Share this profile"
-            >
-              <Share2 size={16} aria-hidden="true" />
-              Share
-            </button>
           </div>
 
           {/* Soft owner nudge → free audit, prefilled with their own site */}
@@ -586,6 +591,7 @@ export default async function ContractorProfilePage({ params }: Props) {
                 </div>
 
                 {/* Commercial Capabilities summary */}
+                {hasCapabilities && (
                 <div className="bg-white rounded-xl border border-neutral-200 shadow-sm overflow-hidden">
                   <div className="px-5 py-3 border-b border-neutral-100 flex items-center gap-2">
                     <Cpu size={15} className="text-primary-500" aria-hidden="true" />
@@ -600,12 +606,24 @@ export default async function ContractorProfilePage({ params }: Props) {
                         </span>
                       </div>
                     )}
-                    <div className="flex items-center justify-between px-5 py-2.5">
-                      <span className="text-xs text-neutral-500">24/7 Availability</span>
-                      <span className={`text-xs font-semibold ${contractor.offers_24_7 ? 'text-green-700' : 'text-neutral-400'}`}>
-                        {contractor.offers_24_7 ? 'Yes' : 'No'}
-                      </span>
-                    </div>
+                    {contractor.offers_24_7 && (
+                      <div className="flex items-center justify-between px-5 py-2.5">
+                        <span className="text-xs text-neutral-500">24/7 Service</span>
+                        <span className="text-xs font-semibold text-green-700">Yes</span>
+                      </div>
+                    )}
+                    {contractor.offers_service_agreements && contractor.service_agreement_types.length === 0 && (
+                      <div className="flex items-center justify-between px-5 py-2.5">
+                        <span className="text-xs text-neutral-500">Maintenance Plans</span>
+                        <span className="text-xs font-semibold text-neutral-800">Offered</span>
+                      </div>
+                    )}
+                    {contractor.license_number && (
+                      <div className="flex items-start justify-between px-5 py-2.5 gap-3">
+                        <span className="text-xs text-neutral-500 shrink-0">License Listed</span>
+                        <span className="text-xs font-semibold text-neutral-800 text-right">{contractor.license_number}</span>
+                      </div>
+                    )}
                     {contractor.multi_site_coverage && contractor.max_sites_supported && (
                       <div className="flex items-center justify-between px-5 py-2.5">
                         <span className="text-xs text-neutral-500">Multi-Site Coverage</span>
@@ -638,8 +656,10 @@ export default async function ContractorProfilePage({ params }: Props) {
                     )}
                   </div>
                 </div>
+                )}
 
                 {/* Trust signals */}
+                {(contractor.is_verified || contractor.insurance_verified || (contractor.num_nate_certified ?? 0) > 0 || contractor.uses_gps_tracking) && (
                 <div className="bg-white rounded-xl border border-neutral-200 p-4 space-y-2">
                   {contractor.is_verified && (
                     <div className="flex items-center gap-2 text-sm text-neutral-700">
@@ -666,6 +686,7 @@ export default async function ContractorProfilePage({ params }: Props) {
                     </div>
                   )}
                 </div>
+                )}
 
                 {/* Claim This Listing CTA (only for unclaimed) */}
                 {!contractor.is_claimed && (
