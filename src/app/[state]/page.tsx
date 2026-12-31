@@ -11,6 +11,7 @@ import ContractorCard from '@/components/ContractorCard'
 import InlineLinks, { plain } from '@/components/InlineLinks'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { TRADE_KEY } from '@/lib/trade-scope'
+import { citySlug } from '@/lib/slug'
 
 // ISR: cache at the edge, refresh hourly (public service-role data only).
 export const revalidate = 86400 // ponytail: 24h; Stripe webhook purges on paid-status changes
@@ -31,30 +32,40 @@ function getStateData(stateSlug: string) {
 
 // ─── Data Fetching ───────────────────────────────────────────────────────────
 
-async function getCitiesForState(stateAbbr: string): Promise<string[]> {
+type Firm = { slug: string; company_name: string; city: string }
+
+// Cities with 3+ listings have an indexed page, so they get a link. Smaller towns
+// are noindexed there, so their firms are linked straight from this page instead.
+async function getStateListings(stateAbbr: string): Promise<{ cities: string[]; smallTownFirms: Firm[] }> {
   const db = createAdminClient()
+  const firms: Firm[] = []
 
-  const { data } = await db
-    .from('contractors')
-    .select('city')
-    .eq('trade', TRADE_KEY)
-    .eq('state', stateAbbr)
-    .neq('subscription_status', 'cancelled')
-
-  if (!data) return []
-
-  // Deduplicate city names (case-insensitive) and return sorted
-  const cityMap = new Map<string, string>()
-  for (const row of data) {
-    if (row.city) {
-      const key = row.city.toLowerCase()
-      if (!cityMap.has(key)) {
-        cityMap.set(key, row.city)
-      }
-    }
+  // Supabase returns at most 1,000 rows a request; California is at 982.
+  for (let from = 0; ; from += 1000) {
+    const { data } = await db
+      .from('contractors')
+      .select('slug, company_name, city')
+      .eq('trade', TRADE_KEY)
+      .eq('state', stateAbbr)
+      .neq('subscription_status', 'cancelled')
+      .not('city', 'is', null)
+      .order('slug')
+      .range(from, from + 999)
+    firms.push(...((data ?? []) as Firm[]))
+    if (!data || data.length < 1000) break
   }
 
-  return Array.from(cityMap.values()).sort()
+  const byCity = new Map<string, Firm[]>()
+  for (const f of firms) {
+    const key = citySlug(f.city)
+    if (key) byCity.set(key, [...(byCity.get(key) ?? []), f])
+  }
+
+  const groups = [...byCity.values()]
+  return {
+    cities: groups.filter((g) => g.length >= 3).map((g) => g[0].city).sort(),
+    smallTownFirms: groups.filter((g) => g.length < 3).flat().sort((x, y) => x.city.localeCompare(y.city)),
+  }
 }
 
 async function getFeaturedContractors(stateAbbr: string): Promise<Contractor[]> {
@@ -141,8 +152,8 @@ export default async function StatePage({ params }: Props) {
   const stateObj = getStateData(state)
   if (!stateObj) notFound()
 
-  const [cities, contractors] = await Promise.all([
-    getCitiesForState(stateObj.abbr),
+  const [{ cities, smallTownFirms }, contractors] = await Promise.all([
+    getStateListings(stateObj.abbr),
     getFeaturedContractors(stateObj.abbr),
   ])
 
@@ -160,7 +171,7 @@ export default async function StatePage({ params }: Props) {
       {cities.length > 0 && (
         <ItemListSchema items={cities.map((city) => ({
           name: `${city}, ${stateObj.abbr}`,
-          url: `${SITE_URL}/${state}/${city.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')}`,
+          url: `${SITE_URL}/${state}/${citySlug(city)}`,
         }))} />
       )}
       <BreadcrumbSchema items={[
@@ -208,19 +219,16 @@ export default async function StatePage({ params }: Props) {
               Browse by City in {stateObj.name}
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-              {cities.map((city) => {
-                const citySlug = city.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
-                return (
+              {cities.map((city) => (
                   <Link
                     key={city}
-                    href={`/${state}/${citySlug}`}
+                    href={`/${state}/${citySlug(city)}`}
                     className="flex items-center gap-2 bg-white border border-neutral-200 rounded-xl px-4 py-3 text-sm font-medium text-neutral-700 hover:border-primary-300 hover:text-primary-700 hover:bg-primary-50 transition-all group"
                   >
                     <MapPin size={13} className="text-neutral-400 group-hover:text-primary-500 shrink-0" aria-hidden="true" />
                     {city}
                   </Link>
-                )
-              })}
+              ))}
             </div>
           </section>
         )}
@@ -259,6 +267,24 @@ export default async function StatePage({ params }: Props) {
             </div>
           )}
         </section>
+
+        {/* ── Firms in towns too small for their own page ─────────────── */}
+        {smallTownFirms.length > 0 && (
+          <section className="mb-12">
+            <h2 className="text-xl font-semibold text-neutral-900 mb-4">
+              Contractors in Smaller {stateObj.name} Cities
+            </h2>
+            <ul className="grid sm:grid-cols-2 gap-x-8">
+              {smallTownFirms.map((f) => (
+                <li key={f.slug}>
+                  <Link href={`/contractors/${f.slug}`} className="flex items-center min-h-11 py-1.5 text-sm text-primary-600 hover:text-primary-700 hover:underline">
+                    <span>{f.company_name} <span className="text-neutral-600">in {f.city}</span></span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* ── Services in State ────────────────────────────────────────── */}
         <section className="mb-12">
