@@ -23,10 +23,6 @@
       "schedule": "0 8 * * *"
     },
     {
-      "path": "/api/cron/apply-profiles",
-      "schedule": "*/5 * * * *"
-    },
-    {
       "path": "/api/cron/backfill-covers",
       "schedule": "0 * * * *"
     }
