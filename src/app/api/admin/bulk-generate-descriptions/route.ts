@@ -232,7 +232,8 @@ Your writing must:
 - Target facility managers and commercial property managers as the reader
 - Weave in relevant SEO keywords naturally: commercial HVAC, the city/metro area, specific system types and building types the company handles
 - Emphasize what a facility manager actually cares about: response times, system expertise, track record, scale of projects, coverage area, certifications
-- Highlight concrete differentiators from residential directories (Angi, HomeAdvisor): commercial-only focus, tonnage capacity, multi-building coverage, SLAs, emergency response guarantees
+- Highlight concrete differentiators from residential directories (Angi, HomeAdvisor): commercial-only focus, tonnage capacity, multi-building coverage, service agreements (only when the facts show them)
+- NEVER call the company, its reviews or its quotes "vetted" or "verified", and never state an SLA, response time or guarantee that is not in the facts
 - MINIMUM 200 words, TARGET 250–350 words — this is CRITICAL, do not write fewer than 200 words under any circumstances
 - Even with limited data, write at least 200 words by elaborating on: what facility managers in that specific metro need, why local commercial HVAC expertise matters, the types of systems common in that market, seasonal considerations, and what a property manager should look for when hiring
 - Open with the single most compelling fact about the company (e.g. "Since 1974..." or "Covering 92 commercial projects across DFW...")
@@ -268,7 +269,7 @@ SHORT_DESCRIPTION:
 [exactly 150-160 characters for the contractor card — must include city and top differentiator. Count characters carefully.]
 
 META_DESCRIPTION:
-[exactly 150-160 characters for SEO meta tag — must include company name, city, and a call-to-action like "verified reviews" or "free quotes". Count characters carefully.]`
+[exactly 150-160 characters for SEO meta tag — must include company name, city, and a call-to-action like "read Google reviews" or "free quotes". Count characters carefully.]`
 
   const response = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',

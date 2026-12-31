@@ -49,9 +49,9 @@ const DIFFERENTIATORS = [
   },
   {
     icon: BarChart3,
-    title: 'Real Proof, Not Promises',
+    title: 'The Details That Matter',
     description:
-      'Past project portfolios, multi-site coverage maps, equipment brand certifications, and actual SLA terms. The proof points that matter for commercial decisions.',
+      'Listings show services, systems, and Google reviews, plus certifications, brands, and coverage area when available. Get response times and service terms in writing before you hire.',
   },
   {
     icon: Clock,
@@ -184,7 +184,7 @@ export default function AboutPage() {
                   'Compare service agreements side by side',
                   'Read Google reviews',
                   'Request quotes from multiple contractors at once',
-                  'Check emergency response capabilities and SLAs',
+                  'See which contractors list 24/7 emergency service',
                   'Find multi-site contractors for portfolio coverage',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm text-neutral-700">
@@ -216,7 +216,7 @@ export default function AboutPage() {
                   'Get in front of facility managers actively looking for commercial HVAC',
                   'Showcase past projects, certifications, and equipment expertise',
                   'Get found by buyers through your profile',
-                  'Highlight your SLAs, emergency response, and multi-site coverage',
+                  'Highlight your emergency service, service agreements, and multi-site coverage',
                   'Stand out from residential-focused competitors',
                   'Build your reputation with commercial customer reviews',
                 ].map((item) => (

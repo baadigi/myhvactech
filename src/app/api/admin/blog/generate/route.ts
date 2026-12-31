@@ -382,7 +382,7 @@ export async function POST(request: NextRequest) {
 </ol>
 
 <h2>How My HVAC Tech Can Help</h2>
-<p>Finding the right commercial HVAC contractor to address these industry developments is critical. <a href="/">Search our directory</a> to connect with qualified, verified contractors in your area who can help you stay ahead of industry changes.</p>
+<p>Finding the right commercial HVAC contractor to address these industry developments is critical. <a href="/">Search our directory</a> to look up commercial HVAC contractors in your area and compare their services and Google reviews.</p>
 `.trim()
       } catch {
         return NextResponse.json(
@@ -423,7 +423,7 @@ export async function POST(request: NextRequest) {
 </ol>
 
 <h2>Finding the Right Contractor</h2>
-<p>Working with a qualified commercial HVAC contractor is essential when addressing ${topic.toLowerCase()}. <a href="/">Search our directory</a> to find experienced, verified contractors in your area.</p>
+<p>Working with a qualified commercial HVAC contractor is essential when addressing ${topic.toLowerCase()}. <a href="/">Search our directory</a> to look up commercial HVAC contractors in your area.</p>
 `.trim()
     } else {
       // Auto-generate from curated topics pool
@@ -442,7 +442,7 @@ export async function POST(request: NextRequest) {
         )
         .join('\n\n')
 
-      articleBody = `<p class="lead">${randomTopic.sections[0].content.slice(0, 200)}...</p>\n\n${sectionsHtml}\n\n<h2>Find a Qualified Commercial HVAC Contractor</h2>\n<p>Need help implementing these recommendations? <a href="/">Search our directory</a> to connect with verified commercial HVAC contractors in your area who specialize in the services discussed in this article.</p>`
+      articleBody = `<p class="lead">${randomTopic.sections[0].content.slice(0, 200)}...</p>\n\n${sectionsHtml}\n\n<h2>Find a Qualified Commercial HVAC Contractor</h2>\n<p>Need help implementing these recommendations? <a href="/">Search our directory</a> to look up commercial HVAC contractors in your area.</p>`
     }
 
     // Generate slug
