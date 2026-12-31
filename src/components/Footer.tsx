@@ -17,6 +17,7 @@ const popularCities = [
 const companyLinks = [
   { label: 'About', href: '/about' },
   { label: 'Blog', href: '/blog' },
+  { label: 'Maintenance Guide', href: '/guides/commercial-hvac-maintenance' },
   { label: 'Contact', href: '/contact' },
   { label: 'For Contractors', href: '/for-contractors' },
   { label: 'Privacy Policy', href: '/privacy' },

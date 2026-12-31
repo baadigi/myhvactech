@@ -238,6 +238,7 @@ export default function ContractorCard({
             <Button
               variant="primary"
               size="sm"
+              className="min-h-11"
               onClick={() => {
                 window.location.href = `/contractors/${contractor.slug}/contact`
               }}
@@ -249,7 +250,7 @@ export default function ContractorCard({
             {contractor.phone && (
               <a
                 href={`tel:${contractor.phone}`}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-200 text-sm text-neutral-700 font-medium hover:bg-neutral-50 hover:border-neutral-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                className="inline-flex items-center gap-1.5 px-3 min-h-11 rounded-lg border border-neutral-200 text-sm text-neutral-700 font-medium hover:bg-neutral-50 hover:border-neutral-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 aria-label={`Call ${contractor.company_name} at ${formatPhoneNumber(contractor.phone)}`}
               >
                 <Phone size={14} aria-hidden="true" />

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Calculator, ClipboardCheck, CalendarCheck, ChevronRight, ArrowRight } from 'lucide-react'
 import { SITE_URL } from '@/lib/constants'
+import { GUIDES } from '@/config/guides'
 import { BreadcrumbSchema, ItemListSchema } from '@/components/SchemaOrg'
 
 const TITLE = 'Commercial HVAC Resources & Tools'
@@ -51,7 +52,7 @@ export default function ResourcesPage() {
 
       <section className="bg-white border-b border-neutral-200 py-12 px-4">
         <div className="max-w-5xl mx-auto">
-          <nav className="flex items-center gap-1.5 text-xs text-neutral-400 mb-4" aria-label="Breadcrumb">
+          <nav className="flex items-center gap-1.5 text-xs text-neutral-400 mb-1 [&_a]:inline-flex [&_a]:items-center [&_a]:min-h-11" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-neutral-600">Home</Link>
             <ChevronRight size={12} aria-hidden="true" />
             <span className="text-neutral-700">Resources</span>
@@ -87,6 +88,18 @@ export default function ResourcesPage() {
             )
           })}
         </div>
+
+        <section className="mt-12">
+          <h2 className="text-xl font-semibold text-neutral-900 mb-2">Guides</h2>
+          <ul className="divide-y divide-neutral-200 max-w-3xl">
+            {GUIDES.map((g) => (
+              <li key={g.slug} className="py-4">
+                <Link href={`/guides/${g.slug}`} className="inline-flex items-center min-h-11 font-semibold text-primary-600 hover:text-primary-700 underline">{g.title}</Link>
+                <p className="text-base text-neutral-700 leading-relaxed">{g.blurb}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <section className="mt-12 bg-primary-600 rounded-2xl p-8 text-white">
           <h2 className="text-xl font-bold mb-2">Need a contractor now?</h2>

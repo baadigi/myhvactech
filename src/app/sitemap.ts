@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { createClient, SupabaseClient } from '@supabase/supabase-js'
 import { SITE_URL, HVAC_SERVICES, US_STATES } from '@/lib/constants'
+import { GUIDES } from '@/config/guides'
 import { TRADE_KEY } from '@/lib/trade-scope'
 import { citySlug, stateSlug } from '@/lib/slug'
 
@@ -95,6 +96,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/resources/commercial-hvac-contractor-checklist`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${SITE_URL}/resources/commercial-hvac-maintenance-plan`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
   )
+
+  // Buyer guides (the /guides hub is noindex until there are three)
+  GUIDES.forEach(g => {
+    routes.push({ url: `${SITE_URL}/guides/${g.slug}`, lastModified: new Date(g.updated), changeFrequency: 'monthly', priority: 0.8 })
+  })
 
   // Service pages
   HVAC_SERVICES.forEach(service => {

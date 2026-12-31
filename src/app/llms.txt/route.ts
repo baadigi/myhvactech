@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 import { SITE_URL, HVAC_SERVICES, US_STATES } from '@/lib/constants'
+import { GUIDES } from '@/config/guides'
 import { TRADE_KEY } from '@/lib/trade-scope'
 import { citySlug, stateSlug } from '@/lib/slug'
 
@@ -23,6 +24,7 @@ export async function GET() {
     `- [Get quotes](${SITE_URL}/get-quotes): Request quotes from commercial HVAC contractors.`,
     `- [For contractors](${SITE_URL}/for-contractors): How commercial HVAC companies get listed.`,
     `- [Resources](${SITE_URL}/resources): Cost calculator, contractor checklist, and maintenance-plan guides.`,
+    ...GUIDES.map(g => `- [${g.title}](${SITE_URL}/guides/${g.slug}): ${g.blurb}`),
     `- [Blog](${SITE_URL}/blog): Commercial HVAC guides and buying advice.`,
     '',
     '## Services',
