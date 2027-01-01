@@ -6,7 +6,7 @@ Commercial HVAC contractor directory — like Yelp/Angi for commercial heating, 
 
 ## Stack
 
-- **Framework:** Next.js 15 (App Router, TypeScript)
+- **Framework:** Next.js 16 (App Router, TypeScript)
 - **Database:** Supabase (PostgreSQL + PostGIS + RLS)
 - **Auth:** Supabase Auth
 - **Payments:** Stripe (subscriptions + billing portal)

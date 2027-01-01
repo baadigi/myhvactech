@@ -12,7 +12,7 @@ const RATE_LIMITED_PATHS: Record<string, number> = {
 const RATE_WINDOW_MS = 10 * 60 * 1000
 const hits = new Map<string, number[]>()
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const limit = RATE_LIMITED_PATHS[request.nextUrl.pathname]
   if (limit && request.method === 'POST') {
     const key = `${request.nextUrl.pathname}:${request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'}`
