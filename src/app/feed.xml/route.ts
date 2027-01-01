@@ -93,7 +93,7 @@ ${mediaContent}
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
     <image>
-      <url>${SITE_URL}/logo.png</url>
+      <url>${SITE_URL}/logo.jpg</url>
       <title>${escapeXml(SITE_NAME)}</title>
       <link>${SITE_URL}</link>
     </image>
